@@ -280,7 +280,7 @@
   ],
   "stats": {
     "hIndex": 24,
-    "citations": 2143,
+    "citations": 2151,
     "sciCount": 17,
     "nationalCount": 5,
     "congressCount": 61,
@@ -295,7 +295,7 @@
       },
       {
         "year": 2006,
-        "count": 32
+        "count": 31
       },
       {
         "year": 2007,
@@ -323,7 +323,7 @@
       },
       {
         "year": 2013,
-        "count": 132
+        "count": 131
       },
       {
         "year": 2014,
@@ -339,7 +339,7 @@
       },
       {
         "year": 2017,
-        "count": 99
+        "count": 100
       },
       {
         "year": 2018,
@@ -347,19 +347,19 @@
       },
       {
         "year": 2019,
-        "count": 123
+        "count": 124
       },
       {
         "year": 2020,
-        "count": 125
+        "count": 126
       },
       {
         "year": 2021,
-        "count": 156
+        "count": 158
       },
       {
         "year": 2022,
-        "count": 127
+        "count": 126
       },
       {
         "year": 2023,
@@ -375,10 +375,10 @@
       },
       {
         "year": 2026,
-        "count": 64
+        "count": 69
       }
     ],
     "i10Index": 43
   },
-  "lastUpdated": "2026-11-08"
+  "lastUpdated": "2026-11-29"
 }
