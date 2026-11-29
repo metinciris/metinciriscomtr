@@ -1,16 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T10:38:11.639165+00:00",
+  "generated_at": "2026-11-29T10:39:46.808964+00:00",
   "entries": {
-    "5c8dd47d5dc886e1de066d84": {
-      "title": "Tekrarlayan HMGA2 yeniden düzenlemeleri ve karakteristik metilasyon profili ile birlikte eklem çevresi/eklem içi kondrohamartomatöz tümör.",
-      "journal": "Modern Pathology",
-      "pmid": "43085664",
-      "fingerprint": "fcb6402bb883185d1c3e7695fb7d5afd2141abe2e58a12a2609414add90b25c3",
-      "engine": "ema-lightning",
-      "file": "5c8dd47d5dc886e1de066d84.mp3",
-      "generated_at": "2026-11-28T10:38:11.639165+00:00"
-    },
     "c819f73fc9ea0e34faba7f9b": {
       "title": "Primer Kardiyak Anjiosarkomda PRAME: 50 Anjiosarkomda Anatomik Bölgeye Özgü Ekspresyon ve Antijen Yönlendirmeli Tedaviyle İlişkisi.",
       "journal": "Modern Pathology",
@@ -227,14 +218,14 @@
       "file": "f5dc9734622e1191efce9a37.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
-    "d0358b7b245f55fcaa7f608b": {
-      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
+    "532437e85cbad468500b4759": {
+      "title": "Böbreğin Erişkin Karma Epitel ve Stromal Tümörü, Tekrarlayan Tüm Kromozom 12 Kazanımı İçerir.",
       "journal": "American Journal of Surgical Pathology",
       "pmid": "42750419",
-      "fingerprint": "c8dfcb0953591945a0724ae4b7973dad39e996c26d6d2fa1f13f4a923006e5fe",
+      "fingerprint": "577f8bc6b38d298d7b00ecbeda7be540e65177ee881dbf5144b6bc2f3a8a8955",
       "engine": "ema-lightning",
-      "file": "d0358b7b245f55fcaa7f608b.mp3",
-      "generated_at": "2026-11-26T11:05:03.951479+00:00"
+      "file": "532437e85cbad468500b4759.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
     },
     "113599c22172dca62d1cef06": {
       "title": "Kronik Histiyositik İntervillositiste Plasental Enterovirüs Enfeksiyonu Belirgin Değildir.",
@@ -371,14 +362,14 @@
       "file": "5bf77cc37fdd44da38d30354.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
     },
-    "d84bc01e2729334842c0b9af": {
-      "title": "Dijital Patolojide Sanal Boyama: Görüntü Eş Kaydı, Üretken Modelleme ve Yeni İş Akışları - Dijital Patoloji Derneği'nden Bir Kavram Bildirisi.",
+    "c78fc7e73d430f16ba5757f5": {
+      "title": "Dijital Patolojide Sanal Boyama: Görüntü Eş Kaydı, Üretken Modelleme ve Gelişen İş Akışları - Dijital Patoloji Derneği'nden Bir Kavram Bildirisi.",
       "journal": "Archives of Pathology & Laboratory Medicine",
       "pmid": "43042967",
-      "fingerprint": "b65b65121fc2269f8b9939b04b6356104dff306bf9ce78a51693a92acc70c556",
+      "fingerprint": "8c2a8014650000a8e80390d8b659689b4454c47efd63e15d661214c67a25ec81",
       "engine": "ema-lightning",
-      "file": "d84bc01e2729334842c0b9af.mp3",
-      "generated_at": "2026-11-25T11:29:11.830501+00:00"
+      "file": "c78fc7e73d430f16ba5757f5.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
     },
     "918f48b0782cb9f8fc0e6ac7": {
       "title": "Tıbbi Görüntüleme ve İletişimde Kullanılan Tüm Slayt Görüntülerinin Kimliksizleştirilmesi için Kodsuz Bir Araç: DICOM-WSI-De-Identifier.",
@@ -443,14 +434,23 @@
       "file": "84a93ca8da5bb515012c26ef.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
     },
-    "428657271eb2fdd98b3a65a4": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
+    "be3cc8141d250c6f0a40a00d": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
       "journal": "Archives of Pathology & Laboratory Medicine",
       "pmid": "43042959",
-      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
+      "fingerprint": "0d781a65b1a5acfb418bce14ffbd9d7f3b776a94cd7bcb13eb2f46bb14d62dee",
       "engine": "ema-lightning",
-      "file": "428657271eb2fdd98b3a65a4.mp3",
-      "generated_at": "2026-11-26T11:05:03.951479+00:00"
+      "file": "be3cc8141d250c6f0a40a00d.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
+    },
+    "20ab0b701a6148a8b00ca463": {
+      "title": "Hormon reseptörü pozitif/HER2 negatif ileri evre meme kanserinde PTEN kaybının değerlendirilmesi: moleküler patoloji ve terapötik çıkarımlar.",
+      "journal": "Virchows Archiv",
+      "pmid": "43099169",
+      "fingerprint": "e22ba20dffad49f29dc7d4ad14474a52b51adf814b49b4d4ff5adfa6a2c493eb",
+      "engine": "ema-lightning",
+      "file": "20ab0b701a6148a8b00ca463.mp3",
+      "generated_at": "2026-11-28T10:38:11.639165+00:00"
     },
     "b3918cda09a7b578e7e4074b": {
       "title": "COL1A2::LINC-PINT füzyonu içeren, tanısal açıdan zorlayıcı, akral olmayan, tuhaf bir parosteal osteokondromatoz proliferasyon: vaka raporu ve literatür incelemesi.",
@@ -596,14 +596,14 @@
       "file": "75b4d971f744b45f398e96e9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "27d48cb4e487df99aa2aece3": {
-      "title": "Patolojide moleküler sınıflandırmanın (öngörülemeyen) sonuçları: merkezi sinir sistemi tümörlerinden çıkarılan dersler.",
+    "6ccf8be1869c8f59297bd021": {
+      "title": "Patolojide moleküler sınıflandırmanın (beklenmedik) sonuçları: merkezi sinir sistemi tümörlerinden çıkarılan dersler.",
       "journal": "American Journal of Clinical Pathology",
       "pmid": "43009320",
-      "fingerprint": "2398ce23624e7cd0f3354f993982552f58b990b680f6a73d5b73a28ae4cef94f",
+      "fingerprint": "297451f61ceac30aad2eed379ecf4b8763cce1fd5196265f43f48fbbc1993c1a",
       "engine": "ema-lightning",
-      "file": "27d48cb4e487df99aa2aece3.mp3",
-      "generated_at": "2026-11-22T09:56:04.781924+00:00"
+      "file": "6ccf8be1869c8f59297bd021.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
     },
     "addc5405bec471efaf7c755d": {
       "title": "Evre 0 hematogonlar temelde CD9 ekspresyonundan yoksundur: hematogon alt grupları ve miyeloid blastların karşılaştırmalı immünofenotipik analizi.",
@@ -803,14 +803,14 @@
       "file": "be4fef5674aae447dd335b21.mp3",
       "generated_at": "2026-11-22T09:56:04.781924+00:00"
     },
-    "2d00eeac1b86278b0ae22983": {
-      "title": "Avustralya'da Kanser Önleme: HIV ile yaşayan kişilerde anal kanserin önlenmesine yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
+    "7a888b140b4866a5abd6783a": {
+      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanserin önlenmesine yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
       "journal": "Pathology",
       "pmid": "42888105",
-      "fingerprint": "c99dd8786f8f495bcd19b42f602373f48e84940a1119c4cafbe26322c7c68467",
+      "fingerprint": "224ef39c3b1eeddfe426532b47a9c168b28912023ecd29a1252e68f14ec8a4a9",
       "engine": "ema-lightning",
-      "file": "2d00eeac1b86278b0ae22983.mp3",
-      "generated_at": "2026-11-25T11:29:11.830501+00:00"
+      "file": "7a888b140b4866a5abd6783a.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
     },
     "887422f2b1e5a584a79169ac": {
       "title": "Queensland eyaletinde genetik ve genomik testlerin gelişen manzarasını incelemek.",
@@ -927,15 +927,6 @@
       "fingerprint": "cc59452bf17bd927e7e2735baff6d8e70c4e9a28268baea4646412187e93902d",
       "engine": "ema-lightning",
       "file": "462c6fc5ebdc5b52b83835cb.mp3",
-      "generated_at": "2026-11-28T10:38:11.639165+00:00"
-    },
-    "4ba55d8a2ff1ffa79cc88309": {
-      "title": "Çocukluk çağı kemik tümörlerinde hassas tanı: pratik hususlar ve uygulama güncellemeleri.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43086918",
-      "fingerprint": "1031db77e866c7edc1c9be18a757ca5aeccb6e1718fcbd6a6637632c40b863a1",
-      "engine": "ema-lightning",
-      "file": "4ba55d8a2ff1ffa79cc88309.mp3",
       "generated_at": "2026-11-28T10:38:11.639165+00:00"
     },
     "5c52eaa06e0a6cd5e357467a": {
@@ -1073,54 +1064,23 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "20ab0b701a6148a8b00ca463": {
-      "title": "Hormon reseptörü pozitif/HER2 negatif ileri evre meme kanserinde PTEN kaybının değerlendirilmesi: moleküler patoloji ve terapötik çıkarımlar.",
-      "journal": "Virchows Archiv",
-      "pmid": "43099169",
-      "fingerprint": "e22ba20dffad49f29dc7d4ad14474a52b51adf814b49b4d4ff5adfa6a2c493eb",
+    "e72b31d5c01a23e026f0a2da": {
+      "title": "Tekrarlayan HMGA2 yeniden düzenlemeleri ve karakteristik metilasyon profili ile birlikte para-/intraartiküler kondrohamartomatöz tümör.",
+      "journal": "Modern Pathology",
+      "pmid": "43085664",
+      "fingerprint": "1893e5d8458e46aff0d4aa3b4ecc40c6709d4e8e0e3ce7efedf1df1419170255",
       "engine": "ema-lightning",
-      "file": "20ab0b701a6148a8b00ca463.mp3",
-      "generated_at": "2026-11-28T10:38:11.639165+00:00"
+      "file": "e72b31d5c01a23e026f0a2da.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
     },
-    "532437e85cbad468500b4759": {
-      "title": "Böbreğin Erişkin Karma Epitel ve Stromal Tümörü, Tekrarlayan Tüm Kromozom 12 Kazanımı İçerir.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42750419",
-      "fingerprint": "7e258b063485f501a7bd7c8b8c3dd2fbe825e585adc69395289076efafe8d230",
-      "file": "532437e85cbad468500b4759.mp3",
-      "generated_at": "2026-11-22T06:06:22.830942+00:00"
-    },
-    "c78fc7e73d430f16ba5757f5": {
-      "title": "Dijital Patolojide Sanal Boyama: Görüntü Eş Kaydı, Üretken Modelleme ve Gelişen İş Akışları - Dijital Patoloji Derneği'nden Bir Kavram Bildirisi.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042967",
-      "fingerprint": "7618c13be104f862e18b174e5871299fe06b68135c7deab53b38277f8579f20e",
-      "file": "c78fc7e73d430f16ba5757f5.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "be3cc8141d250c6f0a40a00d": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "451cd3569d44f0dea735d1dc73bb48aa58c9d30e1427f5fe90d24b7896a5af98",
-      "file": "be3cc8141d250c6f0a40a00d.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "6ccf8be1869c8f59297bd021": {
-      "title": "Patolojide moleküler sınıflandırmanın (beklenmedik) sonuçları: merkezi sinir sistemi tümörlerinden çıkarılan dersler.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43009320",
-      "fingerprint": "641569bc6c698016209cef280544b728fff0549b5e24960d6eb7aebeb889feab",
-      "file": "6ccf8be1869c8f59297bd021.mp3",
-      "generated_at": "2026-11-12T09:30:44.803481+00:00"
-    },
-    "7a888b140b4866a5abd6783a": {
-      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanserin önlenmesine yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
-      "journal": "Pathology",
-      "pmid": "42888105",
-      "fingerprint": "71c12c4a0d53cd3826b810acd0aff8aa0fad0301b46455a7ee0125ffe1ad7ee2",
-      "file": "7a888b140b4866a5abd6783a.mp3",
-      "generated_at": "2026-11-06T09:30:45.001674+00:00"
+    "1d4ea9c9492c4ac4b8884f4a": {
+      "title": "Çocuklarda kemik tümörlerinde hassas tanı: pratik hususlar ve uygulama güncellemeleri.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43086918",
+      "fingerprint": "ece64902b36725180b55cb36b8c2ac8f89f8f20538d9f5f83a7211515ded1f3e",
+      "engine": "ema-lightning",
+      "file": "1d4ea9c9492c4ac4b8884f4a.mp3",
+      "generated_at": "2026-11-29T10:39:46.808964+00:00"
     }
   }
 }
