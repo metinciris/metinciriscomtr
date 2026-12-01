@@ -35,7 +35,7 @@ export function OgrenciYemek() {
   const [showLunchExplosion, setShowLunchExplosion] = useState(false);
   const [showDinnerExplosion, setShowDinnerExplosion] = useState(false);
 
-  const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/gviz/tq?tqx=out:csv&gid=711889518';
+  const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/export?format=csv&gid=711889518';
   const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfGI7KHuI88wiAmawaEPMsqsGRJXRwNXRnVAAj__ZDmaCrZRw/formResponse';
 
   const fetchData = async () => {

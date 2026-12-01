@@ -15,7 +15,7 @@ export function StudentLunchMenu() {
     const [loading, setLoading] = useState(true);
     const [hasData, setHasData] = useState(true);
 
-    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/gviz/tq?tqx=out:csv&gid=711889518';
+    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/export?format=csv&gid=711889518';
 
     const formatDate = (date: Date) => {
         const day = String(date.getDate()).padStart(2, '0');
