@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { motion, AnimatePresence } from 'motion/react';
 import { Utensils, Star, ExternalLink, Calendar, Clock, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { findStudentMenuHeader } from '../components/studentMenuHeader';
 import { toast } from 'sonner';
 import { StarExplosion } from '../components/StarExplosion';
 
@@ -106,11 +107,7 @@ export function OgrenciYemek() {
     if (currentRow.length > 0) rows.push(currentRow);
 
     // 2. Identify Header & Columns Dynamically
-    // Ultra-flexible: Find any row that looks like a header (contains Tarih, Gün, or Menü)
-    const headerRowIndex = rows.findIndex(r => r.some(cell => {
-      const c = cell.toLocaleLowerCase('en-US');
-      return c.includes('tarih') || c.includes('gün') || c.includes('menü');
-    }));
+    const headerRowIndex = findStudentMenuHeader(rows);
 
     if (headerRowIndex === -1) {
       return { stats: null, menu: [] };

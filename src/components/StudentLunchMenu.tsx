@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Utensils } from 'lucide-react';
+import { findStudentMenuHeader } from './studentMenuHeader';
 
 interface MenuData {
     date: string;
@@ -75,11 +76,7 @@ export function StudentLunchMenu() {
                 const rows = parseCSV(csv);
 
                 // Identify Columns Dynamically with locale-agnostic matching
-                // Ultra-flexible: Find any row that looks like a header (contains Tarih, Gün, or Menü)
-                const headerRowIndex = rows.findIndex(r => r.some(cell => {
-                    const c = cell.toLocaleLowerCase('en-US');
-                    return c.includes('tarih') || c.includes('gün') || c.includes('menü');
-                }));
+                const headerRowIndex = findStudentMenuHeader(rows);
 
                 if (headerRowIndex === -1) {
                     setMenu(null);
