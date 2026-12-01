@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { motion, AnimatePresence } from 'motion/react';
 import { Utensils, Star, ExternalLink, Calendar, Clock, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { findStudentMenuHeader } from '../components/studentMenuHeader';
+import { parseStudentMenuHeader } from '../components/studentMenuHeader';
 import { toast } from 'sonner';
 import { StarExplosion } from '../components/StarExplosion';
 
@@ -35,7 +35,7 @@ export function OgrenciYemek() {
   const [showLunchExplosion, setShowLunchExplosion] = useState(false);
   const [showDinnerExplosion, setShowDinnerExplosion] = useState(false);
 
-  const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/export?format=csv&gid=711889518';
+  const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/gviz/tq?tqx=out:csv&gid=711889518';
   const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfGI7KHuI88wiAmawaEPMsqsGRJXRwNXRnVAAj__ZDmaCrZRw/formResponse';
 
   const fetchData = async () => {
@@ -107,13 +107,12 @@ export function OgrenciYemek() {
     if (currentRow.length > 0) rows.push(currentRow);
 
     // 2. Identify Header & Columns Dynamically
-    const headerRowIndex = findStudentMenuHeader(rows);
+    const { index: headerRowIndex, labels: headerRow } = parseStudentMenuHeader(rows);
 
     if (headerRowIndex === -1) {
       return { stats: null, menu: [] };
     }
 
-    const headerRow = rows[headerRowIndex];
     const findCol = (terms: string[]) => {
       const found = headerRow.findIndex(cell => {
         const cleanCell = cell.toLocaleLowerCase('en-US').trim();

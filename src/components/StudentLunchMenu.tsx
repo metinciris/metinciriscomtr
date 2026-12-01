@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Utensils } from 'lucide-react';
-import { findStudentMenuHeader } from './studentMenuHeader';
+import { parseStudentMenuHeader } from './studentMenuHeader';
 
 interface MenuData {
     date: string;
@@ -15,7 +15,7 @@ export function StudentLunchMenu() {
     const [loading, setLoading] = useState(true);
     const [hasData, setHasData] = useState(true);
 
-    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/export?format=csv&gid=711889518';
+    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1rXB81K4CkGT1wrtRGOnqVVRZB8g5GxpvP4TqAXu4BSE/gviz/tq?tqx=out:csv&gid=711889518';
 
     const formatDate = (date: Date) => {
         const day = String(date.getDate()).padStart(2, '0');
@@ -76,7 +76,7 @@ export function StudentLunchMenu() {
                 const rows = parseCSV(csv);
 
                 // Identify Columns Dynamically with locale-agnostic matching
-                const headerRowIndex = findStudentMenuHeader(rows);
+                const { index: headerRowIndex, labels: headerRow } = parseStudentMenuHeader(rows);
 
                 if (headerRowIndex === -1) {
                     setMenu(null);
@@ -84,7 +84,6 @@ export function StudentLunchMenu() {
                     return;
                 }
 
-                const headerRow = rows[headerRowIndex];
                 const findCol = (terms: string[]) => {
                     const found = headerRow.findIndex(cell => {
                         const cleanCell = cell.toLocaleLowerCase('en-US').trim();
