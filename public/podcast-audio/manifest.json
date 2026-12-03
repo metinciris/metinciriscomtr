@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-01T19:34:49.263730+00:00",
+  "generated_at": "2026-12-03T00:43:06.301340+00:00",
   "entries": {
     "9f145e801db5f3e2f2a68fd5": {
       "title": "Pleomorfik Adenomdan Kaynaklanan Miyoeptelyal Tipte Karsinom: 50 Vakanın Histogenetik Analizi, Klasik Tükürük Bezi Kanalı Tipine Göre Çok Sayıda İstatistiksel Olarak Anlamlı Farklılık Gösterdiğini Kanıtlıyor.",
@@ -272,6 +272,15 @@
       "file": "dbef7da8250e619af8d6337d.mp3",
       "generated_at": "2026-11-22T09:56:04.781924+00:00"
     },
+    "84889978d8b6a65db750309c": {
+      "title": "Karaciğerin sinüzoidal tip anjiyosarkoması: kendine özgü klinik seyri olan zorlu bir tanı.",
+      "journal": "Histopathology",
+      "pmid": "43115024",
+      "fingerprint": "703a293e13825bdfb9728e9184e483cd859dcb932e77da1ad90de22937182a7f",
+      "engine": "ema-lightning",
+      "file": "84889978d8b6a65db750309c.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
+    },
     "89c5475230fe995b47d590e1": {
       "title": "Mide gastrointestinal stromal tümöründe yeni bir ALK-EML4 füzyonu: ortaya çıkan tedavi seçeneklerine doğru.",
       "journal": "Histopathology",
@@ -351,15 +360,6 @@
       "fingerprint": "08bd3a09a652b556a4bf2d2b0450ef320fae905b1cb0008818f4806952efdb72",
       "engine": "ema-lightning",
       "file": "75c5abe54614dcf25b25207d.mp3",
-      "generated_at": "2026-11-22T09:56:04.781924+00:00"
-    },
-    "0162a14cb49bf5ec082f07d0": {
-      "title": "30 vakanın klinikopatolojik ve genetik analizine dayalı olarak primer kutanöz apokrin karsinomun nosolojik yeniden değerlendirilmesi.",
-      "journal": "Histopathology",
-      "pmid": "42548114",
-      "fingerprint": "7c516093816a2fe9d914cf06e1fbaf45305f819045971798325cea288f030d69",
-      "engine": "ema-lightning",
-      "file": "0162a14cb49bf5ec082f07d0.mp3",
       "generated_at": "2026-11-22T09:56:04.781924+00:00"
     },
     "5bf77cc37fdd44da38d30354": {
@@ -443,14 +443,14 @@
       "file": "84a93ca8da5bb515012c26ef.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
     },
-    "428657271eb2fdd98b3a65a4": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
+    "41f60d1ce717c8ecc5b92b05": {
+      "title": "CTNNB1 mutasyonlu endometrioid karsinom ile ilişkili, adenoma malignum benzeri miyoinvazyon gösteren atipik polipoid adenomiyoma.",
+      "journal": "Virchows Archiv",
+      "pmid": "43113759",
+      "fingerprint": "cfa1c6e2f2b7a3d15e6a9b755d2546916d538f24ef3ad5e02578371d816cac7b",
       "engine": "ema-lightning",
-      "file": "428657271eb2fdd98b3a65a4.mp3",
-      "generated_at": "2026-12-01T19:34:49.263730+00:00"
+      "file": "41f60d1ce717c8ecc5b92b05.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
     },
     "147cacff0d3442cd278a4cf6": {
       "title": "Jinekolojik ve abdominopelvik yumuşak dokuların MEIS1/2::NCOA1/2 yeniden düzenlenmiş iğsi hücreli sarkomları: adipositik ve rabdomiyoblastik farklılaşma ile morfolojik spektrumun genişletilmesi.",
@@ -533,14 +533,32 @@
       "file": "2f3d216c9347fc097daaae87.mp3",
       "generated_at": "2026-11-26T11:05:03.951479+00:00"
     },
-    "5f543a6deda635d41586b31d": {
-      "title": "Yeni önerilen \"Miyojenik Farklılaşma Gösteren Miksoid Mezenkimal Neoplazmlar\" ve CRTC1::MRTFB(MKL2) gen füzyonunda düz kas belirteci ekspresyonu sınırlı olabilir.",
-      "journal": "Virchows Archiv",
-      "pmid": "43068995",
-      "fingerprint": "758401d7b1782c91a279d68537777322992e082c06c4378af269463f669c0aa6",
+    "74d2d2fd90d82da39b581205": {
+      "title": "Daha fazla verinin yeterli olmadığı durumlarda: geniş bir sevk popülasyonunda dolaylı referans aralığı tahmini.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43116670",
+      "fingerprint": "9df1d42572fa25551d199fdad643b3b3c522b7c9bef474a5c4a8bf607d528010",
       "engine": "ema-lightning",
-      "file": "5f543a6deda635d41586b31d.mp3",
-      "generated_at": "2026-11-24T12:39:15.340590+00:00"
+      "file": "74d2d2fd90d82da39b581205.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
+    },
+    "3b65690394260d862772e783": {
+      "title": "Anatomik patolojide ikinci görüş: tanısal uyumsuzluk, hasta güvenliği ve kalite güvencesi.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43116669",
+      "fingerprint": "4c0f920e3393e5e466113e0324c602fdfc37a4baa2ef9cfb53334bfe3a1cc5bd",
+      "engine": "ema-lightning",
+      "file": "3b65690394260d862772e783.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
+    },
+    "640b7823d458409abb7a0020": {
+      "title": "Büyük bir akademik tıp merkezinin klinik laboratuvarındaki Bakım Ortamı değerlendirme toplantıları: Bulguların ve eğilimlerin 6 yıllık retrospektif analizi.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43116668",
+      "fingerprint": "25c21fe11e4dd2af42398338fe9f601d592598cd02d99d937dc02452315d0051",
+      "engine": "ema-lightning",
+      "file": "640b7823d458409abb7a0020.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
     },
     "4c23e3cf5551c56e9b4d1833": {
       "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanı sonuçları.",
@@ -559,15 +577,6 @@
       "engine": "ema-lightning",
       "file": "71f06b1447b38b3c7710a4b9.mp3",
       "generated_at": "2026-11-23T10:55:33.268793+00:00"
-    },
-    "de262a3c3581873b272eb5eb": {
-      "title": "Testis tunika vaginalisinin mezotelyoması: Mezotelyal malignite belirteçlerinin değerlendirildiği 15 hastanın klinikopatolojik çalışması.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43068469",
-      "fingerprint": "6927065121e6bc1533ff750ea4ade1df849888fbe1455238b5b74883d2810b5d",
-      "engine": "ema-lightning",
-      "file": "de262a3c3581873b272eb5eb.mp3",
-      "generated_at": "2026-12-01T19:34:49.263730+00:00"
     },
     "2b18fda3211a258f1431c5cd": {
       "title": "Sağlık hizmeti ağında trombosit ürünlerinin kullanım uygulamalarını ve israfını sorgulamak için süreç madenciliğinden yararlanma.",
@@ -604,33 +613,6 @@
       "engine": "ema-lightning",
       "file": "75b4d971f744b45f398e96e9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "6ccf8be1869c8f59297bd021": {
-      "title": "Patolojide moleküler sınıflandırmanın (beklenmedik) sonuçları: merkezi sinir sistemi tümörlerinden çıkarılan dersler.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43009320",
-      "fingerprint": "297451f61ceac30aad2eed379ecf4b8763cce1fd5196265f43f48fbbc1993c1a",
-      "engine": "ema-lightning",
-      "file": "6ccf8be1869c8f59297bd021.mp3",
-      "generated_at": "2026-12-01T19:34:49.263730+00:00"
-    },
-    "addc5405bec471efaf7c755d": {
-      "title": "Evre 0 hematogonlar temelde CD9 ekspresyonundan yoksundur: hematogon alt grupları ve miyeloid blastların karşılaştırmalı immünofenotipik analizi.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "42998291",
-      "fingerprint": "b733e672c706127db50a86047e32e5ce90d914912bdfa384f52131ec1ce944b8",
-      "engine": "ema-lightning",
-      "file": "addc5405bec471efaf7c755d.mp3",
-      "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "caa6e39f331693bfb5291114": {
-      "title": "Mycobacterium tuberculosis ve tüberküloz dışı mikobakterilerin sıvı kültür tabanlı tanımlanması için gerçek zamanlı polimeraz zincir reaksiyonu ve yeni nesil sekanslama yöntemlerinin geliştirilmesi ve doğrulanması.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "42995409",
-      "fingerprint": "f02c60ea5ed845eb95e99596d79f74e80713fb459b447707fbab28f21194ffee",
-      "engine": "ema-lightning",
-      "file": "caa6e39f331693bfb5291114.mp3",
-      "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
     "61065ac12dd8d096e75ca4d8": {
       "title": "Klinik olarak ilerlemiş yumurtalık kanserinde TP53 Y220C hotspot mutasyonu: Sıklığı ve genomik özellikleri.",
@@ -1082,69 +1064,23 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "d0358b7b245f55fcaa7f608b": {
-      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42750419",
-      "fingerprint": "ccfb6687cd940104f7a9e85d6397e1ade80ffa41dac2dcaeb5ea6fdae7f0aefb",
-      "file": "d0358b7b245f55fcaa7f608b.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
+    "be3cc8141d250c6f0a40a00d": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
+      "journal": "Archives of Pathology & Laboratory Medicine",
+      "pmid": "43042959",
+      "fingerprint": "0d781a65b1a5acfb418bce14ffbd9d7f3b776a94cd7bcb13eb2f46bb14d62dee",
+      "engine": "ema-lightning",
+      "file": "be3cc8141d250c6f0a40a00d.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
     },
-    "84889978d8b6a65db750309c": {
-      "title": "Karaciğerin sinüzoidal tip anjiyosarkoması: kendine özgü klinik seyri olan zorlu bir tanı.",
-      "journal": "Histopathology",
-      "pmid": "43115024",
-      "fingerprint": "d7db00f2f22805fb9e3c8a3e990cb833d9125302d97a273f72ad84df9eca634e",
-      "file": "84889978d8b6a65db750309c.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
-    },
-    "41f60d1ce717c8ecc5b92b05": {
-      "title": "CTNNB1 mutasyonlu endometrioid karsinom ile ilişkili, adenoma malignum benzeri miyoinvazyon gösteren atipik polipoid adenomiyoma.",
-      "journal": "Virchows Archiv",
-      "pmid": "43113759",
-      "fingerprint": "3f99ce53b8ee1c449310cc5beecd9734fa6d57fad0b21a5ea9fff0fabba6bbab",
-      "file": "41f60d1ce717c8ecc5b92b05.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
-    },
-    "74d2d2fd90d82da39b581205": {
-      "title": "Daha fazla verinin yeterli olmadığı durumlarda: geniş bir sevk popülasyonunda dolaylı referans aralığı tahmini.",
+    "891d57ef56b1c22c3aeabe5c": {
+      "title": "Testis tunika vaginalisinin mezotelyoması: mezotelyal malignite belirteçlerinin değerlendirilmesiyle birlikte 15 hastanın klinikopatolojik çalışması.",
       "journal": "American Journal of Clinical Pathology",
-      "pmid": "43116670",
-      "fingerprint": "736a22ef52ae760c934e10c55c904212d339910122613d40602ed2e58b8b946c",
-      "file": "74d2d2fd90d82da39b581205.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
-    },
-    "3b65690394260d862772e783": {
-      "title": "Anatomik patolojide ikinci görüş: tanısal uyumsuzluk, hasta güvenliği ve kalite güvencesi.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43116669",
-      "fingerprint": "3357b4fb2b17745c0b1cc9d97d5944df933151e9b7941227ee8021028b71f8be",
-      "file": "3b65690394260d862772e783.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
-    },
-    "640b7823d458409abb7a0020": {
-      "title": "Büyük bir akademik tıp merkezinin klinik laboratuvarındaki Bakım Ortamı değerlendirme toplantıları: Bulguların ve eğilimlerin 6 yıllık retrospektif analizi.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43116668",
-      "fingerprint": "2dd05b49ac43c604bdfb283a6da915da792a1b24f3ef6597f94d635cd299881b",
-      "file": "640b7823d458409abb7a0020.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
-    },
-    "ecf901b2e723ffde3ac6f25b": {
-      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanseri önlemeye yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
-      "journal": "Pathology",
-      "pmid": "42888105",
-      "fingerprint": "29edf2571ac446335c475b106cc0216839ce0e80b48a9851219e40e601693ee8",
-      "file": "ecf901b2e723ffde3ac6f25b.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "1d4ea9c9492c4ac4b8884f4a": {
-      "title": "Çocuklarda kemik tümörlerinde hassas tanı: pratik hususlar ve uygulama güncellemeleri.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43086918",
-      "fingerprint": "08de6a8a36305fc486959250fcedb6a42b367027a48a02738d29a952f97ba70a",
-      "file": "1d4ea9c9492c4ac4b8884f4a.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
+      "pmid": "43068469",
+      "fingerprint": "71d80b21944cc07b5523ff11c16072e91b2916be80561e2b8af48142b3fae2e4",
+      "engine": "ema-lightning",
+      "file": "891d57ef56b1c22c3aeabe5c.mp3",
+      "generated_at": "2026-12-03T00:43:06.301340+00:00"
     }
   }
 }
