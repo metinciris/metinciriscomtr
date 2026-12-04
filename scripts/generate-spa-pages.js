@@ -861,6 +861,12 @@ async function main() {
   const rawIndexContent = readFileSync(indexPath, 'utf8');
   const registry = parseRegistry(readFileSync(registryPath, 'utf8'));
   const sitemapEntries = new Map();
+  // Use the same panel data as the React NGS page; no hand-maintained second list.
+  const ngsSource = readFileSync(join(rootDir, 'src', 'data', 'ngsPanelData.ts'), 'utf8');
+  const ngsCompiled = ts.transpileModule(ngsSource, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const ngs = await import('data:text/javascript;base64,' + Buffer.from(ngsCompiled).toString('base64'));
 
   console.log('SPA sayfaları ve statik SEO içerikleri üretiliyor...');
 
@@ -967,7 +973,26 @@ async function main() {
       }
     }
 
+    if (meta.slug === 'ngs') {
+      // The actual gene lists are visible even to readers without JavaScript.
+      const staticNgs = `<main class="initial-static-content">
+        <h1>SDÜ Patoloji — DNA ve RNA NGS panel kapsamı</h1>
+        <p>Onkoloğunuzun istediği genleri ve biyobelirteçleri bu listeyle karşılaştırabilirsiniz. JavaScript etkinleştirildiğinde gen araması ve YZ istem oluşturucu kullanılabilir.</p>
+        <p><a href="/ngs/panel-kapsami.txt">Yapay zekâ için düz metin panel kapsamı</a> · <a href="/ngs_afis.pdf">NGS rehberi ve afişi (PDF)</a></p>
+        <h2>Pan-Kanser DNA Paneli (${ngs.NGS_DNA_GENES.length} benzersiz gen adı)</h2>
+        <p>${escapeHtml(ngs.NGS_DNA_GENES.join(', '))}</p>
+        <h2>RNA Füzyon Paneli (${ngs.NGS_RNA_GENES.length} benzersiz gen adı)</h2>
+        <p>${escapeHtml(ngs.NGS_RNA_GENES.join(', '))}</p>
+        <h2>Kapsam ve sınırlar</h2>
+        <ul>${ngs.NGS_SCOPE_NOTES.map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul>
+      </main>`;
+      html = injectRoot(html, staticNgs);
+    }
+
     writeRoute(routePath, html);
+    if (meta.slug === 'ngs') {
+      writeFileSync(join(distDir, 'ngs', 'panel-kapsami.txt'), ngs.NGS_PANEL_TEXT + '\n', 'utf8');
+    }
 
     if (!meta.noindex) {
       addSitemapEntry(
@@ -1256,6 +1281,8 @@ async function main() {
     });
     llmsLines.push('');
   }
+
+  llmsLines.push('## NGS panel kapsamı', '- [DNA ve RNA gen listeleri (düz metin)](' + SITE_URL + '/ngs/panel-kapsami.txt): Gen listeleri ve analitik kapsam sınırları.', '');
 
   writeFileSync(join(distDir, 'llms.txt'), `${llmsLines.join('\n')}\n`, 'utf8');
 
