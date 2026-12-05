@@ -31,19 +31,25 @@ export const getStructuredData = (pageId: string) => {
     const sameAsLinks = [
         "https://www.linkedin.com/in/patoloji",
         "https://github.com/metinciris",
-        "https://fb.com/patoloji"
+        "https://fb.com/patoloji",
+        "https://orcid.org/0000-0002-5619-4989",
+        "https://scholar.google.com/citations?user=zEF_KLsAAAAJ&hl=tr"
     ];
 
     const personEntity = {
         "@type": "Person",
-        "@id": `${BASE_URL}/#person`,
+        "@id": `${BASE_URL}/#kisi`,
         "name": "Prof. Dr. İbrahim Metin Çiriş",
         "alternateName": "Prof Dr Metin Çiriş",
         "jobTitle": "Tıbbi Patoloji Uzmanı",
         "description": "Tanısal patoloji, moleküler patoloji ve dijital patoloji alanlarında çalışan tıbbi patoloji uzmanı.",
         "url": BASE_URL,
         "image": `${BASE_URL}/img/metinciris.avif`,
+        "worksFor": { "@type": "CollegeOrUniversity", "@id": `${BASE_URL}/#kurum`, "name": "Süleyman Demirel Üniversitesi" },
         "knowsAbout": [
+            "Yeni nesil dizileme (NGS)",
+            "Meme patolojisi",
+            "Üropatoloji",
             "Tıbbi patoloji",
             "Tanısal patoloji",
             "Moleküler patoloji",
@@ -57,13 +63,13 @@ export const getStructuredData = (pageId: string) => {
 
     const websiteEntity = {
         "@type": "WebSite",
-        "@id": `${BASE_URL}/#website`,
+        "@id": `${BASE_URL}/#site`,
         "url": BASE_URL,
         "name": "Prof. Dr. İbrahim Metin Çiriş",
         "description": "Tıbbi patoloji uzmanının profesyonel web sitesi",
         "inLanguage": "tr-TR",
         "publisher": {
-            "@id": `${BASE_URL}/#person`
+            "@id": `${BASE_URL}/#kisi`
         }
     };
 
@@ -74,10 +80,10 @@ export const getStructuredData = (pageId: string) => {
         "name": page.title,
         "description": page.description,
         "isPartOf": {
-            "@id": `${BASE_URL}/#website`
+            "@id": `${BASE_URL}/#site`
         },
         "inLanguage": "tr-TR",
-        ...(isHome || pageId === "kartvizit" ? { "mainEntity": { "@id": `${BASE_URL}/#person` } } : {})
+        ...(isHome || pageId === "kartvizit" ? { "mainEntity": { "@id": `${BASE_URL}/#kisi` } } : {})
     };
 
     const navigationEntity = {
