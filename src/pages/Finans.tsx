@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { TrendingUp, Info, ArrowUpRight } from 'lucide-react';
 
@@ -7,44 +7,64 @@ import { TrendingUp, Info, ArrowUpRight } from 'lucide-react';
 // Veriler TradingView piyasa kaynakları ve Resmi Kurumlar (TCMB, TÜİK) üzerinden alınmaktadır.
 // Piyasa bazlı göstergeler (Döviz, Altın, Tahvil) canlıdır; Makro veriler (Enflasyon, Faiz) periyodik güncellenir.
 
-// --- Robust TradingView Widget (with Link Masking) ---
+// Isolate each embed from React lifecycle and provide a visible recovery path.
 const RobustTradingViewWidget = ({ symbol, title, height = 280 }: { symbol: string; title: string; height?: number }) => {
     const container = useRef<HTMLDivElement>(null);
+    const [attempt, setAttempt] = useState(0);
+    const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+    const sourceUrl = 'https://www.tradingview.com/symbols/' + symbol.replace(':', '-') + '/';
 
     useEffect(() => {
-        const script = document.createElement("script");
-        script.src = "https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js";
-        script.type = "text/javascript";
+        const host = container.current;
+        if (!host) return;
+        setStatus('loading');
+        const wrapper = document.createElement('div');
+        wrapper.className = 'tradingview-widget-container';
+        const target = document.createElement('div');
+        target.className = 'tradingview-widget-container__widget';
+        wrapper.appendChild(target);
+        const script = document.createElement('script');
+        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
         script.async = true;
-        script.innerHTML = JSON.stringify({
-            "symbol": symbol,
-            "width": "100%",
-            "height": height,
-            "locale": "tr",
-            "dateRange": "12M",
-            "colorTheme": "light",
-            "isTransparent": false,
-            "autosize": true,
-            "largeChartUrl": ""
+        script.textContent = JSON.stringify({
+            symbol, width: '100%', height, locale: 'tr', dateRange: '12M',
+            colorTheme: 'light', isTransparent: false, autosize: false, largeChartUrl: ''
         });
-
-        if (container.current) {
-            container.current.innerHTML = '';
-            container.current.appendChild(script);
-        }
-    }, [symbol, height]);
+        let active = true;
+        const loaded = () => { if (active) setStatus('ready'); };
+        const failed = () => { if (active) setStatus('error'); };
+        const observer = new MutationObserver(() => {
+            const frame = wrapper.querySelector('iframe');
+            if (frame) frame.addEventListener('load', loaded, { once: true });
+        });
+        observer.observe(wrapper, { childList: true, subtree: true });
+        script.onerror = failed;
+        host.replaceChildren(wrapper);
+        wrapper.appendChild(script);
+        const timeout = window.setTimeout(() => {
+            if (!wrapper.querySelector('iframe')) failed();
+            else setStatus(previous => previous === 'loading' ? 'error' : previous);
+        }, 15000);
+        return () => {
+            active = false;
+            observer.disconnect();
+            window.clearTimeout(timeout);
+            wrapper.remove();
+        };
+    }, [symbol, height, attempt]);
 
     return (
-        <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex flex-col gap-3 relative group overflow-hidden hover:shadow-md transition-shadow">
+        <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex flex-col gap-3 overflow-hidden">
             <h3 className="text-lg font-semibold text-slate-800 flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2">
-                    {title}
-                </span>
-                <ArrowUpRight size={18} className="text-slate-300 group-hover:text-indigo-500 transition-colors" />
+                {title}
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={title + ' TradingView kaynağı'}><ArrowUpRight size={18} /></a>
             </h3>
-            <div className="tradingview-widget-container" ref={container}></div>
-            {/* Link Masking Layer */}
-            <div className="absolute inset-0 bg-transparent z-10 cursor-default" />
+            <div ref={container} style={{ minHeight: status === 'error' ? 0 : height }} />
+            {status === 'loading' && <p role="status" className="text-sm text-slate-500">Piyasa verisi yükleniyor…</p>}
+            {status === 'error' && <div role="status" className="text-sm text-slate-600">
+                Veri kaynağına ulaşılamadı. <button type="button" className="underline" onClick={() => setAttempt(n => n + 1)}>Tekrar dene</button>
+            </div>}
+            <a className="text-xs text-indigo-600 underline" href={sourceUrl} target="_blank" rel="noopener noreferrer">TradingView üzerinde görüntüle</a>
         </div>
     );
 };
@@ -107,7 +127,7 @@ export function Finans() {
                     <RobustTradingViewWidget symbol="FX_IDC:XAUTRYG" title="Gram Altın (TL)" />
                     <RobustTradingViewWidget symbol="FX_IDC:EURTRY" title="Euro / TL" />
                     <RobustTradingViewWidget symbol="TVC:GOLD" title="Ons Altın (USD)" />
-                    <RobustTradingViewWidget symbol="TVC:USOIL" title="Ham Petrol (Brent)" />
+                    <RobustTradingViewWidget symbol="TVC:UKOIL" title="Brent Petrol (USD)" />
                     <RobustTradingViewWidget symbol="BITSTAMP:BTCUSD" title="Bitcoin / USD" />
                 </div>
 
@@ -118,7 +138,7 @@ export function Finans() {
                 <div className="flex items-start gap-4 text-slate-600 leading-relaxed text-sm">
                     <Info className="text-indigo-600 shrink-0 mt-1" size={20} />
                     <p>
-                        Bu sayfada sunulan <strong>Canlı Piyasa Verileri</strong> (Döviz, Altın, Emtia, Kripto) TradingView altyapısı ile global piyasalardan anlık olarak çekilmektedir. Buradaki bilgiler yalnızca bilgilendirme amaçlıdır, yatırım tavsiyesi değildir ve doğruluğu garanti edilmez.
+                        Bu sayfada sunulan <strong>Canlı Piyasa Verileri</strong> (Döviz, Altın, Emtia, Kripto) TradingView altyapısı ile global piyasalardan sağlayıcının veri erişimine bağlı olarak canlı veya gecikmeli gösterilmektedir. Buradaki bilgiler yalnızca bilgilendirme amaçlıdır, yatırım tavsiyesi değildir ve doğruluğu garanti edilmez.
                     </p>
                 </div>
             </div>
