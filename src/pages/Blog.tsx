@@ -812,7 +812,26 @@ function BlogList({
   );
 }
 
+const BLOG_FONT_KEY = 'blog-reading-font-size';
+
 function BlogPostDetail({ post, posts }: { post: BlogPost; posts: BlogPost[] }) {
+  const [largeText, setLargeText] = useState(() => {
+    try {
+      return window.localStorage.getItem(BLOG_FONT_KEY) === 'large';
+    } catch {
+      return false;
+    }
+  });
+
+  function changeFontSize(large: boolean) {
+    setLargeText(large);
+    try {
+      window.localStorage.setItem(BLOG_FONT_KEY, large ? 'large' : 'normal');
+    } catch {
+      // Reading controls remain usable when storage is unavailable.
+    }
+  }
+
   const index = posts.findIndex((candidate) => candidate.id === post.id);
   const newerPost = index > 0 ? posts[index - 1] : null;
   const olderPost = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
@@ -938,7 +957,20 @@ function BlogPostDetail({ post, posts }: { post: BlogPost; posts: BlogPost[] }) 
       </header>
 
       <article className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:p-10">
-        <div className="blog-content-markdown max-w-none">
+        <div className="mb-5 flex justify-end gap-2" role="group" aria-label="Yazı boyutu">
+          {([false, true] as const).map((large) => (
+            <button
+              key={String(large)}
+              type="button"
+              aria-pressed={largeText === large}
+              onClick={() => changeFontSize(large)}
+              className={`min-h-11 min-w-11 rounded-lg border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 ${largeText === large ? 'bg-green-700 border-green-700 text-white' : 'bg-white border-gray-300 text-gray-700'}`}
+            >
+              {large ? 'A+' : 'Normal'}
+            </button>
+          ))}
+        </div>
+        <div className={`blog-content-markdown max-w-none${largeText ? ' blog-content-large' : ''}`}>
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
             {sanitizedBody}
           </ReactMarkdown>
