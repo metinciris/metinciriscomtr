@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T10:55:46.901503+00:00",
+  "generated_at": "2026-12-06T10:34:14.329939+00:00",
   "entries": {
     "a84188ed1ed56a3f62a0789a": {
       "title": "Tamamlayıcı Tedaviden Triyaj'a: Erişkin Tip Diffüz Gliomalarda DSÖ CNS5 İş Akışlarını Geliştirmek İçin qPCR ile Tespit Edilebilir Bir Metilasyon Paneli.",
@@ -81,15 +81,6 @@
       "fingerprint": "15297c8ef693ed63aef0536a32ecf979c743e12ca4b1db3166e10e4c21d7ba7a",
       "engine": "ema-lightning",
       "file": "60721010eb477b8a89b41b09.mp3",
-      "generated_at": "2026-11-20T10:11:41.073410+00:00"
-    },
-    "36ccda2504773fd639b641ba": {
-      "title": "CD40 ekspresyonu, klasik Hodgkin lenfoması ile ALK-negatif anaplastik büyük hücreli lenfoma arasında ayrım yapmada son derece hassas ve spesifiktir.",
-      "journal": "Modern Pathology",
-      "pmid": "43051594",
-      "fingerprint": "d7e4c3d0b25306593fbf8c7b1b5772897350d5f651389b0987a0ae2cfec43254",
-      "engine": "ema-lightning",
-      "file": "36ccda2504773fd639b641ba.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
     "bcd81587840471be138d124e": {
@@ -326,15 +317,6 @@
       "file": "72a6b492aedf0da0792fe582.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
-    "6a08ec49bc11d08481741ae4": {
-      "title": "Karaciğerin sinüzoidal tip anjiyosarkoması: kendine özgü klinik seyri olan, zorlu bir tanı.",
-      "journal": "Histopathology",
-      "pmid": "43115024",
-      "fingerprint": "c38d5342ba4329d65b8c310b1c992f24cd792593a3571890ff72ef8e6adca603",
-      "engine": "ema-lightning",
-      "file": "6a08ec49bc11d08481741ae4.mp3",
-      "generated_at": "2026-12-05T10:55:46.901503+00:00"
-    },
     "89c5475230fe995b47d590e1": {
       "title": "Mide gastrointestinal stromal tümöründe yeni bir ALK-EML4 füzyonu: ortaya çıkan tedavi seçeneklerine doğru.",
       "journal": "Histopathology",
@@ -524,24 +506,6 @@
       "file": "81bd07015488ca3b55f81559.mp3",
       "generated_at": "2026-11-28T10:38:11.639165+00:00"
     },
-    "b2682f9a15e88d537ec50a50": {
-      "title": "Çocukluk çağında Netherton sendromunda skuamöz hücreli karsinomun ilk tanımlanması - onkolojik pediatrik patoloji ve pediatrik onkolojide nadir görülen bir tümör riski hastalığının patogenezi üzerine düşünceler.",
-      "journal": "Virchows Archiv",
-      "pmid": "43079055",
-      "fingerprint": "fcd9374fee316f4ecdcad472448cdd4ada28084b364b70bbdcc69299e7914bf1",
-      "engine": "ema-lightning",
-      "file": "b2682f9a15e88d537ec50a50.mp3",
-      "generated_at": "2026-11-26T11:05:03.951479+00:00"
-    },
-    "2f3d216c9347fc097daaae87": {
-      "title": "EWSR1::ATF1 füzyonu içeren primer kutanöz ekstraenterik malign gastrointestinal nöroektodermal tümör (e-GNET).",
-      "journal": "Virchows Archiv",
-      "pmid": "43079054",
-      "fingerprint": "2813c9caf4710c8fd8760ae6df51f401674a0f6aa889261a2d19052d4990e0b8",
-      "engine": "ema-lightning",
-      "file": "2f3d216c9347fc097daaae87.mp3",
-      "generated_at": "2026-11-26T11:05:03.951479+00:00"
-    },
     "c6d98f461974c0125cf8d6da": {
       "title": "TROP2 immünohistokimyası, meme karsinomlarında, benign meme lezyonlarında ve birçok meme dışı karsinomda yaygın ekspresyon göstermektedir.",
       "journal": "American Journal of Clinical Pathology",
@@ -639,15 +603,6 @@
       "fingerprint": "bf58d6f5580fa0035a6751919fae0bea2b5d4b7b66e3dfc1c9e4fe14ce36d2a5",
       "engine": "ema-lightning",
       "file": "6e8c499a97a97e3d4cfaaae1.mp3",
-      "generated_at": "2026-12-05T10:55:46.901503+00:00"
-    },
-    "f73f08fba4fc25ce402d8132": {
-      "title": "Meme İğne Biyopsisi Sonrasında Kalıntı Karsinom Bulunmayan Hastaların Klinikopatolojik ve Radyolojik Özellikleri: Tek Kurum Vaka Serisi.",
-      "journal": "Human Pathology",
-      "pmid": "43132197",
-      "fingerprint": "d0a969e513705bd732f04c607c0fa08c7a535e75baf09b0e972f9decd09c5d8b",
-      "engine": "ema-lightning",
-      "file": "f73f08fba4fc25ce402d8132.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
     "61065ac12dd8d096e75ca4d8": {
@@ -811,6 +766,15 @@
       "engine": "ema-lightning",
       "file": "764cce4da1fd69fa4e5d35f0.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
+    },
+    "ecf901b2e723ffde3ac6f25b": {
+      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanseri önlemeye yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
+      "journal": "Pathology",
+      "pmid": "42888105",
+      "fingerprint": "2e08957e46c76d9e0fcfc6dfaf25dcd7867a2cb464cf5808288ea9361d6a5c22",
+      "engine": "ema-lightning",
+      "file": "ecf901b2e723ffde3ac6f25b.mp3",
+      "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
     "887422f2b1e5a584a79169ac": {
       "title": "Queensland eyaletinde genetik ve genomik testlerin gelişen manzarasını incelemek.",
@@ -1073,14 +1037,50 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "ecf901b2e723ffde3ac6f25b": {
-      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanseri önlemeye yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
-      "journal": "Pathology",
-      "pmid": "42888105",
-      "fingerprint": "2e08957e46c76d9e0fcfc6dfaf25dcd7867a2cb464cf5808288ea9361d6a5c22",
+    "c239b60f93356c752dc7ec06": {
+      "title": "Kolorektal kanserde SARIFA: invaziv ön cephede farklı biyolojiyi gösteren basit bir H&E belirteci.",
+      "journal": "Virchows Archiv",
+      "pmid": "43139942",
+      "fingerprint": "3e23f334d780185e6c67dd81a90c103a0098180a306aa3c1f106d4cbc535b42f",
       "engine": "ema-lightning",
-      "file": "ecf901b2e723ffde3ac6f25b.mp3",
-      "generated_at": "2026-12-05T10:55:46.901503+00:00"
+      "file": "c239b60f93356c752dc7ec06.mp3",
+      "generated_at": "2026-12-06T10:34:14.329939+00:00"
+    },
+    "64f318ab9bf963ffc1444d6b": {
+      "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
+      "journal": "Modern Pathology",
+      "pmid": "43138795",
+      "fingerprint": "b96a8c0e4d86aedd4792909afac8e22802440d55a57c89906a6f1290ba9efdaf",
+      "engine": "ema-lightning",
+      "file": "64f318ab9bf963ffc1444d6b.mp3",
+      "generated_at": "2026-12-06T10:34:14.329939+00:00"
+    },
+    "84889978d8b6a65db750309c": {
+      "title": "Karaciğerin sinüzoidal tip anjiyosarkoması: kendine özgü klinik seyri olan zorlu bir tanı.",
+      "journal": "Histopathology",
+      "pmid": "43115024",
+      "fingerprint": "703a293e13825bdfb9728e9184e483cd859dcb932e77da1ad90de22937182a7f",
+      "engine": "ema-lightning",
+      "file": "84889978d8b6a65db750309c.mp3",
+      "generated_at": "2026-12-06T10:34:14.329939+00:00"
+    },
+    "a3228c3346bb64fbb0e92088": {
+      "title": "Desmoplazi ve yüksek dereceli morfoloji, medüller tiroid karsinomunda agresif tümör biyolojisinin farklı kalıplarını yansıtır.",
+      "journal": "Virchows Archiv",
+      "pmid": "43139941",
+      "fingerprint": "8326615907f3b78bfca373a3ae379d95f5a2c8d961f20f47a2179b6138edac5f",
+      "engine": "ema-lightning",
+      "file": "a3228c3346bb64fbb0e92088.mp3",
+      "generated_at": "2026-12-06T10:34:14.329939+00:00"
+    },
+    "eeada54a27cf8dea81a88da2": {
+      "title": "Meme iğne biyopsisi sonrasında kalıntı karsinom saptanmayan hastaların klinikopatolojik ve radyolojik özellikleri: Tek bir kurumda yapılan vaka serisi.",
+      "journal": "Human Pathology",
+      "pmid": "43132197",
+      "fingerprint": "687b6a6a3a90f16e3d91b862342916924c5968728bb9a0579f12390195222654",
+      "engine": "ema-lightning",
+      "file": "eeada54a27cf8dea81a88da2.mp3",
+      "generated_at": "2026-12-06T10:34:14.329939+00:00"
     }
   }
 }
