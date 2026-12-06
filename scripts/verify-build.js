@@ -89,6 +89,19 @@ if (badBlogPaths.length > 0) console.error('  Hatalı blog issue numaraları:', 
 const sitemapPath = join(dist, 'sitemap.xml');
 const sitemap = readSafe(sitemapPath);
 check('dist/sitemap.xml exists', sitemap !== null);
+const homepage = readSafe(join(dist, 'index.html'));
+const latestBlogJson = readSafe(join(dist, 'blog', 'latest.json'));
+const latestBlog = latestBlogJson === null ? undefined : JSON.parse(latestBlogJson);
+const firstBlogPost = publishedPosts[0];
+check('Ana sayfa yalnızca yayımlanan son blog yazısına bağlanıyor', firstBlogPost
+  ? latestBlog?.title === firstBlogPost.title &&
+    latestBlog?.path === firstBlogPost.path &&
+    latestBlog?.date === firstBlogPost.createdAt &&
+    typeof latestBlog?.opening === 'string' && latestBlog.opening.length <= 321 &&
+    !!homepage?.includes('id="latest-blog-static-heading"') &&
+    homepage.includes(`href="${firstBlogPost.path}"`)
+  : latestBlog === null && !homepage?.includes('id="latest-blog-static-heading"'));
+
 const pitfallHtml = readSafe(join(dist, 'tani-tuzaklari', 'thyroid-capsular-invasion', 'index.html'));
 check('Tanı tuzağı detay sayfası statik HTML üretildi', pitfallHtml !== null && pitfallHtml.includes('Kapsül İnvazyonu'));
 check('Tanı tuzağı sayfasında blog yazıları bölümü var',

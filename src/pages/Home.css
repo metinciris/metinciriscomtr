@@ -497,3 +497,66 @@
     transform: none !important;
   }
 }
+
+/* Son yayımlanan blog yazısı: ana sayfanın son içerik satırı. */
+.home-latest-blog {
+  display: grid;
+  gap: 0.35rem 1.1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #cbd5e1;
+  padding: 1rem 0.15rem 0;
+  color: #0f172a;
+}
+
+.home-latest-blog h2,
+.home-latest-blog time {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.home-latest-blog h2 { margin: 0; font-weight: 700; }
+.home-latest-blog time { color: #475569; }
+
+.home-latest-blog a {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  justify-self: start;
+  min-height: 2.75rem;
+  color: #145737;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.home-latest-blog a:focus-visible {
+  outline: 2px solid #145737;
+  outline-offset: 3px;
+}
+
+.home-latest-blog-story { min-width: 0; }
+
+.home-latest-blog-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.home-latest-blog-opening {
+  display: none;
+  margin: 0 0 0.15rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.home-latest-blog-all { white-space: nowrap; font-size: 0.85rem; }
+
+@media (min-width: 768px) {
+  .home-latest-blog {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: center;
+  }
+  .home-latest-blog-opening { display: block; }
+}

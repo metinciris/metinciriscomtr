@@ -42,6 +42,7 @@ import {
   BAKTIGIM_SUBTITLES,
   UNIVERSITE_SUBTITLES,
 } from '../data/homeSubtitles';
+import { HomeLatestBlog } from '../components/HomeLatestBlog';
 import './Home.css';
 
 interface HomeProps {
@@ -489,6 +490,7 @@ export function Home({ onNavigate }: HomeProps) {
           </div>
 
         </div>
+        <HomeLatestBlog />
       </PageContainer>
       </div>
     </div>

@@ -117,6 +117,16 @@ function makeExcerpt(value, maxLength = 500) {
   return truncateAtWord(stripMarkdown(value), maxLength);
 }
 
+function blogOpening(post) {
+  const firstParagraph = Array.from(post.bodyHtml.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi))
+    .map((match) => stripMarkdown(match[1]))
+    .find((paragraph) => paragraph.length >= 30);
+  if (!firstParagraph) return '';
+  const sentences = [...new Intl.Segmenter('tr', { granularity: 'sentence' })
+    .segment(firstParagraph)].slice(0, 2).map(({ segment }) => segment);
+  return truncateAtWord(sentences.join('').trim(), 320);
+}
+
 function sanitizeRenderedHtml(value = '') {
   return String(value)
     .replace(
@@ -1028,6 +1038,29 @@ async function main() {
   const blogDir = join(distDir, 'blog');
   mkdirSync(blogDir, { recursive: true });
   writeFileSync(join(blogDir, 'posts.json'), `${JSON.stringify(feed)}\n`, 'utf8');
+
+  // The homepage uses the already-published feed, not live GitHub requests.
+  const latest = posts[0] ? {
+    title: posts[0].title,
+    path: posts[0].path,
+    date: posts[0].createdAt,
+    dateLabel: formatDate(posts[0].createdAt),
+    opening: blogOpening(posts[0]),
+  } : null;
+  writeFileSync(join(blogDir, 'latest.json'), `${JSON.stringify(latest)}\n`, 'utf8');
+  if (latest) {
+    const homeHtml = readFileSync(indexPath, 'utf8')
+      .replace(/<\/head>/i, () =>
+        `<script id="home-latest-blog-data" type="application/json">${safeJsonForHtml(latest)}</script>\n<style>@media (width < 768px) {.home-latest-blog-static-intro {display:none}}</style>\n</head>`)
+      .replace(/<\/main>/i, () => `<section aria-labelledby="latest-blog-static-heading">
+        <h2 id="latest-blog-static-heading">Blogda Son Yazı</h2>
+        <time datetime="${escapeHtml(latest.date)}">${escapeHtml(latest.dateLabel)}</time>
+        <p><a href="${escapeHtml(latest.path)}">${escapeHtml(latest.title)}</a></p>
+        ${latest.opening ? `<p class="home-latest-blog-static-intro">${escapeHtml(latest.opening)}</p>` : ''}
+        <a href="/blog/">Tüm yazılar</a>
+      </section></main>`);
+    writeFileSync(indexPath, homeHtml, 'utf8');
+  }
 
   const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
   const newestUpdate = posts[0]?.updatedAt || new Date().toISOString();
