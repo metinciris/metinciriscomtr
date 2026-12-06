@@ -2,6 +2,7 @@
  * Post-build verification script.
  * Checks critical files and patterns to catch common build errors early.
  */
+import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,6 +71,20 @@ check('dist/blog/index.html exists', existsSync(join(dist, 'blog', 'index.html')
 
 const postsJson = join(dist, 'blog', 'posts.json');
 check('dist/blog/posts.json exists', existsSync(postsJson));
+
+const siteUrl = (process.env.SITE_URL || 'https://metinciris.com.tr').replace(/\/+$/, '');
+const publishedPosts = existsSync(postsJson) ? JSON.parse(readFileSync(postsJson, 'utf8')).posts : [];
+const badBlogPaths = publishedPosts.filter((post) =>
+  post.slug !== blogPermalinkSlug(post.number) ||
+  post.path !== `/blog/${post.slug}/` ||
+  !existsSync(join(dist, post.path, 'index.html')) ||
+  blogAliasSlugs(post).some((slug) => {
+    const alias = readSafe(join(dist, 'blog', slug, 'index.html'));
+    return !alias?.includes(`<link rel="canonical" href="${siteUrl}${post.path}">`);
+  }),
+);
+check('Blog kalıcı adresleri ve eski adres yönlendirmeleri üretildi', badBlogPaths.length === 0);
+if (badBlogPaths.length > 0) console.error('  Hatalı blog issue numaraları:', badBlogPaths.map((post) => post.number));
 
 const sitemapPath = join(dist, 'sitemap.xml');
 const sitemap = readSafe(sitemapPath);

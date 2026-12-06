@@ -19,6 +19,7 @@ import { Input } from '../components/ui/input';
 import './Blog.css';
 import { PITFALLS } from '../data/tani-tuzaklari';
 import { pitfallUrl, relatedPitfallIdsForPost } from '../utils/pitfallBlogLinks.js';
+import { blogPermalinkSlug, resolveBlogPost } from '../utils/blogPermalinks.js';
 
 const SITE_URL = 'https://metinciris.com.tr';
 const DEFAULT_POSTS_PER_PAGE = 9;
@@ -93,27 +94,6 @@ function parseRoute(pathname = window.location.pathname): RouteState {
   }
 }
 
-function slugifyTitle(title: string, issueNumber: number): string {
-  const base = title
-    .toLocaleLowerCase('tr-TR')
-    .replace(/[ç]/g, 'c')
-    .replace(/[ğ]/g, 'g')
-    .replace(/[ı]/g, 'i')
-    .replace(/[ö]/g, 'o')
-    .replace(/[ş]/g, 's')
-    .replace(/[ü]/g, 'u')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/&/g, ' ve ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .replace(/-{2,}/g, '-')
-    .slice(0, 90)
-    .replace(/-+$/g, '');
-
-  return `${base || 'blog-yazisi'}-${issueNumber}`;
-}
-
 function stripMarkdown(value: string): string {
   return value
     .replace(/```[\s\S]*?```/g, ' ')
@@ -142,7 +122,7 @@ function makeExcerpt(bodyText: string, maxLength = 500): string {
 function normalizeIssue(issue: GitHubIssue): BlogPost {
   const body = issue.body || '';
   const bodyText = issue.body_text || stripMarkdown(body);
-  const slug = slugifyTitle(issue.title, issue.number);
+  const slug = blogPermalinkSlug(issue.number);
   const labels = issue.labels
     .map((label) => (typeof label === 'string' ? label : label.name || ''))
     .filter(Boolean);
@@ -1134,6 +1114,17 @@ export function Blog() {
     };
   }, []);
 
+  // A legacy address not present in static history can still be recovered
+  // from its immutable issue number when GitHub Pages loads the SPA fallback.
+  const post = route.type === 'post' && feed
+    ? resolveBlogPost(feed.posts, route.slug) as BlogPost | undefined
+    : undefined;
+  useEffect(() => {
+    if (!post || window.location.pathname === post.path) return;
+    const { search, hash } = window.location;
+    window.history.replaceState(window.history.state, '', `${post.path}${search}${hash}`);
+  }, [post]);
+
   if (!feed && !error) {
     return (
       <PageContainer>
@@ -1161,8 +1152,6 @@ export function Blog() {
   }
 
   if (route.type === 'post') {
-    const post = feed.posts.find((candidate) => candidate.slug === route.slug);
-
     if (!post) {
       return (
         <PageContainer>

@@ -18,6 +18,7 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
 import { PITFALL_BLOG_TOPICS, pitfallUrl, relatedPitfallIdsForPost, relatedPostsForPitfall } from '../src/utils/pitfallBlogLinks.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -116,27 +117,6 @@ function makeExcerpt(value, maxLength = 500) {
   return truncateAtWord(stripMarkdown(value), maxLength);
 }
 
-function slugifyTitle(title, issueNumber) {
-  const base = String(title || '')
-    .toLocaleLowerCase('tr-TR')
-    .replace(/[ç]/g, 'c')
-    .replace(/[ğ]/g, 'g')
-    .replace(/[ı]/g, 'i')
-    .replace(/[ö]/g, 'o')
-    .replace(/[ş]/g, 's')
-    .replace(/[ü]/g, 'u')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/&/g, ' ve ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .replace(/-{2,}/g, '-')
-    .slice(0, 90)
-    .replace(/-+$/g, '');
-
-  return `${base || 'blog-yazisi'}-${issueNumber}`;
-}
-
 function sanitizeRenderedHtml(value = '') {
   return String(value)
     .replace(
@@ -169,7 +149,7 @@ function normalizeIssue(issue) {
   const bodyHtml = sanitizeRenderedHtml(
     issue.body_html || renderPlainBody(bodyText || body),
   );
-  const slug = slugifyTitle(issue.title, issue.number);
+  const slug = blogPermalinkSlug(issue.number);
 
   return {
     id: issue.id,
@@ -472,6 +452,24 @@ function writeRoute(routePath, html) {
   const outputDir = clean ? join(distDir, clean) : distDir;
   mkdirSync(outputDir, { recursive: true });
   writeFileSync(join(outputDir, 'index.html'), html, 'utf8');
+}
+
+// GitHub Pages serves static files, so known aliases need their own HTML.
+function writeBlogAlias(alias, post) {
+  const canonicalUrl = escapeHtml(`${SITE_URL}${post.path}`);
+  const target = safeJsonForHtml(post.path);
+  writeRoute(`/blog/${alias}/`, `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>${escapeHtml(post.title)}</title>
+<link rel="canonical" href="${canonicalUrl}">
+<script>location.replace(${target} + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=${canonicalUrl}">
+</head>
+<body><a href="${escapeHtml(post.path)}">Yazının güncel adresi</a></body>
+</html>
+`);
 }
 
 function pagePath(page) {
@@ -1099,6 +1097,7 @@ async function main() {
       renderStaticArticle(post, olderPost, newerPost, pitfallsById),
     );
     writeRoute(post.path, articleHtml);
+    for (const alias of blogAliasSlugs(post)) writeBlogAlias(alias, post);
     addSitemapEntry(sitemapEntries, post.path, post.updatedAt, 'monthly', 0.7);
   });
 
