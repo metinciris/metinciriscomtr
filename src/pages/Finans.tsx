@@ -7,8 +7,16 @@ import { TrendingUp, Info, ArrowUpRight } from 'lucide-react';
 // Veriler TradingView piyasa kaynakları ve Resmi Kurumlar (TCMB, TÜİK) üzerinden alınmaktadır.
 // Piyasa bazlı göstergeler (Döviz, Altın, Tahvil) canlıdır; Makro veriler (Enflasyon, Faiz) periyodik güncellenir.
 
+const PERIODS = [
+    { id: '12m|1D', label: '1 Yıl' },
+    { id: '60m|1W', label: '5 Yıl' },
+    { id: 'all|1M', label: 'Tümü' }
+] as const;
+type Period = typeof PERIODS[number]['id'];
+const PERIOD_KEY = 'finans-chart-period';
+
 // Isolate each embed from React lifecycle and provide a visible recovery path.
-const RobustTradingViewWidget = ({ symbol, title, height = 280 }: { symbol: string; title: string; height?: number }) => {
+const RobustTradingViewWidget = ({ symbol, title, period, height = 280 }: { symbol: string; title: string; period: Period; height?: number }) => {
     const container = useRef<HTMLDivElement>(null);
     const [attempt, setAttempt] = useState(0);
     const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -24,11 +32,14 @@ const RobustTradingViewWidget = ({ symbol, title, height = 280 }: { symbol: stri
         target.className = 'tradingview-widget-container__widget';
         wrapper.appendChild(target);
         const script = document.createElement('script');
-        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
         script.async = true;
         script.textContent = JSON.stringify({
-            symbol, width: '100%', height, locale: 'tr', dateRange: '12M',
-            colorTheme: 'light', isTransparent: false, autosize: false, largeChartUrl: ''
+            symbols: [[title, symbol + '|1D']], width: '100%', height, locale: 'tr',
+            dateRanges: [period], hideDateRanges: true, chartOnly: false,
+            colorTheme: 'light', isTransparent: false, autosize: false,
+            showVolume: false, showMA: false, hideMarketStatus: false,
+            chartType: 'area', scaleMode: 'Normal', changeMode: 'price-and-percent'
         });
         let active = true;
         const loaded = () => { if (active) setStatus('ready'); };
@@ -51,7 +62,7 @@ const RobustTradingViewWidget = ({ symbol, title, height = 280 }: { symbol: stri
             window.clearTimeout(timeout);
             wrapper.remove();
         };
-    }, [symbol, height, attempt]);
+    }, [symbol, title, height, attempt, period]);
 
     return (
         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex flex-col gap-3 overflow-hidden">
@@ -70,6 +81,15 @@ const RobustTradingViewWidget = ({ symbol, title, height = 280 }: { symbol: stri
 };
 
 export function Finans() {
+    const [period, setPeriod] = useState<Period>(() => {
+        try {
+            const saved = localStorage.getItem(PERIOD_KEY);
+            return PERIODS.find(p => p.id === saved)?.id ?? '60m|1W';
+        } catch { return '60m|1W'; }
+    });
+    useEffect(() => {
+        try { localStorage.setItem(PERIOD_KEY, period); } catch { /* storage unavailable */ }
+    }, [period]);
     return (
         <PageContainer>
             {/* SEO-friendly hidden description for bots */}
@@ -122,13 +142,22 @@ export function Finans() {
                     </div>
                     Piyasa Bazlı Öncü Göstergeler (Canlı)
                 </h2>
+                <div role="group" aria-label="Grafik dönemi" className="flex flex-wrap gap-2 mb-6">
+                    {PERIODS.map(p => (
+                        <button key={p.id} type="button" aria-pressed={period === p.id}
+                            onClick={() => setPeriod(p.id)}
+                            className={'px-4 py-2 rounded-lg font-semibold border transition-colors ' + (period === p.id ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')}>
+                            {p.label}
+                        </button>
+                    ))}
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <RobustTradingViewWidget symbol="FX_IDC:USDTRY" title="USD / TRY Kuru" />
-                    <RobustTradingViewWidget symbol="FX_IDC:XAUTRYG" title="Gram Altın (TL)" />
-                    <RobustTradingViewWidget symbol="FX_IDC:EURTRY" title="Euro / TL" />
-                    <RobustTradingViewWidget symbol="TVC:GOLD" title="Ons Altın (USD)" />
-                    <RobustTradingViewWidget symbol="TVC:UKOIL" title="Brent Petrol (USD)" />
-                    <RobustTradingViewWidget symbol="BITSTAMP:BTCUSD" title="Bitcoin / USD" />
+                    <RobustTradingViewWidget period={period} symbol="FX_IDC:USDTRY" title="USD / TRY Kuru" />
+                    <RobustTradingViewWidget period={period} symbol="FX_IDC:XAUTRYG" title="Gram Altın (TL)" />
+                    <RobustTradingViewWidget period={period} symbol="FX_IDC:EURTRY" title="Euro / TL" />
+                    <RobustTradingViewWidget period={period} symbol="TVC:GOLD" title="Ons Altın (USD)" />
+                    <RobustTradingViewWidget period={period} symbol="TVC:UKOIL" title="Brent Petrol (USD)" />
+                    <RobustTradingViewWidget period={period} symbol="BITSTAMP:BTCUSD" title="Bitcoin / USD" />
                 </div>
 
             </div>
