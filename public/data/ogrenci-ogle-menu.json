@@ -1,7 +1,13 @@
 {
-  "date": "06.12.2026",
-  "items": [],
-  "kcal": null,
+  "date": "07.12.2026",
+  "items": [
+    "ARPA ŞEHRİYE ÇORBASI",
+    "İZMİR KÖFTE",
+    "SADE BULGUR PİLAVI",
+    "KASE YOĞURT",
+    "ARPA ŞEHRİYE ÇORBASI"
+  ],
+  "kcal": "1000",
   "source": "https://w3.sdu.edu.tr/aylik-yemek-listesi?dosya=yemekler_ogle&tur=2",
-  "updatedAt": "2026-12-06T16:29:08.648Z"
+  "updatedAt": "2026-12-07T16:01:13.160Z"
 }
