@@ -761,7 +761,8 @@ function blogListStructuredData(posts, canonicalPath) {
     inLanguage: 'tr-TR',
     publisher: {
       '@type': 'Person',
-      name: 'Prof. Dr. Metin Çiriş',
+      '@id': `${SITE_URL}/#kisi`,
+      name: 'Prof. Dr. İbrahim Metin Çiriş',
       url: SITE_URL,
     },
     blogPost: posts.map((post) => ({
@@ -790,12 +791,14 @@ function blogPostStructuredData(post) {
     inLanguage: 'tr-TR',
     author: {
       '@type': 'Person',
-      name: 'Prof. Dr. Metin Çiriş',
+      '@id': `${SITE_URL}/#kisi`,
+      name: 'Prof. Dr. İbrahim Metin Çiriş',
       url: SITE_URL,
     },
     publisher: {
       '@type': 'Person',
-      name: 'Prof. Dr. Metin Çiriş',
+      '@id': `${SITE_URL}/#kisi`,
+      name: 'Prof. Dr. İbrahim Metin Çiriş',
       url: SITE_URL,
     },
     keywords: visibleLabels.join(', '),
@@ -904,7 +907,8 @@ async function main() {
       {
         '@type': 'Person',
         '@id': 'https://metinciris.com.tr/#kisi',
-        name: 'İbrahim Metin Çiriş',
+        name: 'Prof. Dr. İbrahim Metin Çiriş',
+        knowsAbout: ['Tıbbi patoloji', 'Tanısal patoloji', 'Moleküler patoloji', 'Dijital patoloji', 'Yeni nesil dizileme (NGS)', 'Meme patolojisi', 'Üropatoloji', 'İmmünohistokimya', 'Kanser biyobelirteçleri', 'Patoloji raporlaması'],
         alternateName: 'Metin Çiriş',
         honorificPrefix: 'Prof. Dr.',
         jobTitle: 'Tıbbi Patoloji Uzmanı',
@@ -920,7 +924,7 @@ async function main() {
       {
         '@type': 'CollegeOrUniversity',
         '@id': 'https://metinciris.com.tr/#kurum',
-        name: 'Süleyman Demirel Üniversitesi Tıp Fakültesi Tıbbi Patoloji Anabilim Dalı',
+        name: 'Süleyman Demirel Üniversitesi',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Isparta',
@@ -959,6 +963,7 @@ async function main() {
       description: meta.description,
       canonicalPath,
       noindex: meta.noindex,
+      structuredData: { '@context': 'https://schema.org', '@graph': [...globalSiteGraph['@graph'], { '@type': id === 'home' || id === 'kartvizit' ? 'ProfilePage' : 'WebPage', '@id': `${SITE_URL}${canonicalPath}`, url: `${SITE_URL}${canonicalPath}`, name: meta.title, description: meta.description, isPartOf: { '@id': `${SITE_URL}/#site` }, ...(id === 'home' || id === 'kartvizit' ? { mainEntity: { '@id': `${SITE_URL}/#kisi` } } : {}) }] },
     });
 
     if (id === 'patoloji-sozlugu' || meta.slug === 'patoloji-sozlugu') {
@@ -1157,7 +1162,7 @@ async function main() {
   writeSitemap(sitemapEntries);
   writeFileSync(
     join(distDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
     'utf8',
   );
   // GitHub Pages eski toplanti detay adreslerini 404.html'e dondurur.
@@ -1277,6 +1282,10 @@ async function main() {
     '',
     '> SDÜ Tıp Fakültesi Tıbbi Patoloji AD. Tanısal ve moleküler patoloji',
     '> araçları, sinoptik raporlama modülleri ve eğitim materyalleri.',
+    '',
+    '## Akademik kimlik',
+    '- [ORCID](https://orcid.org/0000-0002-5619-4989)',
+    '- [Google Scholar](https://scholar.google.com/citations?user=zEF_KLsAAAAJ&hl=tr)',
     '',
   ];
 
