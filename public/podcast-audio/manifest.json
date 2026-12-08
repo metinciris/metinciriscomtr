@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T11:46:35.664775+00:00",
+  "generated_at": "2026-12-08T13:26:36.768353+00:00",
   "entries": {
     "64f318ab9bf963ffc1444d6b": {
       "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
@@ -452,6 +452,15 @@
       "file": "be3cc8141d250c6f0a40a00d.mp3",
       "generated_at": "2026-12-07T11:46:35.664775+00:00"
     },
+    "df8f8cf26e874b04b5f97cdd": {
+      "title": "ROS1 yeniden düzenlenmiş küçük hücreli olmayan akciğer kanserinde seri yeni nesil sekanslamada saptanamayan ROS1 füzyonu: gerçek klonal kayıp, ikinci primer tümör veya ön analitik bir artefakt mı? 103 hastanın patoloji tarafından değerlendirilmiş analizi.",
+      "journal": "Virchows Archiv",
+      "pmid": "43147221",
+      "fingerprint": "f98f8b05fc4df594ca83ce3cd8394b5566ac85d352e843acd6c7abb249749fac",
+      "engine": "ema-lightning",
+      "file": "df8f8cf26e874b04b5f97cdd.mp3",
+      "generated_at": "2026-12-08T13:26:36.768353+00:00"
+    },
     "c239b60f93356c752dc7ec06": {
       "title": "Kolorektal kanserde SARIFA: invaziv ön cephede farklı biyolojiyi gösteren basit bir H&E belirteci.",
       "journal": "Virchows Archiv",
@@ -531,15 +540,6 @@
       "fingerprint": "04a5eb6fc81c0ca3dc3e80777701e79b34e0c471b93cc6adf6711f96e2fffff1",
       "engine": "ema-lightning",
       "file": "b3918cda09a7b578e7e4074b.mp3",
-      "generated_at": "2026-11-28T10:38:11.639165+00:00"
-    },
-    "81bd07015488ca3b55f81559": {
-      "title": "Seçilmiş ölümcül doğuştan kalp hastalığı fenotiplerinde otopsi miyokardında nükleer YAP1 ekspresyonunun kaybı.",
-      "journal": "Virchows Archiv",
-      "pmid": "43086470",
-      "fingerprint": "2d03169f0b6469834a678292b1d7f36fa8db509e9be57a36beb808e82a15aa99",
-      "engine": "ema-lightning",
-      "file": "81bd07015488ca3b55f81559.mp3",
       "generated_at": "2026-11-28T10:38:11.639165+00:00"
     },
     "c6d98f461974c0125cf8d6da": {
@@ -631,15 +631,6 @@
       "engine": "ema-lightning",
       "file": "6e8c499a97a97e3d4cfaaae1.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
-    },
-    "eeada54a27cf8dea81a88da2": {
-      "title": "Meme iğne biyopsisi sonrasında kalıntı karsinom saptanmayan hastaların klinikopatolojik ve radyolojik özellikleri: Tek bir kurumda yapılan vaka serisi.",
-      "journal": "Human Pathology",
-      "pmid": "43132197",
-      "fingerprint": "687b6a6a3a90f16e3d91b862342916924c5968728bb9a0579f12390195222654",
-      "engine": "ema-lightning",
-      "file": "eeada54a27cf8dea81a88da2.mp3",
-      "generated_at": "2026-12-06T10:34:14.329939+00:00"
     },
     "61065ac12dd8d096e75ca4d8": {
       "title": "Klinik olarak ilerlemiş yumurtalık kanserinde TP53 Y220C hotspot mutasyonu: Sıklığı ve genomik özellikleri.",
@@ -920,6 +911,15 @@
       "file": "ca29f38f524681148d157f7c.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
+    "b3b762f819c2dc6300a828bf": {
+      "title": "At nalı böbreklerdeki maligniteler: güncel bir inceleme.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43145490",
+      "fingerprint": "88e2b6a63125548177f5a3d51baf924525876044b346a290192354166f17ee9e",
+      "engine": "ema-lightning",
+      "file": "b3b762f819c2dc6300a828bf.mp3",
+      "generated_at": "2026-12-08T13:26:36.768353+00:00"
+    },
     "462c6fc5ebdc5b52b83835cb": {
       "title": "Topolojik imzalar ve görsel kelime kodlaması kullanılarak fare modellerinde iskelet kası hastalıklarının hesaplamalı patolojisi.",
       "journal": "Diagnostic Pathology",
@@ -973,15 +973,6 @@
       "engine": "ema-lightning",
       "file": "3b676a48998a570333438332.mp3",
       "generated_at": "2026-11-21T09:58:01.679107+00:00"
-    },
-    "c7673b045b7251e5b332fb26": {
-      "title": "Sitokeratin 19'un malignitedeki rolü: sistematik bir inceleme.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43074069",
-      "fingerprint": "953fd788ccbe39db158a2545d370c0f11d7cf90798642ec082ad27d076a67371",
-      "engine": "ema-lightning",
-      "file": "c7673b045b7251e5b332fb26.mp3",
-      "generated_at": "2026-11-25T11:29:11.830501+00:00"
     },
     "3d25e49c640c333c61dfd691": {
       "title": "Skuamöz astarlı kist ile ilişkili meme metaplastik skuamöz hücreli karsinomu: Potansiyel olarak ayrı bir klinikopatolojik alt grup.",
@@ -1073,78 +1064,23 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "de262a3c3581873b272eb5eb": {
-      "title": "Testis tunika vaginalisinin mezotelyoması: Mezotelyal malignite belirteçlerinin değerlendirildiği 15 hastanın klinikopatolojik çalışması.",
+    "891d57ef56b1c22c3aeabe5c": {
+      "title": "Testis tunika vaginalisinin mezotelyoması: mezotelyal malignite belirteçlerinin değerlendirilmesiyle birlikte 15 hastanın klinikopatolojik çalışması.",
       "journal": "American Journal of Clinical Pathology",
       "pmid": "43068469",
-      "fingerprint": "6927065121e6bc1533ff750ea4ade1df849888fbe1455238b5b74883d2810b5d",
+      "fingerprint": "71d80b21944cc07b5523ff11c16072e91b2916be80561e2b8af48142b3fae2e4",
       "engine": "ema-lightning",
-      "file": "de262a3c3581873b272eb5eb.mp3",
-      "generated_at": "2026-12-07T11:46:35.664775+00:00"
+      "file": "891d57ef56b1c22c3aeabe5c.mp3",
+      "generated_at": "2026-12-08T13:26:36.768353+00:00"
     },
-    "5838401f79c2fdcc42c379e8": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "2ee71f78f288f1ada26e17c6b60337a556a319ae1b72bb67cacf27e8aae62f97",
-      "file": "5838401f79c2fdcc42c379e8.mp3",
-      "generated_at": "2026-12-07T09:30:21.945696+00:00"
-    },
-    "5cf6dbcfc327429dbc3a5fbd": {
-      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm Kromozom 12 Kazanımı İçerir.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42750419",
-      "fingerprint": "4c21cfefdf5074fb8d8ebd644678f316fd3721ce2b9696393dee93f362f44a05",
-      "file": "5cf6dbcfc327429dbc3a5fbd.mp3",
-      "generated_at": "2026-11-12T09:30:27.548988+00:00"
-    },
-    "428657271eb2fdd98b3a65a4": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "37ee869a5e7a75bc58f5bc27ff5c6a0b57a7d037187a802e491ba4fe33407b15",
-      "file": "428657271eb2fdd98b3a65a4.mp3",
-      "generated_at": "2026-11-22T09:30:30.978912+00:00"
-    },
-    "df8f8cf26e874b04b5f97cdd": {
-      "title": "ROS1 yeniden düzenlenmiş küçük hücreli olmayan akciğer kanserinde seri yeni nesil sekanslamada saptanamayan ROS1 füzyonu: gerçek klonal kayıp, ikinci primer tümör veya ön analitik bir artefakt mı? 103 hastanın patoloji tarafından değerlendirilmiş analizi.",
-      "journal": "Virchows Archiv",
-      "pmid": "43147221",
-      "fingerprint": "0c5c4177faa6022de3bb2193fc77428f01f59444cdea2dd145e3483489613d1f",
-      "file": "df8f8cf26e874b04b5f97cdd.mp3",
-      "generated_at": "2026-12-08T09:30:34.770700+00:00"
-    },
-    "ecf901b2e723ffde3ac6f25b": {
-      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanseri önlemeye yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
-      "journal": "Pathology",
-      "pmid": "42888105",
-      "fingerprint": "29edf2571ac446335c475b106cc0216839ce0e80b48a9851219e40e601693ee8",
-      "file": "ecf901b2e723ffde3ac6f25b.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "b3b762f819c2dc6300a828bf": {
-      "title": "At nalı böbreklerdeki maligniteler: güncel bir inceleme.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43145490",
-      "fingerprint": "d622aecf2e5f6f1cd55240c1d010c803805d850409527a7f233b8fc736813615",
-      "file": "b3b762f819c2dc6300a828bf.mp3",
-      "generated_at": "2026-12-08T09:30:34.770700+00:00"
-    },
-    "1d4ea9c9492c4ac4b8884f4a": {
-      "title": "Çocuklarda kemik tümörlerinde hassas tanı: pratik hususlar ve uygulama güncellemeleri.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43086918",
-      "fingerprint": "08de6a8a36305fc486959250fcedb6a42b367027a48a02738d29a952f97ba70a",
-      "file": "1d4ea9c9492c4ac4b8884f4a.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
-    },
-    "cc873d8517d6aec43d8e10a3": {
-      "title": "Biyopsi ile eğitilmiş yapay zeka algoritmasının, tesadüfen saptanan prostat adenokarsinomunun tespiti için TURP ve HoLEP örneklerine genelleştirilebilirliği.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "42816888",
-      "fingerprint": "49d532a02d450901378b0a3b73cc749e0810ce0891ce86b14644154d91b336bc",
-      "file": "cc873d8517d6aec43d8e10a3.mp3",
-      "generated_at": "2026-12-08T09:30:34.770700+00:00"
+    "20de24d795ade622d3a91823": {
+      "title": "Meme iğne biyopsisi sonrasında kalıntı karsinom saptanmayan hastaların klinikopatolojik ve radyolojik özellikleri: Tek bir kurumda gerçekleştirilen vaka serisi.",
+      "journal": "Human Pathology",
+      "pmid": "43132197",
+      "fingerprint": "4285070c55eb197737a6a7c8c51934407b6bb5ea687a71915fad3b2fdff9b0f9",
+      "engine": "ema-lightning",
+      "file": "20de24d795ade622d3a91823.mp3",
+      "generated_at": "2026-12-08T13:26:36.768353+00:00"
     }
   }
 }
