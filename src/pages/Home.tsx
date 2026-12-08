@@ -94,7 +94,7 @@ export function Home({ onNavigate }: HomeProps) {
   /* ── Hava durumu (Isparta) – Open-Meteo ── */
   const weather = useWeather();
   const frostText = weather.frostWarning
-    ? `${weather.frostWarning.period} buzlanma riski: ${weather.frostWarning.level}` : null;
+    ? `${weather.frostWarning.period} araç camında buzlanma riski: ${weather.frostWarning.level}` : null;
   // Remount only the icon so every click restarts the full CSS animation.
   const [weatherBounce, setWeatherBounce] = React.useState(0);
   const bounceWeatherIcon = () => setWeatherBounce(value => value + 1);
