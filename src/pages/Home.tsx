@@ -93,6 +93,8 @@ export function Home({ onNavigate }: HomeProps) {
 
   /* ── Hava durumu (Isparta) – Open-Meteo ── */
   const weather = useWeather();
+  const frostText = weather.frostWarning
+    ? `${weather.frostWarning.period} buzlanma riski: ${weather.frostWarning.level}` : null;
   // Remount only the icon so every click restarts the full CSS animation.
   const [weatherBounce, setWeatherBounce] = React.useState(0);
   const bounceWeatherIcon = () => setWeatherBounce(value => value + 1);
@@ -310,7 +312,7 @@ export function Home({ onNavigate }: HomeProps) {
               {/* Hava Durumu */}
               <div className={`home-weather-tile home-weather-${weather.variant}`}
                 role="button" tabIndex={0}
-                aria-label={`Isparta hava durumu, ${weather.temp !== null ? weather.temp + ' derece' : 'yükleniyor'}. Simgeyi hareket ettir.`}
+                aria-label={`Isparta hava durumu, ${weather.temp !== null ? weather.temp + ' derece' : 'yükleniyor'}.${frostText ? ` ${frostText}.` : ''} Simgeyi hareket ettir.`}
                 onClick={bounceWeatherIcon}
                 onKeyDown={event => {
                   if (event.key === 'Enter' || event.key === ' ') {
@@ -328,6 +330,11 @@ export function Home({ onNavigate }: HomeProps) {
                     {weather.temp !== null ? `${weather.temp}°` : '--'}
                   </span>
                 </div>
+                {frostText && (
+                  <span className="home-weather-frost" title="Açıkta park edilen araçlar için yaklaşık tahmin">
+                    ❄️ {frostText}
+                  </span>
+                )}
               </div>
 
             </div>

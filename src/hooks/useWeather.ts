@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { buildFrostForecast, getFrostWarning, type FrostForecast, type FrostWarning } from './frostRisk';
 
 const CACHE_KEY_WEATHER = 'metinciris_weather_data';
 const CACHE_EXPIRY = 3600000; // 1 saat
@@ -18,6 +19,8 @@ export type WeatherState = {
     temp: number | null;
     icon: string;
     variant: WeatherVariant;
+    frostForecast?: FrostForecast;
+    frostFetchedAt?: number;
 };
 
 /** Kod + gündüz/gece bilgisinden tema seç */
@@ -78,7 +81,8 @@ function getWeatherIcon(code?: number, isDay?: boolean): string {
  * Isparta hava durumunu Open-Meteo API'sinden çeken hook.
  * localStorage ile 1 saatlik önbellekleme yapar.
  */
-export function useWeather(): WeatherState {
+export function useWeather(): WeatherState & { frostWarning: FrostWarning | null } {
+    const [now, setNow] = useState(Date.now);
     const [weather, setWeather] = useState<WeatherState>(() => {
         const cached = localStorage.getItem(CACHE_KEY_WEATHER);
         if (cached) {
@@ -106,15 +110,20 @@ export function useWeather(): WeatherState {
             `https://api.open-meteo.com/v1/forecast` +
             `?latitude=${lat}&longitude=${lon}` +
             `&current=temperature_2m,weather_code,is_day` +
-            `&timezone=Europe%2FIstanbul`;
+            `&hourly=temperature_2m,dew_point_2m,cloud_cover,wind_speed_10m,precipitation` +
+            `&forecast_days=2&past_days=1&timezone=Europe%2FIstanbul`;
 
-        // Sayfa açılışını hızlandırmak için 2 saniye gecikmeli çek
-        const timeoutId = setTimeout(() => {
-            fetch(url)
-                .then((res) => res.json())
+        let cancelled = false;
+        const controller = new AbortController();
+        const refresh = () => {
+            fetch(url, { signal: controller.signal })
+                .then((res) => {
+                    if (!res.ok) throw new Error('Weather API error');
+                    return res.json();
+                })
                 .then((data) => {
                     const current = data.current || data.current_weather;
-                    if (!current) return;
+                    if (cancelled || !current) return;
 
                     const tempRaw =
                         typeof current.temperature_2m === 'number'
@@ -138,9 +147,12 @@ export function useWeather(): WeatherState {
                         temp: typeof tempRaw === 'number' ? Math.round(tempRaw) : null,
                         icon,
                         variant,
+                        frostForecast: buildFrostForecast(data.hourly),
+                        frostFetchedAt: Date.now(),
                     };
 
                     setWeather(newState);
+                    setNow(Date.now());
                     localStorage.setItem(
                         CACHE_KEY_WEATHER,
                         JSON.stringify({ data: newState, timestamp: Date.now() }),
@@ -149,10 +161,21 @@ export function useWeather(): WeatherState {
                 .catch(() => {
                     // Hata olursa mevcut state kalsın
                 });
-        }, 2000);
-
-        return () => clearTimeout(timeoutId);
+        };
+        // Initial fetch remains delayed; refresh the same endpoint hourly.
+        const timeoutId = setTimeout(refresh, 2000);
+        const refreshId = setInterval(refresh, CACHE_EXPIRY);
+        const clockId = setInterval(() => setNow(Date.now()), 60_000);
+        return () => {
+            cancelled = true;
+            controller.abort();
+            clearTimeout(timeoutId);
+            clearInterval(refreshId);
+            clearInterval(clockId);
+        };
     }, []);
 
-    return weather;
+    const frostWarning = weather.frostFetchedAt && now - weather.frostFetchedAt < 3 * CACHE_EXPIRY
+        ? getFrostWarning(weather.frostForecast, now) : null;
+    return { ...weather, frostWarning };
 }

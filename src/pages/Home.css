@@ -340,6 +340,21 @@
   line-height: 1;
 }
 
+.home-weather-frost {
+  align-self: center;
+  max-width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 /* ---- DURUMA ÖZEL SİMGE ANİMASYONLARI ---- */
 
 /* Yağmur – küçük damla hareketi */
