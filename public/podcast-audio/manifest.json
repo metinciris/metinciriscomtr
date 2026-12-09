@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-08T13:26:36.768353+00:00",
+  "generated_at": "2026-12-09T15:05:13.295117+00:00",
   "entries": {
     "64f318ab9bf963ffc1444d6b": {
       "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
@@ -542,6 +542,15 @@
       "file": "b3918cda09a7b578e7e4074b.mp3",
       "generated_at": "2026-11-28T10:38:11.639165+00:00"
     },
+    "72ccbffe3dae74200e14fcef": {
+      "title": "Pediatrik hastalarda bronkoalveolar lavaj örneklerinin geniş kapsamlı moleküler analizlerinin klinik etkisi: retrospektif bir çalışma.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43153273",
+      "fingerprint": "e87fb540203d8c5599f047b6a156b57a978302a1da1ab84e2b0444b110e354d3",
+      "engine": "ema-lightning",
+      "file": "72ccbffe3dae74200e14fcef.mp3",
+      "generated_at": "2026-12-09T15:05:13.295117+00:00"
+    },
     "c6d98f461974c0125cf8d6da": {
       "title": "TROP2 immünohistokimyası, meme karsinomlarında, benign meme lezyonlarında ve birçok meme dışı karsinomda yaygın ekspresyon göstermektedir.",
       "journal": "American Journal of Clinical Pathology",
@@ -587,14 +596,14 @@
       "file": "640b7823d458409abb7a0020.mp3",
       "generated_at": "2026-12-03T00:43:06.301340+00:00"
     },
-    "4c23e3cf5551c56e9b4d1833": {
-      "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanı sonuçları.",
+    "af0b97505e60274038c1900d": {
+      "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanısal sonuçlar.",
       "journal": "American Journal of Clinical Pathology",
       "pmid": "43070470",
-      "fingerprint": "2c8bad3bacb752810bb735ff6d6e4dd71db858b2faedcf6266647800574f6ee5",
+      "fingerprint": "9901a723fad546b565e547d7fbd17c57780725bc8de9055fec598d8cbba9b426",
       "engine": "ema-lightning",
-      "file": "4c23e3cf5551c56e9b4d1833.mp3",
-      "generated_at": "2026-12-01T19:34:49.263730+00:00"
+      "file": "af0b97505e60274038c1900d.mp3",
+      "generated_at": "2026-12-09T15:05:13.295117+00:00"
     },
     "71f06b1447b38b3c7710a4b9": {
       "title": "VS38c, normal ve malign plazma hücrelerinin tanımlanmasında stabil bir belirteç olarak kullanılmaktadır.",
@@ -605,6 +614,15 @@
       "file": "71f06b1447b38b3c7710a4b9.mp3",
       "generated_at": "2026-11-23T10:55:33.268793+00:00"
     },
+    "891d57ef56b1c22c3aeabe5c": {
+      "title": "Testis tunika vaginalisinin mezotelyoması: mezotelyal malignite belirteçlerinin değerlendirilmesiyle birlikte 15 hastanın klinikopatolojik çalışması.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43068469",
+      "fingerprint": "71d80b21944cc07b5523ff11c16072e91b2916be80561e2b8af48142b3fae2e4",
+      "engine": "ema-lightning",
+      "file": "891d57ef56b1c22c3aeabe5c.mp3",
+      "generated_at": "2026-12-08T13:26:36.768353+00:00"
+    },
     "2b18fda3211a258f1431c5cd": {
       "title": "Sağlık hizmeti ağında trombosit ürünlerinin kullanım uygulamalarını ve israfını sorgulamak için süreç madenciliğinden yararlanma.",
       "journal": "American Journal of Clinical Pathology",
@@ -614,15 +632,6 @@
       "file": "2b18fda3211a258f1431c5cd.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "8ab258a4df684d416617a0dc": {
-      "title": "45 yaş ve üzeri kadınlarda Pap smear testinde iyi huylu görünen endometriyum hücreleri: büyük bir akademik kurumdan retrospektif bir çalışma ve karşılaştırılabilir kohortların meta-analizi.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43017920",
-      "fingerprint": "d1611bc3101f5e3fc6b005def1602ad77ca1b2386e493b6b0e8fc64cc23534e6",
-      "engine": "ema-lightning",
-      "file": "8ab258a4df684d416617a0dc.mp3",
-      "generated_at": "2026-11-15T20:46:27.992982+00:00"
-    },
     "6e8c499a97a97e3d4cfaaae1": {
       "title": "Gen Füzyonları İçeren Böbrek Hücreli Karsinomların Klinikopatolojik ve Moleküler Özellikleri, Yeni Tekrarlayan TERT Translokasyonları Dahil.",
       "journal": "Human Pathology",
@@ -631,6 +640,15 @@
       "engine": "ema-lightning",
       "file": "6e8c499a97a97e3d4cfaaae1.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
+    },
+    "20de24d795ade622d3a91823": {
+      "title": "Meme iğne biyopsisi sonrasında kalıntı karsinom saptanmayan hastaların klinikopatolojik ve radyolojik özellikleri: Tek bir kurumda gerçekleştirilen vaka serisi.",
+      "journal": "Human Pathology",
+      "pmid": "43132197",
+      "fingerprint": "4285070c55eb197737a6a7c8c51934407b6bb5ea687a71915fad3b2fdff9b0f9",
+      "engine": "ema-lightning",
+      "file": "20de24d795ade622d3a91823.mp3",
+      "generated_at": "2026-12-08T13:26:36.768353+00:00"
     },
     "61065ac12dd8d096e75ca4d8": {
       "title": "Klinik olarak ilerlemiş yumurtalık kanserinde TP53 Y220C hotspot mutasyonu: Sıklığı ve genomik özellikleri.",
@@ -1063,40 +1081,6 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "891d57ef56b1c22c3aeabe5c": {
-      "title": "Testis tunika vaginalisinin mezotelyoması: mezotelyal malignite belirteçlerinin değerlendirilmesiyle birlikte 15 hastanın klinikopatolojik çalışması.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43068469",
-      "fingerprint": "71d80b21944cc07b5523ff11c16072e91b2916be80561e2b8af48142b3fae2e4",
-      "engine": "ema-lightning",
-      "file": "891d57ef56b1c22c3aeabe5c.mp3",
-      "generated_at": "2026-12-08T13:26:36.768353+00:00"
-    },
-    "20de24d795ade622d3a91823": {
-      "title": "Meme iğne biyopsisi sonrasında kalıntı karsinom saptanmayan hastaların klinikopatolojik ve radyolojik özellikleri: Tek bir kurumda gerçekleştirilen vaka serisi.",
-      "journal": "Human Pathology",
-      "pmid": "43132197",
-      "fingerprint": "4285070c55eb197737a6a7c8c51934407b6bb5ea687a71915fad3b2fdff9b0f9",
-      "engine": "ema-lightning",
-      "file": "20de24d795ade622d3a91823.mp3",
-      "generated_at": "2026-12-08T13:26:36.768353+00:00"
-    },
-    "72ccbffe3dae74200e14fcef": {
-      "title": "Pediatrik hastalarda bronkoalveolar lavaj örneklerinin geniş kapsamlı moleküler analizlerinin klinik etkisi: retrospektif bir çalışma.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43153273",
-      "fingerprint": "fd425fb00e1829e8325eb41698fbcc8bbfbe8a71e2682ebefd713182482bcf44",
-      "file": "72ccbffe3dae74200e14fcef.mp3",
-      "generated_at": "2026-12-09T09:30:21.847543+00:00"
-    },
-    "af0b97505e60274038c1900d": {
-      "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanısal sonuçlar.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43070470",
-      "fingerprint": "e44082e46abdc0fadad7ccdf54fd89fae974aa12aea44c403cd03aaf58474639",
-      "file": "af0b97505e60274038c1900d.mp3",
-      "generated_at": "2026-12-09T09:30:21.847543+00:00"
     }
   }
 }
