@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T15:05:13.295117+00:00",
+  "generated_at": "2026-12-10T16:59:19.741564+00:00",
   "entries": {
     "64f318ab9bf963ffc1444d6b": {
       "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
@@ -137,15 +137,6 @@
       "file": "be30be811f39f4a3d0a34613.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
-    "c743a8fdef004b4575b9c86c": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "e7be02f50a4a9f521e8e622ef022dc95c9367c23be658345b2fdb7f2e1c794a0",
-      "engine": "ema-lightning",
-      "file": "c743a8fdef004b4575b9c86c.mp3",
-      "generated_at": "2026-12-05T10:55:46.901503+00:00"
-    },
     "af466d8be2e76c6a2c6b4ce9": {
       "title": "Kanserde laktat ve laktilasyon: metabolik düzenleme, immün modülasyon ve tedavi fırsatları.",
       "journal": "The Journal of Pathology",
@@ -226,15 +217,6 @@
       "engine": "ema-lightning",
       "file": "f5dc9734622e1191efce9a37.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
-    },
-    "532437e85cbad468500b4759": {
-      "title": "Böbreğin Erişkin Karma Epitel ve Stromal Tümörü, Tekrarlayan Tüm Kromozom 12 Kazanımı İçerir.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42750419",
-      "fingerprint": "577f8bc6b38d298d7b00ecbeda7be540e65177ee881dbf5144b6bc2f3a8a8955",
-      "engine": "ema-lightning",
-      "file": "532437e85cbad468500b4759.mp3",
-      "generated_at": "2026-12-07T11:46:35.664775+00:00"
     },
     "113599c22172dca62d1cef06": {
       "title": "Kronik Histiyositik İntervillositiste Plasental Enterovirüs Enfeksiyonu Belirgin Değildir.",
@@ -442,15 +424,6 @@
       "engine": "ema-lightning",
       "file": "84a93ca8da5bb515012c26ef.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
-    },
-    "be3cc8141d250c6f0a40a00d": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "0d781a65b1a5acfb418bce14ffbd9d7f3b776a94cd7bcb13eb2f46bb14d62dee",
-      "engine": "ema-lightning",
-      "file": "be3cc8141d250c6f0a40a00d.mp3",
-      "generated_at": "2026-12-07T11:46:35.664775+00:00"
     },
     "df8f8cf26e874b04b5f97cdd": {
       "title": "ROS1 yeniden düzenlenmiş küçük hücreli olmayan akciğer kanserinde seri yeni nesil sekanslamada saptanamayan ROS1 füzyonu: gerçek klonal kayıp, ikinci primer tümör veya ön analitik bir artefakt mı? 103 hastanın patoloji tarafından değerlendirilmiş analizi.",
@@ -794,15 +767,6 @@
       "file": "8af2ccce5647d81f561881e2.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
-    "bc7ece553cbaf3dab8a8471e": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "c6a944432bac307f591f8d000c800075c2ac8a415a56c76fb0ed2aeff83d7b23",
-      "engine": "ema-lightning",
-      "file": "bc7ece553cbaf3dab8a8471e.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
     "764cce4da1fd69fa4e5d35f0": {
       "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
       "journal": "Pathology - Research and Practice",
@@ -983,15 +947,6 @@
       "file": "c2b7dd626d4166d3b9601201.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
-    "3b676a48998a570333438332": {
-      "title": "Biyopsi verileriyle eğitilmiş yapay zeka algoritmasının, tesadüfen saptanan prostat adenokarsinomunun tespiti için TURP ve HoLEP örneklerine genelleştirilebilirliği.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "42816888",
-      "fingerprint": "6d1be5c543e75822450a98cffa5e85a9a5fc71b775ac2553e9f1c77dcc33710d",
-      "engine": "ema-lightning",
-      "file": "3b676a48998a570333438332.mp3",
-      "generated_at": "2026-11-21T09:58:01.679107+00:00"
-    },
     "3d25e49c640c333c61dfd691": {
       "title": "Skuamöz astarlı kist ile ilişkili meme metaplastik skuamöz hücreli karsinomu: Potansiyel olarak ayrı bir klinikopatolojik alt grup.",
       "journal": "Annals of Diagnostic Pathology",
@@ -1081,6 +1036,51 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
+    },
+    "5838401f79c2fdcc42c379e8": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+      "journal": "The Journal of Pathology",
+      "pmid": "42773405",
+      "fingerprint": "8958375c49773e7cfd49e71f2138a2d4162786449b3335cc69927449ba0c7fe8",
+      "engine": "ema-lightning",
+      "file": "5838401f79c2fdcc42c379e8.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
+    },
+    "d0358b7b245f55fcaa7f608b": {
+      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
+      "journal": "American Journal of Surgical Pathology",
+      "pmid": "42750419",
+      "fingerprint": "c8dfcb0953591945a0724ae4b7973dad39e996c26d6d2fa1f13f4a923006e5fe",
+      "engine": "ema-lightning",
+      "file": "d0358b7b245f55fcaa7f608b.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
+    },
+    "428657271eb2fdd98b3a65a4": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
+      "journal": "Archives of Pathology & Laboratory Medicine",
+      "pmid": "43042959",
+      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
+      "engine": "ema-lightning",
+      "file": "428657271eb2fdd98b3a65a4.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
+    },
+    "47247ce81ba96a80abebb1eb": {
+      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye düzeltme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43045627",
+      "fingerprint": "91ad4ff10678581c01a1180fe78643dccbf7acb2e235b427f0a939507bfaf182",
+      "engine": "ema-lightning",
+      "file": "47247ce81ba96a80abebb1eb.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
+    },
+    "cc873d8517d6aec43d8e10a3": {
+      "title": "Biyopsi ile eğitilmiş yapay zeka algoritmasının, tesadüfen saptanan prostat adenokarsinomunun tespiti için TURP ve HoLEP örneklerine genelleştirilebilirliği.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "42816888",
+      "fingerprint": "b0535a95b0ea8bfcdec624f486f34906324b00fd94314969759fb0d528097077",
+      "engine": "ema-lightning",
+      "file": "cc873d8517d6aec43d8e10a3.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
     }
   }
 }
