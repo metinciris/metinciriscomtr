@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T16:59:19.741564+00:00",
+  "generated_at": "2026-12-11T18:23:29.007015+00:00",
   "entries": {
     "64f318ab9bf963ffc1444d6b": {
       "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
@@ -137,6 +137,15 @@
       "file": "be30be811f39f4a3d0a34613.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
+    "c743a8fdef004b4575b9c86c": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+      "journal": "The Journal of Pathology",
+      "pmid": "42773405",
+      "fingerprint": "e7be02f50a4a9f521e8e622ef022dc95c9367c23be658345b2fdb7f2e1c794a0",
+      "engine": "ema-lightning",
+      "file": "c743a8fdef004b4575b9c86c.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
     "af466d8be2e76c6a2c6b4ce9": {
       "title": "Kanserde laktat ve laktilasyon: metabolik düzenleme, immün modülasyon ve tedavi fırsatları.",
       "journal": "The Journal of Pathology",
@@ -172,6 +181,24 @@
       "engine": "ema-lightning",
       "file": "f23ad4cf4ec63cee1ce206e9.mp3",
       "generated_at": "2026-11-15T20:46:27.992982+00:00"
+    },
+    "0fa89f2d2a364e50ededf85e": {
+      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Alt Kümesini Karakterize Eder.",
+      "journal": "American Journal of Surgical Pathology",
+      "pmid": "43162033",
+      "fingerprint": "562cb877d09863e329e81c0e132350f314bd8233e251e3e2e18298ade20b682b",
+      "engine": "ema-lightning",
+      "file": "0fa89f2d2a364e50ededf85e.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
+    "36ee1c63825e2180226f4a4e": {
+      "title": "Eozinofilik Solid ve Kistik Böbrek Hücreli Karsinom Kohortunda TSC/MTOR Değişikliği Gösteren Böbrek Tümörleri için Vekil Belirteç Olarak GPNMB İmmün Boyamasının Değerlendirilmesi.",
+      "journal": "American Journal of Surgical Pathology",
+      "pmid": "43162036",
+      "fingerprint": "a78d7b76e9608fe69a922c5c1b36e561d85e6a9a7056765d0dbcdb926ebfe6b6",
+      "engine": "ema-lightning",
+      "file": "36ee1c63825e2180226f4a4e.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
     "4c9b72a6ba0953e15e190a43": {
       "title": "Genç Hastalarda Merkel Hücreli Karsinomun Klinikopatolojik Özellikleri: Retrospektif Bir Çalışma.",
@@ -218,6 +245,15 @@
       "file": "f5dc9734622e1191efce9a37.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
+    "d0358b7b245f55fcaa7f608b": {
+      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
+      "journal": "American Journal of Surgical Pathology",
+      "pmid": "42750419",
+      "fingerprint": "c8dfcb0953591945a0724ae4b7973dad39e996c26d6d2fa1f13f4a923006e5fe",
+      "engine": "ema-lightning",
+      "file": "d0358b7b245f55fcaa7f608b.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
+    },
     "113599c22172dca62d1cef06": {
       "title": "Kronik Histiyositik İntervillositiste Plasental Enterovirüs Enfeksiyonu Belirgin Değildir.",
       "journal": "American Journal of Surgical Pathology",
@@ -235,24 +271,6 @@
       "engine": "ema-lightning",
       "file": "5da21262f3f4785914c83bc8.mp3",
       "generated_at": "2026-11-21T09:58:01.679107+00:00"
-    },
-    "7d458cf27b5499d8aabe04e5": {
-      "title": "Primer Uyumsuz Onarım Eksikliği Olan Prostat Kanserinin Klinikopatolojik Spektrumu ve Prostat İçi Heterojenitesi.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42740602",
-      "fingerprint": "fd32d2d148d1cdfb7b53109e280fea6827ffd7a3afd0e367c6eaa8b335a71253",
-      "engine": "ema-lightning",
-      "file": "7d458cf27b5499d8aabe04e5.mp3",
-      "generated_at": "2026-11-22T09:56:04.781924+00:00"
-    },
-    "dbef7da8250e619af8d6337d": {
-      "title": "Safra Yolları Nöroendokrin Karsinomlarının Moleküler Alt Tiplendirilmesi: Klinikopatolojik Özellikler ve Prognostik Etkiler.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42733321",
-      "fingerprint": "9d52608f50479f14a4fb220f7787f34e2935d794e777d881875637a908558f18",
-      "engine": "ema-lightning",
-      "file": "dbef7da8250e619af8d6337d.mp3",
-      "generated_at": "2026-11-22T09:56:04.781924+00:00"
     },
     "49169fd0c1ec04a0262fe93f": {
       "title": "Saç folikülü tümörleri.",
@@ -425,6 +443,42 @@
       "file": "84a93ca8da5bb515012c26ef.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
     },
+    "428657271eb2fdd98b3a65a4": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
+      "journal": "Archives of Pathology & Laboratory Medicine",
+      "pmid": "43042959",
+      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
+      "engine": "ema-lightning",
+      "file": "428657271eb2fdd98b3a65a4.mp3",
+      "generated_at": "2026-12-10T16:59:19.741564+00:00"
+    },
+    "0f2f8751104932b023a15cfa": {
+      "title": "Saf müsinöz meme karsinomu sıklıkla HER2 ekspresyonunun heterojen seviyeleriyle mide benzeri bir fenotip sergiler ancak CLDN18.2 içermez.",
+      "journal": "Virchows Archiv",
+      "pmid": "43158843",
+      "fingerprint": "473008b5be0801bb74076e20d175677edd29a9d80af8cc265f360c502e039cb5",
+      "engine": "ema-lightning",
+      "file": "0f2f8751104932b023a15cfa.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
+    "f673a35560feb1cb61720407": {
+      "title": "Pilomatriks benzeri yüksek dereceli ürotelyal karsinom: klinikopatolojik gözlem ve literatür incelemesi.",
+      "journal": "Virchows Archiv",
+      "pmid": "43158842",
+      "fingerprint": "8245cef657bb932e17b877578a3d8b33e4f868affc0aa6093d5f96a6c912ff57",
+      "engine": "ema-lightning",
+      "file": "f673a35560feb1cb61720407.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
+    "dac48d898038166dcbde8d81": {
+      "title": "PSC ile ilişkili inflamatuar bağırsak hastalığında kolorektal nöroendokrin hücre mikro yuvaları: önemli klinik sonuçları olan tanısal bir zorluk.",
+      "journal": "Virchows Archiv",
+      "pmid": "43158841",
+      "fingerprint": "78a8b8cf035c6fe6ad3eb0b1ff6b96932d6d95a2229fdf9c017709d9ba7cd2de",
+      "engine": "ema-lightning",
+      "file": "dac48d898038166dcbde8d81.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
     "df8f8cf26e874b04b5f97cdd": {
       "title": "ROS1 yeniden düzenlenmiş küçük hücreli olmayan akciğer kanserinde seri yeni nesil sekanslamada saptanamayan ROS1 füzyonu: gerçek klonal kayıp, ikinci primer tümör veya ön analitik bir artefakt mı? 103 hastanın patoloji tarafından değerlendirilmiş analizi.",
       "journal": "Virchows Archiv",
@@ -488,32 +542,32 @@
       "file": "ff56cf738f58838b85721e7d.mp3",
       "generated_at": "2026-12-01T19:34:49.263730+00:00"
     },
-    "d6abc21613c9b0d574421fb7": {
-      "title": "Düzeltme: Kapsamlı genomik profillemeye dayalı olarak seçilen immün kontrol noktası inhibitörü tedavisine Lynch sendromu ve duodenum nöroendokrin karsinomu olan bir hastada patolojik tam yanıt elde edilmiştir.",
-      "journal": "Virchows Archiv",
-      "pmid": "43106251",
-      "fingerprint": "15c6a1d3b3460a2bece9e89a0f9c2e31ef12a973c9b73ee43734819721ab012d",
+    "9152fcfa184de46d029ac960": {
+      "title": "Klinik laboratuvar testlerinin değeri: Hasta hakları savunucusu örgütler arasında yapılan bir anket.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43164595",
+      "fingerprint": "b5162c6c0f41366894da53386fef352fa626fa6ec484bd10e0b8fe2b8426760e",
       "engine": "ema-lightning",
-      "file": "d6abc21613c9b0d574421fb7.mp3",
-      "generated_at": "2026-11-30T11:53:19.825842+00:00"
+      "file": "9152fcfa184de46d029ac960.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
-    "20ab0b701a6148a8b00ca463": {
-      "title": "Hormon reseptörü pozitif/HER2 negatif ileri evre meme kanserinde PTEN kaybının değerlendirilmesi: moleküler patoloji ve terapötik çıkarımlar.",
-      "journal": "Virchows Archiv",
-      "pmid": "43099169",
-      "fingerprint": "e22ba20dffad49f29dc7d4ad14474a52b51adf814b49b4d4ff5adfa6a2c493eb",
+    "3a94329ea9ac06e9ada11d0b": {
+      "title": "Endometrial kanserde entegre moleküler-patolojik risk yeniden sınıflandırması: Kanser Genom Atlası tabanlı vekil alt grupların prognostik değeri ve büyük bir tek merkezli kohortta adjuvan tedavi etkileri.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43160688",
+      "fingerprint": "5b5eed145258410e359ffeb52ecdf9ee44214b7f511ee259064203a4b4709f9a",
       "engine": "ema-lightning",
-      "file": "20ab0b701a6148a8b00ca463.mp3",
-      "generated_at": "2026-11-28T10:38:11.639165+00:00"
+      "file": "3a94329ea9ac06e9ada11d0b.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
-    "b3918cda09a7b578e7e4074b": {
-      "title": "COL1A2::LINC-PINT füzyonu içeren, tanısal açıdan zorlayıcı, akral olmayan, tuhaf bir parosteal osteokondromatoz proliferasyon: vaka raporu ve literatür incelemesi.",
-      "journal": "Virchows Archiv",
-      "pmid": "43097041",
-      "fingerprint": "04a5eb6fc81c0ca3dc3e80777701e79b34e0c471b93cc6adf6711f96e2fffff1",
+    "5d6347602729d2b58ab8dd9d": {
+      "title": "İnce bağırsak bakteriyel aşırı çoğalmasının histopatolojik karşılıkları var mıdır?",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43159568",
+      "fingerprint": "3c05d2237b31ad2e40b5926cb655e98e8f55e20c7335db1fbff54f92943f9c9e",
       "engine": "ema-lightning",
-      "file": "b3918cda09a7b578e7e4074b.mp3",
-      "generated_at": "2026-11-28T10:38:11.639165+00:00"
+      "file": "5d6347602729d2b58ab8dd9d.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
     "72ccbffe3dae74200e14fcef": {
       "title": "Pediatrik hastalarda bronkoalveolar lavaj örneklerinin geniş kapsamlı moleküler analizlerinin klinik etkisi: retrospektif bir çalışma.",
@@ -569,41 +623,23 @@
       "file": "640b7823d458409abb7a0020.mp3",
       "generated_at": "2026-12-03T00:43:06.301340+00:00"
     },
-    "af0b97505e60274038c1900d": {
-      "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanısal sonuçlar.",
+    "4c23e3cf5551c56e9b4d1833": {
+      "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanı sonuçları.",
       "journal": "American Journal of Clinical Pathology",
       "pmid": "43070470",
-      "fingerprint": "9901a723fad546b565e547d7fbd17c57780725bc8de9055fec598d8cbba9b426",
+      "fingerprint": "2c8bad3bacb752810bb735ff6d6e4dd71db858b2faedcf6266647800574f6ee5",
       "engine": "ema-lightning",
-      "file": "af0b97505e60274038c1900d.mp3",
-      "generated_at": "2026-12-09T15:05:13.295117+00:00"
+      "file": "4c23e3cf5551c56e9b4d1833.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
-    "71f06b1447b38b3c7710a4b9": {
-      "title": "VS38c, normal ve malign plazma hücrelerinin tanımlanmasında stabil bir belirteç olarak kullanılmaktadır.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43068470",
-      "fingerprint": "b3f171da88dbe5df616798260dea4040922afdf770ae950dc91d3c8394812e12",
+    "9a4722c99d1b32923fb8c597": {
+      "title": "Kolorektal Kanser Oluşumunda Eş Zamanlı KRAS ve BRAF Sürücü Mutasyonları: Mekansal Olarak Ayrılmış Alt Klonlara Dair Kanıtlar.",
+      "journal": "Human Pathology",
+      "pmid": "43154340",
+      "fingerprint": "da5ad06c106823dbd65da8e78af46097c0dc67f44365a3e3c09dac894060681c",
       "engine": "ema-lightning",
-      "file": "71f06b1447b38b3c7710a4b9.mp3",
-      "generated_at": "2026-11-23T10:55:33.268793+00:00"
-    },
-    "891d57ef56b1c22c3aeabe5c": {
-      "title": "Testis tunika vaginalisinin mezotelyoması: mezotelyal malignite belirteçlerinin değerlendirilmesiyle birlikte 15 hastanın klinikopatolojik çalışması.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43068469",
-      "fingerprint": "71d80b21944cc07b5523ff11c16072e91b2916be80561e2b8af48142b3fae2e4",
-      "engine": "ema-lightning",
-      "file": "891d57ef56b1c22c3aeabe5c.mp3",
-      "generated_at": "2026-12-08T13:26:36.768353+00:00"
-    },
-    "2b18fda3211a258f1431c5cd": {
-      "title": "Sağlık hizmeti ağında trombosit ürünlerinin kullanım uygulamalarını ve israfını sorgulamak için süreç madenciliğinden yararlanma.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43044835",
-      "fingerprint": "a523cbece42ef88f656f9c8416e7d95b4376d5c5cc7cac5d6f6f5c685a6ea489",
-      "engine": "ema-lightning",
-      "file": "2b18fda3211a258f1431c5cd.mp3",
-      "generated_at": "2026-11-19T10:30:21.413519+00:00"
+      "file": "9a4722c99d1b32923fb8c597.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
     "6e8c499a97a97e3d4cfaaae1": {
       "title": "Gen Füzyonları İçeren Böbrek Hücreli Karsinomların Klinikopatolojik ve Moleküler Özellikleri, Yeni Tekrarlayan TERT Translokasyonları Dahil.",
@@ -686,15 +722,6 @@
       "file": "e3a347e4c2e860c468f6fb6f.mp3",
       "generated_at": "2026-11-25T11:29:11.830501+00:00"
     },
-    "45cb7a603c79dbcdc53b2ead": {
-      "title": "Üretken yapay zeka ile reaktif madde gerektirmeyen çoklu histolojik boyama yöntemiyle hızlı patoloji teşhisi.",
-      "journal": "Human Pathology",
-      "pmid": "42754055",
-      "fingerprint": "b0d55ec1d561ce15c556ef3fe9510df8bef528102e7219990a6e1f50631c7514",
-      "engine": "ema-lightning",
-      "file": "45cb7a603c79dbcdc53b2ead.mp3",
-      "generated_at": "2026-11-25T11:29:11.830501+00:00"
-    },
     "4787721b63c4c5cecab772d9": {
       "title": "Dejenere olmuş intervertebral disklerin mikroortamındaki \"ölüm-iltihap-yaşlanma\" merkezi: Makrofaj fenotipik değişimine ve çoklu hedefli tedaviye dair yeni bilgiler.",
       "journal": "Pathology - Research and Practice",
@@ -767,6 +794,15 @@
       "file": "8af2ccce5647d81f561881e2.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
+    "bc7ece553cbaf3dab8a8471e": {
+      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43045627",
+      "fingerprint": "c6a944432bac307f591f8d000c800075c2ac8a415a56c76fb0ed2aeff83d7b23",
+      "engine": "ema-lightning",
+      "file": "bc7ece553cbaf3dab8a8471e.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
     "764cce4da1fd69fa4e5d35f0": {
       "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
       "journal": "Pathology - Research and Practice",
@@ -776,14 +812,14 @@
       "file": "764cce4da1fd69fa4e5d35f0.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
-    "7a888b140b4866a5abd6783a": {
-      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanserin önlenmesine yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
+    "ecf901b2e723ffde3ac6f25b": {
+      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanseri önlemeye yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
       "journal": "Pathology",
       "pmid": "42888105",
-      "fingerprint": "224ef39c3b1eeddfe426532b47a9c168b28912023ecd29a1252e68f14ec8a4a9",
+      "fingerprint": "2e08957e46c76d9e0fcfc6dfaf25dcd7867a2cb464cf5808288ea9361d6a5c22",
       "engine": "ema-lightning",
-      "file": "7a888b140b4866a5abd6783a.mp3",
-      "generated_at": "2026-12-07T11:46:35.664775+00:00"
+      "file": "ecf901b2e723ffde3ac6f25b.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
     "887422f2b1e5a584a79169ac": {
       "title": "Queensland eyaletinde genetik ve genomik testlerin gelişen manzarasını incelemek.",
@@ -892,6 +928,15 @@
       "engine": "ema-lightning",
       "file": "ca29f38f524681148d157f7c.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
+    },
+    "87192ace98cdf36675858750": {
+      "title": "İleri evre yüksek dereceli seröz over kanserinde merkezi olmayan homolog rekombinasyon eksikliği (HRD) testi: Fas'tan gerçek dünya uygulaması ve moleküler profilleme.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43161670",
+      "fingerprint": "0cb6a7bbbc82ecb04324dfc0babeca312934d5a0e180760827f2ecacd45ce585",
+      "engine": "ema-lightning",
+      "file": "87192ace98cdf36675858750.mp3",
+      "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
     "b3b762f819c2dc6300a828bf": {
       "title": "At nalı böbreklerdeki maligniteler: güncel bir inceleme.",
@@ -1036,163 +1081,6 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "5838401f79c2fdcc42c379e8": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "8958375c49773e7cfd49e71f2138a2d4162786449b3335cc69927449ba0c7fe8",
-      "engine": "ema-lightning",
-      "file": "5838401f79c2fdcc42c379e8.mp3",
-      "generated_at": "2026-12-10T16:59:19.741564+00:00"
-    },
-    "d0358b7b245f55fcaa7f608b": {
-      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "42750419",
-      "fingerprint": "c8dfcb0953591945a0724ae4b7973dad39e996c26d6d2fa1f13f4a923006e5fe",
-      "engine": "ema-lightning",
-      "file": "d0358b7b245f55fcaa7f608b.mp3",
-      "generated_at": "2026-12-10T16:59:19.741564+00:00"
-    },
-    "428657271eb2fdd98b3a65a4": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
-      "engine": "ema-lightning",
-      "file": "428657271eb2fdd98b3a65a4.mp3",
-      "generated_at": "2026-12-10T16:59:19.741564+00:00"
-    },
-    "47247ce81ba96a80abebb1eb": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "91ad4ff10678581c01a1180fe78643dccbf7acb2e235b427f0a939507bfaf182",
-      "engine": "ema-lightning",
-      "file": "47247ce81ba96a80abebb1eb.mp3",
-      "generated_at": "2026-12-10T16:59:19.741564+00:00"
-    },
-    "cc873d8517d6aec43d8e10a3": {
-      "title": "Biyopsi ile eğitilmiş yapay zeka algoritmasının, tesadüfen saptanan prostat adenokarsinomunun tespiti için TURP ve HoLEP örneklerine genelleştirilebilirliği.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "42816888",
-      "fingerprint": "b0535a95b0ea8bfcdec624f486f34906324b00fd94314969759fb0d528097077",
-      "engine": "ema-lightning",
-      "file": "cc873d8517d6aec43d8e10a3.mp3",
-      "generated_at": "2026-12-10T16:59:19.741564+00:00"
-    },
-    "c743a8fdef004b4575b9c86c": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "ac19fe306521dfed03db97377881fccbb330edb7f45c5e4d2b640a8d641d2685",
-      "file": "c743a8fdef004b4575b9c86c.mp3",
-      "generated_at": "2026-12-05T09:30:25.259507+00:00"
-    },
-    "0fa89f2d2a364e50ededf85e": {
-      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Alt Kümesini Karakterize Eder.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "43162033",
-      "fingerprint": "1f06b63dd4f012994960b8edc3369e1b3328316589c5a4a30a0a757e29e26f2d",
-      "file": "0fa89f2d2a364e50ededf85e.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "36ee1c63825e2180226f4a4e": {
-      "title": "Eozinofilik Solid ve Kistik Böbrek Hücreli Karsinom Kohortunda TSC/MTOR Değişikliği Gösteren Böbrek Tümörleri için Vekil Belirteç Olarak GPNMB İmmün Boyamasının Değerlendirilmesi.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "43162036",
-      "fingerprint": "fb498437a61b0d8319e13a5c0ad64ec984166028842cba36fe641c1fef0c7ce5",
-      "file": "36ee1c63825e2180226f4a4e.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "0f2f8751104932b023a15cfa": {
-      "title": "Saf müsinöz meme karsinomu sıklıkla HER2 ekspresyonunun heterojen seviyeleriyle mide benzeri bir fenotip sergiler ancak CLDN18.2 içermez.",
-      "journal": "Virchows Archiv",
-      "pmid": "43158843",
-      "fingerprint": "606ae009a242b6b8434d49eb82f9d7ee3008228e2c732a1be4d47713703b3325",
-      "file": "0f2f8751104932b023a15cfa.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "f673a35560feb1cb61720407": {
-      "title": "Pilomatriks benzeri yüksek dereceli ürotelyal karsinom: klinikopatolojik gözlem ve literatür incelemesi.",
-      "journal": "Virchows Archiv",
-      "pmid": "43158842",
-      "fingerprint": "8aed2c5e86de950b3dde55a8b43d0634ad591691c159478ff863580cc0154935",
-      "file": "f673a35560feb1cb61720407.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "dac48d898038166dcbde8d81": {
-      "title": "PSC ile ilişkili inflamatuar bağırsak hastalığında kolorektal nöroendokrin hücre mikro yuvaları: önemli klinik sonuçları olan tanısal bir zorluk.",
-      "journal": "Virchows Archiv",
-      "pmid": "43158841",
-      "fingerprint": "80b3be1a0163836d50f02cbfa1a2f14e1defdfb2d6cf9a69698a9580227ae07a",
-      "file": "dac48d898038166dcbde8d81.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "9152fcfa184de46d029ac960": {
-      "title": "Klinik laboratuvar testlerinin değeri: Hasta hakları savunucusu örgütler arasında yapılan bir anket.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43164595",
-      "fingerprint": "9458e45efa8d44ae0af014ffa41102cde421474122830fcd2381113788d83de7",
-      "file": "9152fcfa184de46d029ac960.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "3a94329ea9ac06e9ada11d0b": {
-      "title": "Endometrial kanserde entegre moleküler-patolojik risk yeniden sınıflandırması: Kanser Genom Atlası tabanlı vekil alt grupların prognostik değeri ve büyük bir tek merkezli kohortta adjuvan tedavi etkileri.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43160688",
-      "fingerprint": "57a4ccabe4538648fcbd4766ab134406ef6cafde3a1eb4814bbefc559aa48b5c",
-      "file": "3a94329ea9ac06e9ada11d0b.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "5d6347602729d2b58ab8dd9d": {
-      "title": "İnce bağırsak bakteriyel aşırı çoğalmasının histopatolojik karşılıkları var mıdır?",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43159568",
-      "fingerprint": "04e75ef3ae8f356c49b3db6ea469812a0afd4eed2da27c031574dcf8bc28c24e",
-      "file": "5d6347602729d2b58ab8dd9d.mp3",
-      "generated_at": "2026-12-11T09:30:54.088692+00:00"
-    },
-    "4c23e3cf5551c56e9b4d1833": {
-      "title": "Atipik lenfoid infiltratlarda klinikopatolojik özellikler ve tanı sonuçları.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43070470",
-      "fingerprint": "0f506b86798f00547141883e228b57e685c7de8073c51ac90851a8bdf0e36223",
-      "file": "4c23e3cf5551c56e9b4d1833.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "9a4722c99d1b32923fb8c597": {
-      "title": "Kolorektal Kanser Oluşumunda Eş Zamanlı KRAS ve BRAF Sürücü Mutasyonları: Mekansal Olarak Ayrılmış Alt Klonlara Dair Kanıtlar.",
-      "journal": "Human Pathology",
-      "pmid": "43154340",
-      "fingerprint": "014ca67ed97b43c909e5178ed8ed996431403a000edcceab74396690ff0d205e",
-      "file": "9a4722c99d1b32923fb8c597.mp3",
-      "generated_at": "2026-12-11T09:34:36.742852+00:00"
-    },
-    "bc7ece553cbaf3dab8a8471e": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "e75aeab7f9ddf7097361b362f8aabec9beac828768da8393ad71dd425aa625ed",
-      "file": "bc7ece553cbaf3dab8a8471e.mp3",
-      "generated_at": "2026-12-11T09:34:36.742852+00:00"
-    },
-    "ecf901b2e723ffde3ac6f25b": {
-      "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanseri önlemeye yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
-      "journal": "Pathology",
-      "pmid": "42888105",
-      "fingerprint": "29edf2571ac446335c475b106cc0216839ce0e80b48a9851219e40e601693ee8",
-      "file": "ecf901b2e723ffde3ac6f25b.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "87192ace98cdf36675858750": {
-      "title": "İleri evre yüksek dereceli seröz over kanserinde merkezi olmayan homolog rekombinasyon eksikliği (HRD) testi: Fas'tan gerçek dünya uygulaması ve moleküler profilleme.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43161670",
-      "fingerprint": "5da8b5dd0e12eadd0bfe991f95750794ec914ee03e579b3e274d720f533f6400",
-      "file": "87192ace98cdf36675858750.mp3",
-      "generated_at": "2026-12-11T09:34:36.742852+00:00"
     }
   }
 }
