@@ -1,13 +1,7 @@
 {
-  "date": "11.12.2026",
-  "items": [
-    "YAYLA ÇORBASI",
-    "ORMAN KEBABI",
-    "MEYANE PİLAVI",
-    "MEVSİM SALATASI",
-    "YAYLA ÇORBASI"
-  ],
-  "kcal": "1000",
+  "date": "12.12.2026",
+  "items": [],
+  "kcal": null,
   "source": "https://w3.sdu.edu.tr/aylik-yemek-listesi?dosya=yemekler_ogle&tur=2",
-  "updatedAt": "2026-12-11T00:26:17.039Z"
+  "updatedAt": "2026-12-11T21:16:33.365Z"
 }
