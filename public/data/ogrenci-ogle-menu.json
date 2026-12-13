@@ -1,7 +1,13 @@
 {
-  "date": "13.12.2026",
-  "items": [],
-  "kcal": null,
+  "date": "14.12.2026",
+  "items": [
+    "MERCİMEK ÇORBASI",
+    "ZEYTİNYAĞLI BAMYA",
+    "ANKARA TAVA",
+    "KASE YOĞURT",
+    "MERCİMEK ÇORBASI"
+  ],
+  "kcal": "950",
   "source": "https://w3.sdu.edu.tr/aylik-yemek-listesi?dosya=yemekler_ogle&tur=2",
-  "updatedAt": "2026-12-13T19:24:53.104Z"
+  "updatedAt": "2026-12-13T22:58:21.992Z"
 }
