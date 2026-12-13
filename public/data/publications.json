@@ -280,7 +280,7 @@
   ],
   "stats": {
     "hIndex": 24,
-    "citations": 2151,
+    "citations": 2156,
     "sciCount": 17,
     "nationalCount": 5,
     "congressCount": 61,
@@ -327,7 +327,7 @@
       },
       {
         "year": 2014,
-        "count": 121
+        "count": 122
       },
       {
         "year": 2015,
@@ -355,11 +355,11 @@
       },
       {
         "year": 2021,
-        "count": 158
+        "count": 159
       },
       {
         "year": 2022,
-        "count": 126
+        "count": 127
       },
       {
         "year": 2023,
@@ -375,10 +375,10 @@
       },
       {
         "year": 2026,
-        "count": 69
+        "count": 72
       }
     ],
     "i10Index": 43
   },
-  "lastUpdated": "2026-11-29"
+  "lastUpdated": "2026-12-13"
 }
