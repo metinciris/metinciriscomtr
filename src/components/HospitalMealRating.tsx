@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, LoaderCircle, Star } from 'lucide-react';
+import { Check, LoaderCircle, Sparkles, Star } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { getHospitalVoteFallback, HOSPITAL_VOTE_KEYS, remainingVoteSeconds, sendHospitalVote, validScore, VOTE_WAIT_SECONDS } from './hospitalMealVote';
 import type { MealType } from './hospitalMealVote';
 
@@ -18,6 +19,7 @@ export function HospitalMealRating({ meal, onSent }: Props) {
   const label = meal === 'lunch' ? 'Öğle' : 'Akşam';
   const storageKey = HOSPITAL_VOTE_KEYS[meal];
   const noticeId = useId();
+  const reduceMotion = useReducedMotion();
   const [vote, setVote] = useState(() => readVote(storageKey));
   const [remaining, setRemaining] = useState(() => remainingVoteSeconds(vote.at, nowSeconds()));
   const [pending, setPending] = useState(0);
@@ -74,9 +76,12 @@ export function HospitalMealRating({ meal, onSent }: Props) {
   const countdown = `${Math.floor(remaining / 60)} dk ${String(remaining % 60).padStart(2, '0')} sn`;
 
   return (
-    <section className="mt-6 border-t border-slate-200 pt-5 text-center" aria-label={`${label} yemeğini puanla`}>
-      <h3 className="text-base font-bold text-slate-800">{label} yemeğine kaç yıldız?</h3>
-      <div className="mx-auto my-2 grid w-full max-w-[260px] grid-cols-5 gap-0.5" role="group" aria-label={`${label} yemeği yıldızları`} aria-describedby={noticeId}>
+    <section className="mt-6 rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-100 to-amber-50 px-1 pb-2 pt-4 text-center sm:px-4" aria-label={`${label} yemeğini puanla`}>
+      <h3 className="flex items-center justify-center gap-1.5 text-base font-bold text-amber-950">
+        <Sparkles aria-hidden="true" size={17} className="shrink-0 text-amber-700" />
+        {label} yemeğine kaç yıldız?
+      </h3>
+      <div className="mx-auto my-2 grid w-full max-w-[288px] grid-cols-5 gap-0.5 sm:gap-1" role="group" aria-label={`${label} yemeği yıldızları`} aria-describedby={noticeId}>
         {[1, 2, 3, 4, 5].map((score) => {
           const active = (hovered || selected) >= score;
           return (
@@ -89,9 +94,17 @@ export function HospitalMealRating({ meal, onSent }: Props) {
               disabled={disabled}
               aria-label={`${score} yıldız ver`}
               aria-pressed={selected === score}
-              className="flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-bold text-slate-600 transition-colors enabled:cursor-pointer enabled:hover:bg-amber-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-default"
+              className={`group flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border text-xs font-bold text-amber-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 enabled:cursor-pointer enabled:hover:border-amber-600 enabled:hover:bg-amber-200 enabled:active:bg-amber-300 disabled:cursor-default motion-safe:transition-colors ${active ? 'border-amber-500 bg-amber-200' : 'border-amber-300 bg-amber-50'}`}
             >
-              <Star aria-hidden="true" size={25} fill={active ? '#fbbf24' : 'none'} stroke={active ? '#92400e' : '#64748b'} strokeWidth={2} />
+              <motion.span
+                aria-hidden="true"
+                className="block"
+                whileInView={!reduceMotion && !disabled ? { y: [0, -4, 0], scale: [1, 1.1, 1] } : undefined}
+                viewport={{ once: true, amount: 0.9 }}
+                transition={{ duration: 0.42, delay: 0.14 + (score - 1) * 0.08, ease: 'easeInOut' }}
+              >
+                <Star size={25} fill={active ? '#f59e0b' : '#fcd34d'} stroke={active ? '#92400e' : '#a16207'} strokeWidth={2} className="motion-safe:transition-transform motion-safe:group-enabled:group-active:scale-90" />
+              </motion.span>
               <span aria-hidden="true">{score}</span>
             </button>
           );
@@ -113,7 +126,7 @@ export function HospitalMealRating({ meal, onSent }: Props) {
               <a href={getHospitalVoteFallback(meal, failedScore)} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Google Form’u açabilirsiniz</a>.
             </p>
           ) : (
-            <p className="text-slate-600">Bir yıldıza dokununca oyunuz gönderilir.</p>
+            <p className="font-semibold text-amber-950">Puan vermek için bir yıldıza dokunun.</p>
           )}
         </div>
         {remaining > 0 && <p aria-live="off" className="mt-1 text-xs text-slate-600">Yeni oy için {countdown}</p>}
