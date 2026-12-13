@@ -1,39 +1,14 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useState, useCallback } from 'react';
+import { motion } from 'motion/react';
 import DOMPurify from 'dompurify';
 import { PageContainer } from '../components/PageContainer';
-import { Star, Cloud, Thermometer, Wind, Sparkles, Utensils, Moon, Coffee, Heart, MessageSquare, Info, ExternalLink, Calendar, ChevronRight } from 'lucide-react';
-import { StarExplosion } from '../components/StarExplosion';
+import { Cloud, Sparkles, Utensils, Moon, Coffee, Heart, MessageSquare, Info, ExternalLink } from 'lucide-react';
+import { HospitalMealRating } from '../components/HospitalMealRating';
 import { StudentLunchMenu } from '../components/StudentLunchMenu';
-import { toast } from 'sonner';
-
-declare global {
-  interface Window {
-    google: any;
-  }
-}
 
 const SHEET_ID = '1dxvTCpd-Yegvh7Zy1QkHC_hIwv9Zrwtld3FASVlMrzw';
-const WAIT_TIME = 900; // 15 dakika
-
-type MealType = 'lunch' | 'dinner';
 
 export function HastaneYemek() {
-  const [lunchRating, setLunchRating] = useState(0);
-  const [dinnerRating, setDinnerRating] = useState(0);
-
-  const [hoveredLunchStar, setHoveredLunchStar] = useState(0);
-  const [hoveredDinnerStar, setHoveredDinnerStar] = useState(0);
-
-  const [lunchSubmitted, setLunchSubmitted] = useState(false);
-  const [dinnerSubmitted, setDinnerSubmitted] = useState(false);
-
-  const [lunchCountdown, setLunchCountdown] = useState(0);
-  const [dinnerCountdown, setDinnerCountdown] = useState(0);
-
-  const [showLunchExplosion, setShowLunchExplosion] = useState(false);
-  const [showDinnerExplosion, setShowDinnerExplosion] = useState(false);
-
   // Helper to clean HTML from Google Sheet cells
   const cleanHtml = (html: string) => {
     if (!html) return '';
@@ -358,9 +333,9 @@ export function HastaneYemek() {
   }, [fetchLiveWeather]);
 
   const fetchData = useCallback(async () => {
-    setIsLoading(true);
     try {
       const response = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=663023417`);
+      if (!response.ok) throw new Error('Yemek listesi alınamadı');
       const text = await response.text();
 
       // Basic CSV parser for single-column Google Sheets export
@@ -401,151 +376,9 @@ export function HastaneYemek() {
     return () => clearInterval(interval);
   }, [fetchData]);
 
-  // LocalStorage'dan daha önce oy kullanmış mı kontrol et
-  useEffect(() => {
-    const now = Math.floor(Date.now() / 1000);
-
-    const lunchTimestampRaw = localStorage.getItem('votedTimestampOgle');
-    if (lunchTimestampRaw) {
-      const ts = parseInt(lunchTimestampRaw, 10);
-      const diff = now - ts;
-      if (diff < WAIT_TIME) {
-        setLunchSubmitted(true);
-        setLunchCountdown(WAIT_TIME - diff);
-      }
-    }
-
-    const dinnerTimestampRaw = localStorage.getItem('votedTimestampAksam');
-    if (dinnerTimestampRaw) {
-      const ts = parseInt(dinnerTimestampRaw, 10);
-      const diff = now - ts;
-      if (diff < WAIT_TIME) {
-        setDinnerSubmitted(true);
-        setDinnerCountdown(WAIT_TIME - diff);
-      }
-    }
-  }, []);
-
-  // Geri sayım sayacı
-  useEffect(() => {
-    if (!lunchSubmitted && !dinnerSubmitted) return;
-
-    const interval = window.setInterval(() => {
-      setLunchCountdown((prev) => {
-        if (!lunchSubmitted) return prev;
-        if (prev <= 1) {
-          setLunchSubmitted(false);
-          return 0;
-        }
-        return prev - 1;
-      });
-
-      setDinnerCountdown((prev) => {
-        if (!dinnerSubmitted) return prev;
-        if (prev <= 1) {
-          setDinnerSubmitted(false);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(interval);
-  }, [lunchSubmitted, dinnerSubmitted]);
-
-  const formatCountdown = (seconds: number) => {
-    const minutes = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `Yeni oy için ${minutes} dk ${secs} sn`;
-  };
-
-  const handleSubmit = async (mealType: MealType) => {
-    const rating = mealType === 'lunch' ? lunchRating : dinnerRating;
-    if (!rating) return;
-
-    const formData = new FormData();
-    if (mealType === 'lunch') {
-      formData.append('entry.29138823', rating.toString());
-    } else {
-      formData.append('entry.1125083662', rating.toString());
-    }
-    formData.append('fvv', '1');
-    formData.append('fbzx', '8758087204024587678');
-    formData.append('pageHistory', '0');
-
-    try {
-      await fetch(
-        'https://docs.google.com/forms/d/e/1FAIpQLScvF8JCIgtw85kHqVgyGCKqr66HufEP9h6QFzLxFrs-N4E78A/formResponse',
-        {
-          method: 'POST',
-          body: formData,
-          mode: 'no-cors',
-        }
-      );
-
-      const timestamp = Math.floor(Date.now() / 1000);
-      if (mealType === 'lunch') {
-        localStorage.setItem('votedTimestampOgle', timestamp.toString());
-        setLunchSubmitted(true);
-        setLunchCountdown(WAIT_TIME);
-        setLunchRating(0);
-        setHoveredLunchStar(0);
-        setShowLunchExplosion(true);
-      } else {
-        localStorage.setItem('votedTimestampAksam', timestamp.toString());
-        setDinnerSubmitted(true);
-        setDinnerCountdown(WAIT_TIME);
-        setDinnerRating(0);
-        setHoveredDinnerStar(0);
-        setShowDinnerExplosion(true);
-      }
-
-      toast.success('Değerlendirmeniz alındı. Teşekkürler!');
-
-      // Oylama sonrası tabloyu yenile (Google Sheets'in güncellenmesi için kısa bir gecikme)
-      setTimeout(() => {
-        fetchData();
-      }, 1500);
-
-    } catch (error) {
-      console.error('Form gönderimi hatası:', error);
-      toast.error('Bir hata oluştu. Lütfen tekrar deneyin.');
-    }
-  };
-
-  const renderStars = (
-    rating: number,
-    setRating: (val: number) => void,
-    hovered: number,
-    setHovered: (val: number) => void,
-    disabled: boolean
-  ) => {
-    return (
-      <div className="flex justify-center gap-3 my-4">
-        {[1, 2, 3, 4, 5].map((value) => {
-          const active = (hovered || rating) >= value;
-          return (
-            <button
-              key={value}
-              type="button"
-              onClick={() => !disabled && setRating(value)}
-              onMouseEnter={() => !disabled && setHovered(value)}
-              onMouseLeave={() => !disabled && setHovered(0)}
-              className="group relative p-1 transition-transform active:scale-75"
-              aria-label={`${value} yıldız`}
-            >
-              <Star
-                size={34}
-                className={`transition-all duration-300 ${active ? 'scale-110 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]' : 'scale-100'}`}
-                fill={active ? '#FBBF24' : 'transparent'}
-                stroke={active ? '#F59E0B' : '#CBD5E1'}
-                strokeWidth={active ? 2.5 : 2}
-              />
-            </button>
-          );
-        })}
-      </div>
-    );
+  // The Sheet may briefly lag behind the form. Refresh without hiding the vote notice.
+  const refreshAfterVote = () => {
+    window.setTimeout(() => void fetchData(), 2500);
   };
 
   return (
@@ -653,7 +486,7 @@ export function HastaneYemek() {
                   </div>
                 )}
               </div>
-              <div className="p-8 flex flex-col flex-grow">
+              <div className="p-6 sm:p-8 flex flex-col flex-grow">
                 <div className="space-y-4 flex-grow">
                   {sheetData?.lunchMenu.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 group hover:bg-white hover:border-amber-200 hover:shadow-sm transition-all duration-300">
@@ -665,28 +498,7 @@ export function HastaneYemek() {
                   ))}
                 </div>
 
-                <div className="mt-8 pt-8 border-t border-slate-100 text-center">
-                  <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">MENÜYÜ DEĞERLENDİR</h3>
-                  {renderStars(lunchRating, setLunchRating, hoveredLunchStar, setHoveredLunchStar, lunchSubmitted)}
-                  <div className="mt-4 relative min-h-[48px] flex justify-center">
-                    <StarExplosion active={showLunchExplosion} onComplete={() => setShowLunchExplosion(false)} />
-                    {!lunchSubmitted ? (
-                      <button
-                        onClick={() => handleSubmit('lunch')}
-                        disabled={lunchRating === 0}
-                        className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#e65100] hover:bg-[#ef6c00] text-white font-black shadow-lg shadow-orange-100 transition-all active:scale-95 disabled:opacity-50"
-                      >
-                        <Star size={20} fill="currentColor" />
-                        <span>REYTINGIMI GÖNDER</span>
-                      </button>
-                    ) : (
-                      <div className="w-full px-6 py-3 rounded-2xl bg-slate-100 text-slate-500 font-bold flex items-center justify-center gap-2">
-                        <Calendar size={18} />
-                        {formatCountdown(lunchCountdown)}
-                      </div>
-                    )}
-                  </div>
-                </div>
+                <HospitalMealRating meal="lunch" onSent={refreshAfterVote} />
               </div>
             </motion.div>
 
@@ -725,7 +537,7 @@ export function HastaneYemek() {
                   </div>
                 )}
               </div>
-              <div className="p-8 flex flex-col flex-grow">
+              <div className="p-6 sm:p-8 flex flex-col flex-grow">
                 <div className="space-y-4 flex-grow">
                   {sheetData?.dinnerMenu.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 group hover:bg-white hover:border-indigo-200 hover:shadow-sm transition-all duration-300">
@@ -737,28 +549,7 @@ export function HastaneYemek() {
                   ))}
                 </div>
 
-                <div className="mt-8 pt-8 border-t border-slate-100 text-center">
-                  <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">MENÜYÜ DEĞERLENDİR</h3>
-                  {renderStars(dinnerRating, setDinnerRating, hoveredDinnerStar, setHoveredDinnerStar, dinnerSubmitted)}
-                  <div className="mt-4 relative min-h-[48px] flex justify-center">
-                    <StarExplosion active={showDinnerExplosion} onComplete={() => setShowDinnerExplosion(false)} />
-                    {!dinnerSubmitted ? (
-                      <button
-                        onClick={() => handleSubmit('dinner')}
-                        disabled={dinnerRating === 0}
-                        className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#673ab7] hover:bg-[#5e35b1] text-white font-black shadow-lg shadow-indigo-100 transition-all active:scale-95 disabled:opacity-50"
-                      >
-                        <Star size={20} fill="currentColor" />
-                        <span>REYTINGIMI GÖNDER</span>
-                      </button>
-                    ) : (
-                      <div className="w-full px-6 py-3 rounded-2xl bg-slate-100 text-slate-500 font-bold flex items-center justify-center gap-2">
-                        <Calendar size={18} />
-                        {formatCountdown(dinnerCountdown)}
-                      </div>
-                    )}
-                  </div>
-                </div>
+                <HospitalMealRating meal="dinner" onSent={refreshAfterVote} />
               </div>
             </motion.div>
           </div>
