@@ -43,6 +43,7 @@ import {
   UNIVERSITE_SUBTITLES,
 } from '../data/homeSubtitles';
 import { HomeLatestBlog } from '../components/HomeLatestBlog';
+import { HomeSlideQuestion } from '../components/HomeSlideQuestion';
 import './Home.css';
 
 interface HomeProps {
@@ -166,6 +167,8 @@ export function Home({ onNavigate }: HomeProps) {
                 href="/ders-programi/"
                 onClick={() => onNavigate('ders-programi')}
               />
+
+              <HomeSlideQuestion />
     </>
   );
 
