@@ -168,7 +168,6 @@ export function Home({ onNavigate }: HomeProps) {
                 onClick={() => onNavigate('ders-programi')}
               />
 
-              <HomeSlideQuestion />
     </>
   );
 
@@ -357,6 +356,7 @@ export function Home({ onNavigate }: HomeProps) {
               <div className="border-t border-indigo-100 bg-white p-3">
                 <div className="grid grid-cols-2 gap-3">
                   {studentTiles}
+                  <HomeSlideQuestion />
                 </div>
               </div>
             </details>
@@ -500,7 +500,10 @@ export function Home({ onNavigate }: HomeProps) {
           </div>
 
         </div>
-        <HomeLatestBlog />
+        <div className="home-bottom-features">
+          <HomeSlideQuestion placement="desktop" />
+          <HomeLatestBlog />
+        </div>
       </PageContainer>
       </div>
     </div>

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getHomeSlideQuestion, getHomeSlideWeek, HOME_SLIDE_QUESTIONS } from '../data/homeSlideQuestions';
 
-export function HomeSlideQuestion() {
+export function HomeSlideQuestion({ placement = 'student' }: { placement?: 'student' | 'desktop' }) {
+  const desktop = placement === 'desktop';
+  const Heading = desktop ? 'h2' : 'h3';
   const [week, setWeek] = useState(() => getHomeSlideWeek());
   useEffect(() => {
     const syncWeek = () => setWeek(getHomeSlideWeek());
@@ -17,18 +19,18 @@ export function HomeSlideQuestion() {
   const card = getHomeSlideQuestion(week);
 
   return (
-    <article className="col-span-2 overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm">
+    <article className={`overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm ${desktop ? 'hidden min-w-0 lg:block' : 'col-span-2'}`}>
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-start">
         <img
           src={card.imageUrl}
           alt={card.alt}
           loading="lazy"
           decoding="async"
-          className="aspect-square w-full max-w-52 self-center rounded-xl bg-indigo-50 object-contain sm:w-36 sm:self-start"
+          className={`aspect-square w-full max-w-52 self-center rounded-xl bg-indigo-50 object-contain sm:self-start ${desktop ? 'lg:w-28 xl:w-36' : 'sm:w-36'}`}
         />
         <div className="min-w-0 flex-1">
           <p className="mb-1 text-xs font-semibold text-indigo-700">Öğrenci sanal mikroskop arşivi · {week + 1}/{HOME_SLIDE_QUESTIONS.length}</p>
-          <h3 className="text-lg font-bold text-slate-900">Bir slayt, bir soru</h3>
+          <Heading className="text-lg font-bold text-slate-900">Bir slayt, bir soru</Heading>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
             {card.question}
           </p>
