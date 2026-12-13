@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, LoaderCircle, Pause, Play, Sparkles, Star } from 'lucide-react';
+import { Check, LoaderCircle, Sparkles, Star } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { getHospitalVoteFallback, HOSPITAL_VOTE_KEYS, remainingVoteSeconds, sendHospitalVote, validScore, VOTE_WAIT_SECONDS } from './hospitalMealVote';
 import type { MealType } from './hospitalMealVote';
@@ -25,7 +25,6 @@ export function HospitalMealRating({ meal, onSent }: Props) {
   const [pending, setPending] = useState(0);
   const [failedScore, setFailedScore] = useState(0);
   const [hovered, setHovered] = useState(0);
-  const [motionPaused, setMotionPaused] = useState(false);
   const sending = useRef(false);
 
   useEffect(() => {
@@ -74,7 +73,7 @@ export function HospitalMealRating({ meal, onSent }: Props) {
 
   const selected = pending || (remaining > 0 && validScore(vote.score) ? vote.score : 0);
   const disabled = pending > 0 || remaining > 0;
-  const floatStars = !reduceMotion && !motionPaused && !disabled;
+  const floatStars = !reduceMotion && !disabled;
   const countdown = `${Math.floor(remaining / 60)} dk ${String(remaining % 60).padStart(2, '0')} sn`;
 
   return (
@@ -136,16 +135,6 @@ export function HospitalMealRating({ meal, onSent }: Props) {
           )}
         </div>
         {remaining > 0 && <p aria-live="off" className="mt-1 text-xs text-slate-600">Yeni oy için {countdown}</p>}
-        {!reduceMotion && !disabled && (
-          <button
-            type="button"
-            onClick={() => setMotionPaused((paused) => !paused)}
-            className="mx-auto mt-1 inline-flex min-h-6 items-center gap-1 rounded px-2 text-xs font-medium text-amber-900 underline decoration-amber-600 underline-offset-2 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-indigo-600"
-          >
-            {motionPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-            {motionPaused ? 'Hareketi başlat' : 'Hareketi durdur'}
-          </button>
-        )}
       </div>
     </section>
   );
