@@ -17,9 +17,9 @@ export function BaktigimBiyopsiler() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <div className="bg-white p-8">
           <ImageWithFallback
-            src="/img/metin-ciris.avif"
+            src="/img/metinciris-portre-2026-kare.avif"
             alt="Prof. Dr. Metin Çiriş"
-            className="w-full h-96 object-cover mb-6"
+            className="w-full max-w-sm aspect-square object-cover rounded-lg mb-6"
           />
           <h2 className="mb-2">Prof. Dr. Metin Çiriş</h2>
           <p className="text-muted-foreground mb-4">

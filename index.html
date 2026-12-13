@@ -22,7 +22,7 @@
   <link rel="alternate" hreflang="x-default" href="https://metinciris.com.tr/" />
 
   <!-- Preload Critical LCP Image -->
-  <link rel="preload" href="/img/metinciris.avif" as="image" type="image/avif" fetchpriority="high" />
+  <link rel="preload" href="/img/metinciris-portre-2026-kare.avif" as="image" type="image/avif" fetchpriority="high" />
 
   <!-- Favicon & Sitemap -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -59,6 +59,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/img/metinciris-app-2026-192.png" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -82,6 +83,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #334155;
       line-height: 1.6;
+    }
+    .initial-app-portrait { display: none; }
+    @media (display-mode: standalone) {
+      .initial-app-portrait {
+        display: block;
+        width: 96px;
+        height: 96px;
+        margin-bottom: 1rem;
+        border-radius: 1rem;
+      }
     }
     .initial-static-content h1 {
       color: #0f172a;
@@ -117,6 +128,7 @@
   <div id="root">
     <main class="initial-static-content">
       <header>
+        <img class="initial-app-portrait" src="/img/metinciris-portre-2026-kare.avif" width="96" height="96" alt="" />
         <h1>Prof. Dr. İbrahim Metin Çiriş</h1>
         <p><strong>Tıbbi Patoloji Uzmanı ve Akademisyen</strong></p>
         <p>

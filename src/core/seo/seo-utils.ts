@@ -42,7 +42,7 @@ export const getStructuredData = (pageId: string) => {
         "jobTitle": "Tıbbi Patoloji Uzmanı",
         "description": "Tanısal patoloji, moleküler patoloji ve dijital patoloji alanlarında çalışan tıbbi patoloji uzmanı.",
         "url": BASE_URL,
-        "image": `${BASE_URL}/img/metinciris.avif`,
+        "image": `${BASE_URL}/img/metinciris-portre-2026-kare.avif`,
         "knowsAbout": [
             "Tıbbi patoloji",
             "Tanısal patoloji",
