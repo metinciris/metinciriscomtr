@@ -909,7 +909,7 @@ async function main() {
         honorificPrefix: 'Prof. Dr.',
         jobTitle: 'Tıbbi Patoloji Uzmanı',
         url: 'https://metinciris.com.tr/',
-        image: 'https://metinciris.com.tr/img/metinciris-portre-2026-kare.avif',
+        image: 'https://metinciris.com.tr/img/metinciris-portre-2026-v2-kare.avif',
         worksFor: { '@id': 'https://metinciris.com.tr/#kurum' },
         affiliation: { '@id': 'https://metinciris.com.tr/#kurum' },
         sameAs: [
