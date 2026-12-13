@@ -27,6 +27,13 @@ describe('blog permalinks', () => {
     }
   });
 
+  it('publishes the formerly broken long #676 URL as an alias without changing its canonical path', () => {
+    const canonical = 'radyoterapi-gormus-meme-derisinde-vaskuler-proliferasyon-atypical-vascular-lesion-mi-postr-676';
+    const old = 'radyoterapi-gormus-meme-derisinde-vaskuler-proliferasyon-atypical-vascular-lesion-mi-postradyasyon-angiosarcoma-mi-676';
+    expect(blogPermalinkSlug(676)).toBe(canonical);
+    expect(blogAliasSlugs({ number: 676, slug: canonical, title: 'Güncel başlık' })).toContain(old);
+  });
+
   it('keeps every migration entry bound to the correct issue', () => {
     for (const [id, slug] of Object.entries(publishedBlogSlugs)) {
       expect(blogIssueNumber(slug)).toBe(Number(id));

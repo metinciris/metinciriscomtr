@@ -731,6 +731,7 @@ export const historicalBlogSlugs = {
   642: ["ystic-neutrophilic-granulomatous-mastitis-cngm-642"],
   643: ["sft-her-yerde-cikabilir-prostat-ve-sira-disi-yerlesimli-solitary-fibrous-tumor-643"],
   644: ["dermatofibromun-histolojik-varyantlar-644"],
+  676: ["radyoterapi-gormus-meme-derisinde-vaskuler-proliferasyon-atypical-vascular-lesion-mi-postradyasyon-angiosarcoma-mi-676"],
   722: ["9-dedifferentiated-liposarcoma-yag-icermeyen-biyopside-taniyi-yakalamak-722"],
   736: ["biliyer-noroendokrin-karsinomun-yeni-haritasi-736"],
   750: ["dermatofibrosarcoma-protuberans-750"],
