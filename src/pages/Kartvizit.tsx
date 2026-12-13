@@ -152,7 +152,7 @@ export function Kartvizit() {
             <div>
               <div className="mb-7 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                 <img
-                  src="/img/metinciris-portre-2026-v2.avif"
+                  src="/img/metinciris-portre-2026-v3.avif"
                   alt="Prof. Dr. İbrahim Metin Çiriş"
                   className="h-32 w-28 shrink-0 rounded-2xl border-2 border-white/30 object-cover object-center shadow-lg sm:h-40 sm:w-32"
                   width={128}
