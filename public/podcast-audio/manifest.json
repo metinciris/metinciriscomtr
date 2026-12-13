@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-12T17:01:11.155101+00:00",
+  "generated_at": "2026-12-13T16:13:48.631697+00:00",
   "entries": {
     "64f318ab9bf963ffc1444d6b": {
       "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
@@ -28,6 +28,15 @@
       "engine": "ema-lightning",
       "file": "9f145e801db5f3e2f2a68fd5.mp3",
       "generated_at": "2026-12-01T19:34:49.263730+00:00"
+    },
+    "e72b31d5c01a23e026f0a2da": {
+      "title": "Tekrarlayan HMGA2 yeniden düzenlemeleri ve karakteristik metilasyon profili ile birlikte para-/intraartiküler kondrohamartomatöz tümör.",
+      "journal": "Modern Pathology",
+      "pmid": "43085664",
+      "fingerprint": "1893e5d8458e46aff0d4aa3b4ecc40c6709d4e8e0e3ce7efedf1df1419170255",
+      "engine": "ema-lightning",
+      "file": "e72b31d5c01a23e026f0a2da.mp3",
+      "generated_at": "2026-12-12T17:01:11.155101+00:00"
     },
     "c819f73fc9ea0e34faba7f9b": {
       "title": "Primer Kardiyak Anjiosarkomda PRAME: 50 Anjiosarkomda Anatomik Bölgeye Özgü Ekspresyon ve Antijen Yönlendirmeli Tedaviyle İlişkisi.",
@@ -182,23 +191,23 @@
       "file": "2ce154f2dce612e45bded3be.mp3",
       "generated_at": "2026-12-12T17:01:11.155101+00:00"
     },
-    "0fa89f2d2a364e50ededf85e": {
-      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Alt Kümesini Karakterize Eder.",
+    "9662362cec34fa2b2947ad9b": {
+      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Eden Alt Kümeyi Karakterize Eder.",
       "journal": "American Journal of Surgical Pathology",
       "pmid": "43162033",
-      "fingerprint": "562cb877d09863e329e81c0e132350f314bd8233e251e3e2e18298ade20b682b",
+      "fingerprint": "b300da5849c8a52ba73ea9b7dd75568806c5dbc61faede2a1941516bfd9144c7",
       "engine": "ema-lightning",
-      "file": "0fa89f2d2a364e50ededf85e.mp3",
-      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+      "file": "9662362cec34fa2b2947ad9b.mp3",
+      "generated_at": "2026-12-13T16:13:48.631697+00:00"
     },
-    "36ee1c63825e2180226f4a4e": {
-      "title": "Eozinofilik Solid ve Kistik Böbrek Hücreli Karsinom Kohortunda TSC/MTOR Değişikliği Gösteren Böbrek Tümörleri için Vekil Belirteç Olarak GPNMB İmmün Boyamasının Değerlendirilmesi.",
+    "bf346305461db4db697ad208": {
+      "title": "Eozinofilik Solid ve Kistik Böbrek Hücreli Karsinom Kohortunda TSC/MTOR Değişikliğine Uğramış Böbrek Tümörleri için Vekil Belirteç Olarak GPNMB İmmün Boyamasının Değerlendirilmesi.",
       "journal": "American Journal of Surgical Pathology",
       "pmid": "43162036",
-      "fingerprint": "a78d7b76e9608fe69a922c5c1b36e561d85e6a9a7056765d0dbcdb926ebfe6b6",
+      "fingerprint": "238c9963f3968199424bdedfe60eb037a9ded179072b2f08512ee25f9bca74ed",
       "engine": "ema-lightning",
-      "file": "36ee1c63825e2180226f4a4e.mp3",
-      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+      "file": "bf346305461db4db697ad208.mp3",
+      "generated_at": "2026-12-13T16:13:48.631697+00:00"
     },
     "4c9b72a6ba0953e15e190a43": {
       "title": "Genç Hastalarda Merkel Hücreli Karsinomun Klinikopatolojik Özellikleri: Retrospektif Bir Çalışma.",
@@ -262,6 +271,15 @@
       "engine": "ema-lightning",
       "file": "113599c22172dca62d1cef06.mp3",
       "generated_at": "2026-11-21T09:58:01.679107+00:00"
+    },
+    "c9c8787f7fe95ffecbdccfd7": {
+      "title": "Claudin 18 pozitif kolorektal kanserin klinikopatolojik ve moleküler karakterizasyonu.",
+      "journal": "Histopathology",
+      "pmid": "43177793",
+      "fingerprint": "e3f02eda7cc38a9c03efa672ddd0f57c969c06829aa8b6e752d8e9e0ba87a7b5",
+      "engine": "ema-lightning",
+      "file": "c9c8787f7fe95ffecbdccfd7.mp3",
+      "generated_at": "2026-12-13T16:13:48.631697+00:00"
     },
     "5be6bf4f410fbd8dc84af66a": {
       "title": "Deri epitelyal vasküler neoplazmları hakkında güncel bilgiler.",
@@ -343,15 +361,6 @@
       "engine": "ema-lightning",
       "file": "72a6b492aedf0da0792fe582.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "84889978d8b6a65db750309c": {
-      "title": "Karaciğerin sinüzoidal tip anjiyosarkoması: kendine özgü klinik seyri olan zorlu bir tanı.",
-      "journal": "Histopathology",
-      "pmid": "43115024",
-      "fingerprint": "703a293e13825bdfb9728e9184e483cd859dcb932e77da1ad90de22937182a7f",
-      "engine": "ema-lightning",
-      "file": "84889978d8b6a65db750309c.mp3",
-      "generated_at": "2026-12-06T10:34:14.329939+00:00"
     },
     "5bf77cc37fdd44da38d30354": {
       "title": "İskemik Sürenin Uzunluğu, Yumurtalık Kanseri Formalinle Sabitlenmiş Parafinle Gömülmüş Örneklerinde İmmünofloresan Boyama Yöntemiyle Homolog Rekombinasyon Kapasitesinin Doğru Belirlenmesi İçin Kritik Öneme Sahiptir.",
@@ -623,6 +632,15 @@
       "file": "13a32b5b7747abacb156e06a.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
+    "df93f9603f75325ed64a3557": {
+      "title": "Dünya Sağlık Örgütü histolojik sınıflandırmasının üçüncü (2004) ile beşinci (2022) baskıları arasında foliküler tiroid karsinomunun prognozunun karşılaştırılması: En yeni kriterlerin geçerliliğinin ve zorluklarının değerlendirilmesi.",
+      "journal": "Human Pathology",
+      "pmid": "43172367",
+      "fingerprint": "48086833717002cea0877196b620075fa6f72db43f6ef3897dd7cbb88391bcbf",
+      "engine": "ema-lightning",
+      "file": "df93f9603f75325ed64a3557.mp3",
+      "generated_at": "2026-12-13T16:13:48.631697+00:00"
+    },
     "9a4722c99d1b32923fb8c597": {
       "title": "Kolorektal Kanser Oluşumunda Eş Zamanlı KRAS ve BRAF Sürücü Mutasyonları: Mekansal Olarak Ayrılmış Alt Klonlara Dair Kanıtlar.",
       "journal": "Human Pathology",
@@ -702,15 +720,6 @@
       "fingerprint": "98f94768b08afcea1da26379a96c20924df8898677dafef0a343b70b671cc62f",
       "engine": "ema-lightning",
       "file": "c12f449833219bc10bfc48c5.mp3",
-      "generated_at": "2026-11-25T11:29:11.830501+00:00"
-    },
-    "e3a347e4c2e860c468f6fb6f": {
-      "title": "Pleomorfik ve florid lobüler karsinoma in situ hastalarında germ hattı kanser yatkınlığı gen mutasyonları ve meme kanserine yükselme oranı.",
-      "journal": "Human Pathology",
-      "pmid": "42759617",
-      "fingerprint": "f7f9577233cffecee057bfc228f33dfd3698df30e7bace48067265bfb80047a4",
-      "engine": "ema-lightning",
-      "file": "e3a347e4c2e860c468f6fb6f.mp3",
       "generated_at": "2026-11-25T11:29:11.830501+00:00"
     },
     "4787721b63c4c5cecab772d9": {
@@ -793,6 +802,15 @@
       "engine": "ema-lightning",
       "file": "bc7ece553cbaf3dab8a8471e.mp3",
       "generated_at": "2026-12-11T18:23:29.007015+00:00"
+    },
+    "8b467bd11ba54cec8be0e985": {
+      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43044320",
+      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
+      "engine": "ema-lightning",
+      "file": "8b467bd11ba54cec8be0e985.mp3",
+      "generated_at": "2026-12-12T17:01:11.155101+00:00"
     },
     "7a888b140b4866a5abd6783a": {
       "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanserin önlenmesine yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
@@ -1063,56 +1081,6 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "e72b31d5c01a23e026f0a2da": {
-      "title": "Tekrarlayan HMGA2 yeniden düzenlemeleri ve karakteristik metilasyon profili ile birlikte para-/intraartiküler kondrohamartomatöz tümör.",
-      "journal": "Modern Pathology",
-      "pmid": "43085664",
-      "fingerprint": "1893e5d8458e46aff0d4aa3b4ecc40c6709d4e8e0e3ce7efedf1df1419170255",
-      "engine": "ema-lightning",
-      "file": "e72b31d5c01a23e026f0a2da.mp3",
-      "generated_at": "2026-12-12T17:01:11.155101+00:00"
-    },
-    "8b467bd11ba54cec8be0e985": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
-      "engine": "ema-lightning",
-      "file": "8b467bd11ba54cec8be0e985.mp3",
-      "generated_at": "2026-12-12T17:01:11.155101+00:00"
-    },
-    "9662362cec34fa2b2947ad9b": {
-      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Eden Alt Kümeyi Karakterize Eder.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "43162033",
-      "fingerprint": "f7dff376e7a57627b14782597da08ad68bb5fa739897b637da722c01e33d9c6d",
-      "file": "9662362cec34fa2b2947ad9b.mp3",
-      "generated_at": "2026-12-13T09:30:22.217337+00:00"
-    },
-    "bf346305461db4db697ad208": {
-      "title": "Eozinofilik Solid ve Kistik Böbrek Hücreli Karsinom Kohortunda TSC/MTOR Değişikliğine Uğramış Böbrek Tümörleri için Vekil Belirteç Olarak GPNMB İmmün Boyamasının Değerlendirilmesi.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "43162036",
-      "fingerprint": "cec9fa79fa33e6647959b187c8720475669fcc17f790bd7fef370fc72180a77c",
-      "file": "bf346305461db4db697ad208.mp3",
-      "generated_at": "2026-12-13T09:30:22.217337+00:00"
-    },
-    "c9c8787f7fe95ffecbdccfd7": {
-      "title": "Claudin 18 pozitif kolorektal kanserin klinikopatolojik ve moleküler karakterizasyonu.",
-      "journal": "Histopathology",
-      "pmid": "43177793",
-      "fingerprint": "980d9781fb4ebe21bd21b0680b7f7b1bb200c08090f906b87a26783043678dce",
-      "file": "c9c8787f7fe95ffecbdccfd7.mp3",
-      "generated_at": "2026-12-13T09:30:22.217337+00:00"
-    },
-    "df93f9603f75325ed64a3557": {
-      "title": "Dünya Sağlık Örgütü histolojik sınıflandırmasının üçüncü (2004) ile beşinci (2022) baskıları arasında foliküler tiroid karsinomunun prognozunun karşılaştırılması: En yeni kriterlerin geçerliliğinin ve zorluklarının değerlendirilmesi.",
-      "journal": "Human Pathology",
-      "pmid": "43172367",
-      "fingerprint": "a1c63da03a6f8f311ca8830e64d12d3d6173b1dc90897d039ab6a016480c28cd",
-      "file": "df93f9603f75325ed64a3557.mp3",
-      "generated_at": "2026-12-13T09:30:22.217337+00:00"
     }
   }
 }
