@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageContainer } from '../components/PageContainer';
-import { ExternalLink, Send, Globe, Calendar, BookOpen, GraduationCap, Users, FileText } from 'lucide-react';
+import { ExternalLink, Send, Globe, Calendar, BookOpen, GraduationCap, FileText } from 'lucide-react';
 import { RelatedPages } from '../components/RelatedPages';
 
 interface TelegramChannel {
@@ -334,13 +334,6 @@ export function PatolojiMakaleTakip() {
                         page: "portfolyo",
                         color: "bg-purple-600",
                         icon: GraduationCap
-                    },
-                    {
-                        title: "Konsensus",
-                        subtitle: "Patoloji konsensus toplantı takibi",
-                        page: "konsensus",
-                        color: "bg-blue-600",
-                        icon: Users
                     }
                 ]}
             />
