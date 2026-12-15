@@ -89,6 +89,16 @@ if (badBlogPaths.length > 0) console.error('  Hatalı blog issue numaraları:', 
 const sitemapPath = join(dist, 'sitemap.xml');
 const sitemap = readSafe(sitemapPath);
 check('dist/sitemap.xml exists', sitemap !== null);
+const summaryJson = readSafe(join(dist, 'blog', 'summaries.json'));
+const summaryPosts = summaryJson ? JSON.parse(summaryJson).posts : null;
+check('Blog arşivi tam metin yerine özetleri kullanabiliyor',
+  Array.isArray(summaryPosts) && summaryPosts.length === publishedPosts.length &&
+  summaryPosts.every((post, i) => post.path === publishedPosts[i].path &&
+    !('body' in post) && !('bodyText' in post) && !('bodyHtml' in post)));
+check('Blog arama dizini yayıma hazır', !publishedPosts.length ||
+  (!!readSafe(join(dist, 'blog-search', 'pagefind.js')) &&
+   !!readSafe(join(dist, 'blog-search', 'pagefind-entry.json'))));
+
 const homepage = readSafe(join(dist, 'index.html'));
 const latestBlogJson = readSafe(join(dist, 'blog', 'latest.json'));
 const latestBlog = latestBlogJson === null ? undefined : JSON.parse(latestBlogJson);

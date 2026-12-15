@@ -16,6 +16,9 @@ import DOMPurify from 'dompurify';
 
 import { PageContainer } from '../components/PageContainer';
 import { Input } from '../components/ui/input';
+import { BlogRecommendations } from '../components/BlogRecommendations';
+import { searchBlogIndex } from '../utils/blogPagefind';
+import { foldBlogSearch, blogTitleAliases } from '../utils/blogSearchTerms.js';
 import './Blog.css';
 import { PITFALLS } from '../data/tani-tuzaklari';
 import { pitfallUrl, relatedPitfallIdsForPost } from '../utils/pitfallBlogLinks.js';
@@ -172,8 +175,8 @@ function isBlogFeed(value: unknown): value is BlogFeed {
   );
 }
 
-async function fetchGeneratedFeed(): Promise<BlogFeed> {
-  const response = await fetch('/blog/posts.json', {
+async function fetchGeneratedFeed(summariesOnly = false): Promise<BlogFeed> {
+  const response = await fetch(summariesOnly ? '/blog/summaries.json' : '/blog/posts.json', {
     headers: { Accept: 'application/json' },
     cache: 'no-cache',
   });
@@ -182,7 +185,11 @@ async function fetchGeneratedFeed(): Promise<BlogFeed> {
     throw new Error(`Blog verisi alınamadı: ${response.status}`);
   }
 
-  const payload: unknown = await response.json();
+  const raw: unknown = await response.json();
+  const feed = raw as Partial<BlogFeed> | null;
+  const payload: unknown = summariesOnly && Array.isArray(feed?.posts)
+    ? { ...feed, posts: feed.posts.map((post) => ({ ...post, body: '', bodyText: '' })) }
+    : raw;
   if (!isBlogFeed(payload)) {
     throw new Error('Blog verisi beklenen biçimde değil.');
   }
@@ -245,7 +252,11 @@ async function fetchIssuesDirectly(): Promise<BlogFeed> {
   };
 }
 
-async function loadBlogFeed(): Promise<BlogFeed> {
+async function loadBlogFeed(summariesOnly = false): Promise<BlogFeed> {
+  if (summariesOnly) {
+    try { return await fetchGeneratedFeed(true); }
+    catch { /* A mixed-version or offline client can still try the existing feed. */ }
+  }
   try {
     return await fetchGeneratedFeed();
   } catch (staticError) {
@@ -571,6 +582,16 @@ function LoadingState() {
   );
 }
 
+let searchFallbackFeed: Promise<BlogFeed> | undefined;
+
+function loadSearchFallback() {
+  searchFallbackFeed ??= loadBlogFeed().catch((error: unknown) => {
+    searchFallbackFeed = undefined;
+    throw error;
+  });
+  return searchFallbackFeed;
+}
+
 function BlogList({
   posts,
   postsPerPage,
@@ -583,42 +604,88 @@ function BlogList({
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [clientPage, setClientPage] = useState(initialPage);
+  useEffect(() => setClientPage(initialPage), [initialPage]);
 
   const filterTags = ['Patoloji Radarı', 'Vaka Notları', 'Tanısal Yaklaşım', 'Güncellemeler', 'Tanı Tuzakları'];
 
-  const normalizedSearch = searchTerm.trim().toLocaleLowerCase('tr-TR');
-  const filteredPosts = useMemo(() => {
-    let result = posts;
-
-    if (selectedTag) {
-      result = result.filter((post) => (
-        selectedTag === 'Tanı Tuzakları'
-          ? relatedPitfallIdsForPost(post, 1).length > 0
-          : post.labels.includes(selectedTag)
-      ));
-    }
-
-    if (!normalizedSearch) return result;
-
-    return result.filter((post) => {
-      const haystack = [post.title, post.bodyText, post.labels.join(' ')]
-        .join(' ')
-        .toLocaleLowerCase('tr-TR');
-      return haystack.includes(normalizedSearch);
-    });
-  }, [normalizedSearch, posts, selectedTag]);
+  const normalizedSearch = foldBlogSearch(searchTerm);
+  const queryKey = JSON.stringify([normalizedSearch, selectedTag]);
+  const [indexState, setIndexState] = useState<{
+    key: string;
+    hits?: Awaited<ReturnType<typeof searchBlogIndex>>['results'];
+    fallback?: BlogPost[];
+    failed?: boolean;
+  } | null>(null);
+  const [pageResults, setPageResults] = useState<{ key: string; posts: BlogPost[]; failed?: boolean } | null>(null);
+  const postsByPath = useMemo(() => new Map(posts.map(post => [post.path, post])), [posts]);
+  const taggedPosts = useMemo(() => posts.filter((post) => !selectedTag || (
+    selectedTag === 'Tanı Tuzakları'
+      ? relatedPitfallIdsForPost(post, 1).length > 0
+      : post.labels.includes(selectedTag)
+  )), [posts, selectedTag]);
 
   useEffect(() => {
-    setClientPage(normalizedSearch || selectedTag ? 1 : initialPage);
-  }, [initialPage, normalizedSearch, selectedTag]);
+    if (!normalizedSearch) return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      try {
+        const { results } = await searchBlogIndex(normalizedSearch, selectedTag);
+        if (!cancelled) setIndexState({ key: queryKey, hits: results });
+      } catch {
+        // Static HTML can outlive the search bundle in an old cache.
+        // Keep search available without downloading the full feed on the normal path.
+        try {
+          const fallback = await loadSearchFallback();
+          if (cancelled) return;
+          const found: BlogPost[] = [];
+          for (const post of fallback.posts) {
+            if (!postsByPath.has(post.path)) continue;
+            if (selectedTag && (selectedTag === 'Tanı Tuzakları'
+              ? !relatedPitfallIdsForPost(post, 1).length
+              : !post.labels.includes(selectedTag))) continue;
+            const title = foldBlogSearch(post.title + ' ' + blogTitleAliases(post.title));
+            if (title.includes(normalizedSearch)) found.unshift(post);
+            else if (foldBlogSearch(post.bodyText + ' ' + post.labels.join(' ')).includes(normalizedSearch)) found.push(post);
+          }
+          setIndexState({ key: queryKey, fallback: found });
+        } catch {
+          if (!cancelled) setIndexState({ key: queryKey, failed: true });
+        }
+      }
+    }, 200);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [normalizedSearch, selectedTag, queryKey, postsByPath]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / postsPerPage));
+  const active = indexState?.key === queryKey && normalizedSearch ? indexState : null;
+  const resultCount = normalizedSearch
+    ? (active?.hits?.length ?? active?.fallback?.length ?? 0)
+    : taggedPosts.length;
+  const totalPages = Math.max(1, Math.ceil(resultCount / postsPerPage));
   const currentPage = Math.min(Math.max(clientPage, 1), totalPages);
   const start = (currentPage - 1) * postsPerPage;
-  const visiblePosts = useMemo(
-    () => filteredPosts.slice(start, start + postsPerPage),
-    [filteredPosts, postsPerPage, start],
-  );
+  const resultPageKey = JSON.stringify([queryKey, currentPage]);
+
+  useEffect(() => {
+    if (!active?.hits || !active.hits.length) return;
+    let cancelled = false;
+    Promise.all(active.hits.slice(start, start + postsPerPage).map(hit => hit.data()))
+      .then((results) => {
+        if (cancelled) return;
+        const matches = results.map(hit => postsByPath.get(hit.url)).filter((post): post is BlogPost => Boolean(post));
+        setPageResults({ key: resultPageKey, posts: matches, failed: matches.length !== results.length });
+      }).catch(() => {
+        if (!cancelled) setPageResults({ key: resultPageKey, posts: [], failed: true });
+      });
+    return () => { cancelled = true; };
+  }, [active, start, postsPerPage, postsByPath, resultPageKey]);
+
+  const indexedPage = pageResults?.key === resultPageKey ? pageResults : null;
+  const searchPending = Boolean(normalizedSearch && (!active || (active.hits?.length && !indexedPage)));
+  const searchFailed = Boolean(normalizedSearch && (active?.failed || indexedPage?.failed));
+  const visiblePosts = useMemo(() => !normalizedSearch
+    ? taggedPosts.slice(start, start + postsPerPage)
+    : active?.fallback?.slice(start, start + postsPerPage) ?? indexedPage?.posts ?? [],
+  [normalizedSearch, taggedPosts, start, postsPerPage, active, indexedPage]);
   const canonicalPath = pagePath(initialPage);
 
   useEffect(() => {
@@ -685,7 +752,7 @@ function BlogList({
               type="search"
               placeholder="Blog yazılarında ara..."
               value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
+              onChange={(event) => { setSearchTerm(event.target.value); setClientPage(1); }}
               className="pl-10 w-full"
               aria-label="Blog yazılarında ara"
             />
@@ -697,7 +764,7 @@ function BlogList({
             <button
               key={tag}
               type="button"
-              onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
+              onClick={() => { setSelectedTag(selectedTag === tag ? null : tag); setClientPage(1); }}
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
                 selectedTag === tag
                   ? 'bg-[#27AE60] text-white border-[#27AE60] shadow-md'
@@ -712,7 +779,11 @@ function BlogList({
         </div>
       </div>
 
-      {visiblePosts.length === 0 ? (
+      {searchPending ? (
+        <p role="status" className="py-8 text-center text-gray-600">Aranıyor…</p>
+      ) : searchFailed ? (
+        <p role="status" className="py-8 text-center text-gray-600">Arama şu anda kullanılamıyor. Sayfayı yenileyip tekrar deneyebilirsiniz.</p>
+      ) : visiblePosts.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
           <p className="text-gray-500">Aramanızla eşleşen sonuç bulunamadı.</p>
         </div>
@@ -777,17 +848,18 @@ function BlogList({
           </div>
 
           <div className="mt-6 text-center text-sm text-gray-500">
-            {filteredPosts.length} yazı · Sayfa {currentPage} / {totalPages}
+            {resultCount} yazı · Sayfa {currentPage} / {totalPages}
           </div>
 
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
-            searchActive={Boolean(normalizedSearch)}
+            searchActive={Boolean(normalizedSearch || selectedTag)}
             onPageChange={handlePageChange}
           />
         </>
       )}
+      {!searchTerm.trim() && !selectedTag && currentPage === 1 && <BlogRecommendations posts={posts} />}
     </>
   );
 }
@@ -1085,7 +1157,9 @@ function BlogPostNotFound() {
 
 export function Blog() {
   const [route, setRoute] = useState<RouteState>(() => parseRoute());
-  const [feed, setFeed] = useState<BlogFeed | null>(null);
+  const [loaded, setLoaded] = useState<{ type: RouteState['type']; feed: BlogFeed } | null>(null);
+  const type = route.type;
+  const feed = loaded?.type === type ? loaded.feed : null;
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -1097,10 +1171,11 @@ export function Blog() {
   useEffect(() => {
     let cancelled = false;
 
-    loadBlogFeed()
+    setError(null);
+    loadBlogFeed(type === 'list')
       .then((nextFeed) => {
         if (cancelled) return;
-        setFeed(nextFeed);
+        setLoaded({ type, feed: nextFeed });
         setError(null);
       })
       .catch((loadError: unknown) => {
@@ -1112,7 +1187,7 @@ export function Blog() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [type]);
 
   // A legacy address not present in static history can still be recovered
   // from its immutable issue number when GitHub Pages loads the SPA fallback.

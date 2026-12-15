@@ -1,0 +1,18 @@
+interface Hit {
+  data: () => Promise<{ url: string }>;
+}
+
+interface SearchEngine {
+  search: (query: string, options?: { filters: { tag: string } }) => Promise<{ results: Hit[] }>;
+}
+
+let engine: Promise<SearchEngine> | undefined;
+const entry = '/blog-search/pagefind.js';
+
+export function searchBlogIndex(query: string, tag: string | null): Promise<{ results: Hit[] }> {
+  engine ??= import(/* @vite-ignore */ entry).catch((error: unknown) => {
+    engine = undefined;
+    throw error;
+  });
+  return engine.then(api => api.search(query, tag ? { filters: { tag } } : undefined));
+}

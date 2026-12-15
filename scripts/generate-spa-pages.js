@@ -18,6 +18,7 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { buildBlogSearch } from './build-blog-search.js';
 import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
 import { PITFALL_BLOG_TOPICS, pitfallUrl, relatedPitfallIdsForPost, relatedPostsForPitfall } from '../src/utils/pitfallBlogLinks.js';
 
@@ -1038,6 +1039,15 @@ async function main() {
   const blogDir = join(distDir, 'blog');
   mkdirSync(blogDir, { recursive: true });
   writeFileSync(join(blogDir, 'posts.json'), `${JSON.stringify(feed)}\n`, 'utf8');
+  const summaries = posts.map(({ body: _body, bodyText: _plain, bodyHtml: _html, ...summary }) => summary);
+  writeFileSync(join(blogDir, 'summaries.json'), JSON.stringify({ ...feed, posts: summaries }), 'utf8');
+  await buildBlogSearch(posts, join(distDir, 'blog-search'), (post) => {
+    const labels = post.labels.slice();
+    if (relatedPitfallIdsForPost(post, 1).length) labels.push('Tanı Tuzakları');
+    else return labels.filter((tag) => tag !== 'Tanı Tuzakları');
+    return [...new Set(labels)];
+  });
+
 
   // The homepage uses the already-published feed, not live GitHub requests.
   const latest = posts[0] ? {
