@@ -41,7 +41,7 @@ export function mountGalleryTour(root) {
    intro.textContent = finished ? 'Sandık açıldı. İçinde rotanın en değerli tanı ipuçları var.' : port ? 'Kıyıya ulaştın. Bu etapta kazandığın beceri şimdi kaptan defterinde.' : c ? 'Gemi denizde. Mikroskop başında sıradaki vaka hazır.' : 'Gemi laboratuvarında vakaları çöz. Bir beceriyi tamamladığında ufukta yeni bir ada görünecek.';
    if (state.mode === 'intro') {
      panel.innerHTML = '<div class="tag">Kaptanın daveti</div><h2>Hikâye başlıyor</h2>'+
-       '<div class="captain-welcome"><div class="captain-porthole"><img src="/img/metinciris-portre-2026-v3-kare.avif" alt="" width="112" height="112" decoding="async"></div>'+
+       '<div class="captain-welcome"><div class="captain-porthole"><img src="/galeri-turu/kaptan-metin-ciris.webp" alt="Metin Çiriş’in çizgi film kaptanı olarak portresi" width="112" height="112" decoding="async"></div>'+
        '<div><p class="captain-label">Kaptan Metin Çiriş</p><blockquote>Hoş geldin! Ben Metin Çiriş, bu yolculuğun kaptanı. Mikroskobun hazırsa güverteye çık. İlk vakamız gemide seni bekliyor.</blockquote></div></div>'+
        '<p class="muted">Süre sınırı yok. Vaka hikâyeleri kurgudur; kesitler öğrenci arşivindendir.</p>'+
        '<div class="row start-row"><button type="button" class="button gold" data-act="start">Güverteye çık <span aria-hidden="true">➜</span></button></div>';
