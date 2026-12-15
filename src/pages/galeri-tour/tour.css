@@ -17,3 +17,10 @@
 .ribbon span{color:#8b520c}.log{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:.78rem;font-weight:750;color:#1b6050}.log span{border:1px solid #c8e4d7;background:#edfaf2;border-radius:999px;padding:4px 8px}.card .ranksaved{color:#256753;font-size:.84rem;font-weight:750}
 .wrap{width:min(1100px,100%);border-radius:24px;padding:0 clamp(9px,2vw,18px) 1px}.hero,.card{scroll-margin-top:100px}.mast{padding-inline:4px}
 
+
+.captain-welcome{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,24px);margin:16px 0 12px;padding:clamp(11px,2vw,18px);border:1px solid #d8c58e;border-radius:17px;background:#fff3d1}
+.captain-porthole{width:clamp(72px,13vw,110px);aspect-ratio:1;padding:4px;border:3px solid #986333;border-radius:50%;box-shadow:inset 0 0 0 1px #5f3c21,0 3px 0 #69492145;background:linear-gradient(140deg,#ffda86,#c18b41)}
+.captain-porthole img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#b8d5df}
+.card .captain-label{margin:0;color:#795022;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em;font-weight:850}
+.captain-welcome blockquote{margin:.3rem 0 0;color:#253d42;font:600 clamp(.92rem,1.8vw,1.16rem)/1.5 Georgia,serif}
+@media(max-width:360px){.captain-welcome{gap:10px}.captain-porthole{width:60px}}

@@ -40,7 +40,11 @@ export function mountGalleryTour(root) {
    title.textContent = finished ? 'Patoloji Bilgi Hazinesi' : port ? port.name : c ? 'Gemi Laboratuvarı' : 'Patoloji Bilgi Hazinesi';
    intro.textContent = finished ? 'Sandık açıldı. İçinde rotanın en değerli tanı ipuçları var.' : port ? 'Kıyıya ulaştın. Bu etapta kazandığın beceri şimdi kaptan defterinde.' : c ? 'Gemi denizde. Mikroskop başında sıradaki vaka hazır.' : 'Gemi laboratuvarında vakaları çöz. Bir beceriyi tamamladığında ufukta yeni bir ada görünecek.';
    if (state.mode === 'intro') {
-     panel.innerHTML = '<div class="tag">Hikâye başlıyor</div><h2>Kaptan, rota hazır mı?</h2><p class="story">Vakaları gemide çöz. Etap bittiğinde kıyıya yanaş ve öğrendiğin patoloji becerisinin rozetini al. Haritanın devamı sisli.</p><p class="muted">Süre sınırı yok. Vaka hikâyeleri kurgudur; kesitler öğrenci arşivindendir.</p><div class="row start-row"><button type="button" class="button gold" data-act="start">Yelken aç <span aria-hidden="true">➜</span></button></div>';
+     panel.innerHTML = '<div class="tag">Kaptanın daveti</div><h2>Hikâye başlıyor</h2>'+
+       '<div class="captain-welcome"><div class="captain-porthole"><img src="/img/metinciris-portre-2026-v3-kare.avif" alt="" width="112" height="112" decoding="async"></div>'+
+       '<div><p class="captain-label">Kaptan Metin Çiriş</p><blockquote>Hoş geldin! Ben Metin Çiriş, bu yolculuğun kaptanı. Mikroskobun hazırsa güverteye çık. İlk vakamız gemide seni bekliyor.</blockquote></div></div>'+
+       '<p class="muted">Süre sınırı yok. Vaka hikâyeleri kurgudur; kesitler öğrenci arşivindendir.</p>'+
+       '<div class="row start-row"><button type="button" class="button gold" data-act="start">Güverteye çık <span aria-hidden="true">➜</span></button></div>';
    } else if (port) {
      const last = port.icon === 'prof';
      panel.innerHTML = '<div class="flag tag">Patoloji seviyesi yükseldi</div><p class="ranksaved">'+(persisted?'Adaya varıldı · İlerleme kaydedildi':'Adaya varıldı · Tarayıcı kayda izin vermedi')+'</p><h2>'+safe(port.name)+'</h2><div class="ribbon"><span aria-hidden="true">✦</span> '+safe(port.rank)+'</div><p class="story">'+safe(port.lesson)+'</p><div class="feedback"><strong>Bu etabın püf noktası</strong><p>'+safe(port.clue)+'</p></div>'+log+'<div class="row start-row"><button type="button" class="button gold" data-act="'+(last?'open':'depart')+'">'+(last?'Hazine sandığını aç':'Yeni etaba yelken aç')+' <span aria-hidden="true">➜</span></button></div>';
