@@ -1,0 +1,491 @@
+{
+  "cases": [
+    {
+      "id": "035",
+      "organ": "Karaciğer",
+      "diagnosis": "Siroz",
+      "story": "Kronik karaciğer hastalığı nedeniyle incelenen bir kesitte doku, küçük büyütmede adacıklara ayrılmış görünüyor.",
+      "hint": "Tek bir hepatosite değil, parankimi bölen bantlar ile nodüllerin ilişkisine odaklan.",
+      "question": "Küçük büyütmede hangi mimari bulgu sirozu en güçlü biçimde destekler?",
+      "answer": "Birbirine bağlanan fibröz septalar karaciğerin normal lobüler düzenini bozmuş ve hepatositleri rejeneratif nodüller hâlinde çevrelemiştir. Bu mimari sirozla uyumludur.",
+      "correct": 1,
+      "options": [
+        "Tek başına hepatosit yağlanması",
+        "Rejeneratif nodülleri çevreleyen köprüleşen fibröz septalar",
+        "Yalnız portal inflamasyon"
+      ],
+      "img": "/galeri-turu/035.webp",
+      "special": false,
+      "field": true
+    },
+    {
+      "id": "025",
+      "organ": "Meme",
+      "diagnosis": "Fibroadenomda intrakanaliküler patern",
+      "story": "Genç bir erişkinden çıkarılan düzgün sınırlı meme kitlesinde açık renkli yarıklar dikkati çekiyor.",
+      "hint": "Yarıkları çevreleyen epitel hattı ile dışındaki stromayı karşılaştır.",
+      "question": "Stroma büyürken meme kanallarının biçimi nasıl değişmiş?",
+      "answer": "Stroma kanalları sıkıştırıp yarık biçimine sokmuştur. Fibroadenomda bu görünüm intrakanaliküler paterni gösterir.",
+      "correct": 0,
+      "options": [
+        "Stromanın duktusları sıkıştırıp uzatması",
+        "Duktus merkezinde nekroz",
+        "Damarların genişlemesi"
+      ],
+      "img": "/galeri-turu/025.webp",
+      "special": false,
+      "field": true
+    },
+    {
+      "id": "042",
+      "organ": "Uterus",
+      "diagnosis": "Leiomyomda düz kas demetleri",
+      "story": "Uterus duvarındaki iyi sınırlı kitlenin kesitinde farklı yönlere giden hücre demetleri görülüyor.",
+      "hint": "Küçük büyütmede birbirini kesen demetlerin yönünü izle.",
+      "question": "Birbirini kesen demetler hangi farklılaşmayı düşündürür?",
+      "answer": "Birbirini kesen iğsi hücre demetleri düz kas farklılaşmasını düşündürür. Leiomyom ile malign düz kas tümörü ayrımında atipi, mitoz ve tümör hücresi nekrozu ayrıca değerlendirilir.",
+      "correct": 2,
+      "options": [
+        "Lenfoid farklılaşma",
+        "Glandüler farklılaşma",
+        "Düz kas farklılaşması"
+      ],
+      "img": "/galeri-turu/042.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "039",
+      "organ": "Prostat",
+      "diagnosis": "Benign nodüler hiperplazi",
+      "story": "İdrar akımında güçlük öyküsü olan bir hastanın örneğinde nodüler alanlar var.",
+      "hint": "Nodüllerin içinde yalnız bezlere değil, bezler arasındaki dokunun miktarına da bak.",
+      "question": "Benign prostat hiperplazisinde yalnız bezler mi çoğalır?",
+      "answer": "Hayır. Hem glandüler hem fibromüsküler stromal bileşen nodüler biçimde artabilir. Bazal tabaka korunur, ancak her kesitte eşit belirgin olmayabilir.",
+      "correct": 2,
+      "options": [
+        "Yalnız bezler artar",
+        "Yalnız damarlar artar",
+        "Bez ve fibromüsküler stroma birlikte artabilir"
+      ],
+      "img": "/galeri-turu/039.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "033",
+      "organ": "Karaciğer",
+      "diagnosis": "Makroveziküler steatoz",
+      "story": "Karaciğer örneğinde bazı hepatositlerin sitoplazmasında büyük, açık yuvarlak boşluklar görülüyor.",
+      "hint": "Büyük boşlukla çekirdeğin hücre içindeki konumunu karşılaştır.",
+      "question": "Hepatositteki büyük yağ vakuolü çekirdeği nasıl etkiler?",
+      "answer": "Makroveziküler yağlanmada büyük bir vakuol çekirdeği hücrenin kenarına itebilir. Parafin preparatta lipid uzaklaştığı için vakuol boş görünür.",
+      "correct": 1,
+      "options": [
+        "Çekirdek her zaman hücre merkezinde kalır",
+        "Büyük yağ vakuolü çekirdeği kenara iter",
+        "Çekirdek hücre dışına atılır"
+      ],
+      "img": "/galeri-turu/033.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "028",
+      "organ": "Sinonazal bölge",
+      "diagnosis": "İnflamatuvar nazal polip",
+      "story": "Burun tıkanıklığı nedeniyle çıkarılan polipoid parçada yüzeyin altında soluk bir alan var.",
+      "hint": "Yüzey ile altındaki dokuyu ayır. Ayırıcı tanıda epitelin büyüme biçimi önemlidir.",
+      "question": "Yüzeyin altındaki gevşek, soluk stromayı hangi bulgu en iyi açıklar?",
+      "answer": "Stromal ödem, inflamatuvar nazal polipte yüzey altı dokuyu genişletir. İnvert papillomda beklenen esas bulgu ise stromaya doğru uzanan kalın epitel şeritleridir.",
+      "correct": 0,
+      "options": [
+        "Stromal ödem",
+        "Stromaya uzanan kalın epitel şeritleri",
+        "İnfiltratif atipik epitel adaları"
+      ],
+      "img": "/galeri-turu/028.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "020",
+      "organ": "Akciğer",
+      "diagnosis": "Akut pnömonide alveoler eksüda",
+      "story": "Ateş ve öksürük öyküsü olan bir hastanın akciğer örneğinde, normalde boş görünen alanlar hücresel materyalle dolu.",
+      "hint": "Alveol boşluğu ile alveoller arasındaki ince septaları ayrı düşün.",
+      "question": "Pnömonide hava boşluklarının dolması histolojik olarak ne anlama gelir?",
+      "answer": "Alveol lümenlerinde iltihabi eksüda birikir. Bakteriyel akut pnömonide nötrofiller öne çıkar; dağılım örüntüsü küçük büyütmede değerlendirilir.",
+      "correct": 1,
+      "options": [
+        "Sadece bronş duvarında düz kas artışı",
+        "Alveol lümenlerinde iltihabi eksüda",
+        "Alveol duvarlarının tümüyle kaybı"
+      ],
+      "img": "/galeri-turu/020.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "029",
+      "organ": "Appendiks",
+      "diagnosis": "Akut apandisit",
+      "story": "Sağ alt kadran ağrısından sonra çıkarılan appendiksin lümeninde iltihap görülüyor. Duvarı da değerlendirmek gerekiyor.",
+      "hint": "Lümendeki eksüda ile kas tabakasına giren hücreler aynı bulgu değildir.",
+      "question": "Lümendeki iltihap dışında, akut apandisit lehine duvarın neresine bakılır?",
+      "answer": "Muskularis propriadaki nötrofiller akut apandisiti destekler. Yalnız lümen içindeki nötrofiller, duvar tutulumunu göstermez.",
+      "correct": 2,
+      "options": [
+        "Yalnız lümen",
+        "Yalnız çevre yağ dokusu",
+        "Muskularis propria"
+      ],
+      "img": "/galeri-turu/029.webp",
+      "special": true,
+      "field": false
+    },
+    {
+      "id": "026",
+      "organ": "Akciğer",
+      "diagnosis": "Amfizemde septal yıkım",
+      "story": "Bir akciğer örneğinde hava boşlukları beklenenden geniş. Bunun tek başına yeterli bir ipucu olup olmadığı tartışılıyor.",
+      "hint": "Geniş boşluktan çok onu bölen septaların sürekliliğini değerlendir.",
+      "question": "Amfizem ile yalnız alveollerin geniş görünmesini ne ayırır?",
+      "answer": "Amfizemde distal hava boşluklarının genişlemesine alveol duvarlarının yıkımı eşlik eder. Yalnız geniş hava boşluğu görmek duvar kaybını göstermez.",
+      "correct": 0,
+      "options": [
+        "Alveol duvarı yıkımı",
+        "Alveol lümeninde yoğun nötrofil",
+        "Yalnız bronş mukusunda artış"
+      ],
+      "img": "/galeri-turu/026.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "063",
+      "organ": "Arter",
+      "diagnosis": "Dev hücreli arteritte duvar bulguları",
+      "story": "Temporal arter örneğinde damar duvarını ilgilendiren inflamasyon var, ancak incelenen alanda belirgin dev hücre seçilemiyor.",
+      "hint": "Tek hücre tipine bağlı kalma: duvar, elastik lamina ve intima birlikte değerlendirilir.",
+      "question": "Dev hücreli arteritte yalnız dev hücre aranırsa ne gözden kaçabilir?",
+      "answer": "Dev hücreler her kesitte bulunmaz. Damar duvarındaki inflamasyon, elastik lamina hasarı ve intimal kalınlaşma birlikte önem taşır.",
+      "correct": 2,
+      "options": [
+        "İnflamasyon olmadan yalnız intimal kalınlaşma ve kalsifikasyon",
+        "Duvar tutulumuna bakmadan yalnız adventisya çevresindeki seyrek lenfositler",
+        "Duvar inflamasyonu, elastik lamina hasarı ve intimal kalınlaşma"
+      ],
+      "img": "/galeri-turu/063.webp",
+      "special": true,
+      "field": false
+    },
+    {
+      "id": "056",
+      "organ": "Deri",
+      "diagnosis": "Epidermoid kist",
+      "story": "Deriden çıkarılan bir nodülün ortası tabakalı materyalle dolu. Duvarın döşeyici epiteli tanıya yardım ediyor.",
+      "hint": "Duvar ve içeriği ayrı incele; granüler tabakanın varlığı ayırt edicidir.",
+      "question": "Epidermoid kisti tanırken kist duvarında ve lümende ne aranır?",
+      "answer": "Duvar granüler tabaka içeren çok katlı yassı epiteldir. Lümeni tabakalı keratin doldurur.",
+      "correct": 1,
+      "options": [
+        "Silyalı epitel ve müsin",
+        "Granüler tabakalı skuamöz epitel ve tabakalı keratin",
+        "Endotel ve fibrin"
+      ],
+      "img": "/galeri-turu/056.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "012",
+      "organ": "Over",
+      "diagnosis": "Matür kistik teratom",
+      "story": "Overdeki kistik bir lezyonun duvarında, normalde bu organda bulunmayan matür doku görülüyor.",
+      "hint": "Kistin içine değil, duvarında hangi matür dokuların bulunduğuna bak.",
+      "question": "Bu kistik over lezyonunda deri ve deri eklerinin bulunması hangi tanıyı destekler?",
+      "answer": "Matür kistik teratomu destekler. Tanı, ektopik matür dokuların tanınmasına dayanır; immatür bileşen kuşkusunda yeterli örnekleme gerekir.",
+      "correct": 0,
+      "options": [
+        "Matür kistik teratom",
+        "Basit folikül kisti",
+        "Endometriotik kist"
+      ],
+      "img": "/galeri-turu/012.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "013",
+      "organ": "Meninks",
+      "diagnosis": "Meningiomda psammom cisimciği",
+      "story": "Dura ile ilişkili bir tümörün kesitinde hücreler girdaplar oluşturuyor. Bazı odaklarda küçük konsantrik yapılar dikkati çekiyor.",
+      "hint": "Bir girdabı seçip merkezine bak: yapı hücresel mi, lamelli ve kalsifiye mi?",
+      "question": "Bir meningiomda girdap ile psammom cisimciği nasıl ilişkilidir?",
+      "answer": "Tümör hücreleri konsantrik girdaplar yapabilir. Bazı girdapların merkezinde lamelli kalsifikasyon gelişir; bunlar psammom cisimcikleridir.",
+      "correct": 0,
+      "options": [
+        "Bazı girdapların merkezinde lamelli kalsifikasyon",
+        "Girdapların kenarında keratin incisi",
+        "Her girdabın ortasında damar bulunması"
+      ],
+      "img": "/galeri-turu/013.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "017",
+      "organ": "Parotis",
+      "diagnosis": "Warthin tümörü",
+      "story": "Parotisteki kistik bir lezyonda, lenfoid dokuya komşu kistik ve papiller boşluklar görülüyor.",
+      "hint": "Epitelin onkositik görünümü ve lenfoid zeminin birlikteliği yol gösterir.",
+      "question": "Kistik bir parotis lezyonunda onkositik epitel ile lenfoid stroma hangi tanıyı destekler?",
+      "answer": "Warthin tümöründe papiller kıvrımlar çift katlı onkositik epitelle döşenir; altta lenfoid stroma bulunur.",
+      "correct": 2,
+      "options": [
+        "Pleomorfik adenom",
+        "Basit retansiyon kisti",
+        "Warthin tümörü"
+      ],
+      "img": "/galeri-turu/017.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "050",
+      "organ": "Kemik",
+      "diagnosis": "Kemiğin dev hücreli tümöründe neoplastik bileşen",
+      "story": "Eklem komşuluğundaki kemik lezyonunda çok çekirdekli iri hücreler göze çarpıyor. Hangi bileşenin neoplastik olduğu soruluyor.",
+      "hint": "En büyük hücrenin mutlaka tümör hücresi olmadığını hatırla.",
+      "question": "Kemiğin dev hücreli tümöründe hangi hücre bileşeni neoplastiktir?",
+      "answer": "Neoplastik bileşen mononükleer stromal hücrelerdir. Çok çekirdekli osteoklast benzeri dev hücreler eşlik eder; tek başına dev hücre görmek tanı koydurmaz.",
+      "correct": 1,
+      "options": [
+        "Osteoklast benzeri çok çekirdekli dev hücreler",
+        "Mononükleer stromal hücreler",
+        "Yalnız damar endoteli"
+      ],
+      "img": "/galeri-turu/050.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "044",
+      "organ": "Tiroid",
+      "diagnosis": "Papiller tiroid karsinomunda çekirdekler",
+      "story": "Tiroid kesitinde papiller yapılar görülüyor. Ancak aynı mimari tek başına tanı koydurmuyor.",
+      "hint": "Küçük büyütmede yapıyı bul; daha sonra papilleri döşeyen hücrelerin çekirdeklerine geç.",
+      "question": "Tiroidde papiller mimari tek başına yeterli değilse çekirdeklerde ne aranır?",
+      "answer": "Papiller tiroid karsinomu için nükleer büyüme ve örtüşme, kromatin berraklaşması, oluk ve intranükleer sitoplazmik psödoinklüzyonlar birlikte değerlendirilir.",
+      "correct": 0,
+      "options": [
+        "Çekirdek örtüşmesi, kromatin berraklaşması, oluk ve psödoinklüzyon",
+        "Papiller yapı, korunmuş yuvarlak çekirdekler ve yoğun kolloid",
+        "Yalnız yer yer nükleer oluk, diğer nükleer özellikler korunmuş"
+      ],
+      "img": "/galeri-turu/044.webp",
+      "special": true,
+      "field": false
+    },
+    {
+      "id": "037",
+      "organ": "Testis",
+      "diagnosis": "Seminomda fibröz septalar",
+      "story": "Testis kitlesinde büyük hücrelerin arasında, küçük koyu hücrelerin yer aldığı bölmeler seçiliyor.",
+      "hint": "Büyük tümör hücreleri ile küçük lenfositlerin nerede toplandığını karşılaştır.",
+      "question": "Seminomda büyük tümör hücreleri ve lenfositlerin tipik düşük büyütme örüntüsü nedir?",
+      "answer": "Büyük tümör hücreleri adalar oluşturur; bunları ayıran fibröz septalarda lenfositler görülebilir. Morfoloji immünfenotiple birlikte değerlendirilir.",
+      "correct": 1,
+      "options": [
+        "Yalnız intratübüler alanda nötrofiller",
+        "Tümör adalarını ayıran fibröz septalarda lenfositler",
+        "Lümende tabakalı keratin"
+      ],
+      "img": "/galeri-turu/037.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "054",
+      "organ": "Böbrek",
+      "diagnosis": "Şeffaf hücreli renal hücreli karsinom",
+      "story": "Böbrek kitlesinde açık sitoplazmalı hücreler görülüyor. Tanısal ipucu için damarların dağılımı inceleniyor.",
+      "hint": "Hücreleri tek tek saymak yerine tümör adalarının çevre çizgisine bak.",
+      "question": "Şeffaf hücrelerin yanı sıra damarsal örüntüde ne tanısal ipucu verir?",
+      "answer": "Şeffaf hücreli renal hücreli karsinomda adaları ayıran ince, dallanan damar ağı tipik bir ipucudur. Şeffaf sitoplazma tek başına tümör tipini belirlemez.",
+      "correct": 2,
+      "options": [
+        "Yalnız geniş duvarlı arterler",
+        "Yalnız fibrinle tıkalı damarlar",
+        "Tümör adalarının arasında ince, dallanan damar ağı"
+      ],
+      "img": "/galeri-turu/054.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "051",
+      "organ": "Deri",
+      "diagnosis": "Bazal hücreli karsinomda palizatlanma",
+      "story": "Güneş gören deriden alınan örnekte koyu hücrelerden oluşan adalar var. Ada ile komşu stroma arasındaki sınır inceleniyor.",
+      "hint": "Ada merkezini, hücrelerin kenardaki dizilimiyle karşılaştır.",
+      "question": "Bazal hücreli karsinomda tümör adasının kenarına hangi iki bulgu için bakılır?",
+      "answer": "Periferik palizatlanma ve tümör adası ile stroma arasında retraksiyon yarıkları destekleyici bulgulardır. İkisi de her odakta belirgin olmayabilir.",
+      "correct": 0,
+      "options": [
+        "Periferik palizatlanma ve retraksiyon yarığı",
+        "Santral kirli nekroz ve müsin",
+        "Damara doğru yönelen perivasküler psödorozet"
+      ],
+      "img": "/galeri-turu/051.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "015",
+      "organ": "Merkezi sinir sistemi",
+      "diagnosis": "Glial tümörde psödopalizatlanma",
+      "story": "Bir glial tümörde soluk nekroz alanları çevresinde daha koyu, yoğun hücre sınırları seçiliyor.",
+      "hint": "Nekroz sınırındaki tümör hücrelerinin dizilimini, damar merkezli bir rozetten ayır.",
+      "question": "Nekroz kenarındaki yoğun tümör hücresi dizilimi ne ad alır?",
+      "answer": "Nekroz çevresindeki tümör hücresi sıraları psödopalizatlanma olarak adlandırılır. Mikrovasküler proliferasyon da yüksek dereceli glial morfolojinin önemli bir bulgusudur.",
+      "correct": 2,
+      "options": [
+        "Perivasküler psödorozet",
+        "Granülom",
+        "Psödopalizatlanma"
+      ],
+      "img": "/galeri-turu/015.webp",
+      "special": true,
+      "field": false
+    },
+    {
+      "id": "005",
+      "organ": "Kolon",
+      "diagnosis": "Tübüler adenom",
+      "story": "Kolonoskopide çıkarılan bir polipte bezler kalabalık görünüyor. Asıl ipucunun bezleri döşeyen hücrelerde olduğu düşünülüyor.",
+      "hint": "Bezlerin biçimi ile epitelin olgunlaşması farklı bilgiler verir.",
+      "question": "Bu polipte neoplastik yapıyı tanımlarken hangi yaklaşım daha doğrudur?",
+      "answer": "Her ikisi değerlendirilir, ancak displaziyi uzamış, koyu ve yalancı çok katlı çekirdekler gibi epitel bulguları gösterir. Tübüler adenomun baskın mimarisi tübülerdir.",
+      "correct": 1,
+      "options": [
+        "Yalnız bez sayısı yeterlidir",
+        "Mimari ile epitel displazisi birlikte değerlendirilir",
+        "Yalnız stromal ödem yeterlidir"
+      ],
+      "img": "/galeri-turu/005.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "055",
+      "organ": "Kolon",
+      "diagnosis": "Kolon adenokarsinomunda kirli nekroz",
+      "story": "Kolon kitlesinde düzensiz bezler arasındaki bazı lümenler grenli, koyu materyalle dolu.",
+      "hint": "Materyalin bez lümeninde yer aldığını ve hücresel artıklardan oluştuğunu düşün.",
+      "question": "Kolon adenokarsinomunda lümendeki kirli nekroz neye karşılık gelir?",
+      "answer": "Bez lümenlerinde nekrotik hücre artıkları ve iltihabi hücrelerden oluşan materyaldir. Destekleyici bir ipucudur; invazyon değerlendirmesinin yerini tutmaz.",
+      "correct": 1,
+      "options": [
+        "Yalnız normal müsin",
+        "Nekrotik hücre artıkları ve iltihabi hücreler",
+        "Olgun tabakalı keratin"
+      ],
+      "img": "/galeri-turu/055.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "057",
+      "organ": "Mesane",
+      "diagnosis": "Ürotelyal papiller mimari",
+      "story": "Sistoskopide papiller görünen bir mesane lezyonunun kesiti geliyor. Çıkıntıların gerçek papilla olup olmadığı inceleniyor.",
+      "hint": "Çıkıntının içinden geçen destek dokusunu ara. İnvazyon için taban ayrıca incelenir.",
+      "question": "Ürotelyal lezyonda gerçek bir papillanın merkezinde ne bulunur?",
+      "answer": "Fibrovasküler bir eksen bulunur ve üzeri ürotelyumla örtülür. Papiller mimari invazyonu tek başına göstermez; tümör tabanı ayrıca değerlendirilir.",
+      "correct": 2,
+      "options": [
+        "Yalnız nekrotik hücre kümesi",
+        "Yalnız kas liflerinden oluşan çekirdek",
+        "Ürotelyumla örtülü fibrovasküler eksen"
+      ],
+      "img": "/galeri-turu/057.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "027",
+      "organ": "Skuamöz epitel",
+      "diagnosis": "Skuamöz farklılaşma",
+      "story": "Bir epitel tümörünün adalarında pembemsi konsantrik alanlar var. Bu alanların hangi farklılaşmayı gösterdiği soruluyor.",
+      "hint": "Keratin incisi ve hücreler arası köprüler farklılaşmayı gösterir; invazyon ayrı bir mimari sorudur.",
+      "question": "İyi diferansiye skuamöz tümörde hücrelerin olgunlaşmasını hangi iki bulgu gösterir?",
+      "answer": "Keratinizasyon ve hücreler arası köprüler skuamöz farklılaşmayı destekler. Keratin incileri bu farklılaşmanın bir örneğidir.",
+      "correct": 0,
+      "options": [
+        "Keratinizasyon ve hücreler arası köprüler",
+        "Bez oluşumu ve lümende müsin",
+        "Dalgalı iğsi hücre çekirdekleri"
+      ],
+      "img": "/galeri-turu/027.webp",
+      "special": false,
+      "field": false
+    },
+    {
+      "id": "018",
+      "organ": "Safra kesesi",
+      "diagnosis": "Rokitansky–Aschoff sinüsü ve invazyon ayrımı",
+      "story": "Kolesistektomi kesitinde kas tabakası içinde epitel görülüyor. Bir ekip üyesi bunun otomatik olarak invazyon sayılmasını öneriyor.",
+      "hint": "Duvarda derine inmek ile düzensiz infiltratif büyümek aynı şey değildir.",
+      "question": "Safra kesesinde kas tabakası içinde epitel görmek her zaman invazyon mudur?",
+      "answer": "Hayır. Rokitansky–Aschoff sinüsleri benign mukoza invajinasyonlarıdır ve kas tabakası içine uzanabilir. İnvazyon kuşkusunda düzensiz infiltrasyon ve stromal yanıt ayrıca değerlendirilir.",
+      "correct": 1,
+      "options": [
+        "Epitel kasla çevriliyse yüzey bağlantısı olsa da invazyon vardır",
+        "Hayır; sinüslerle ilişkisi, infiltrasyon biçimi ve stromal yanıt değerlendirilir",
+        "İnflamasyon görülüyorsa bezlerin mimarisi değerlendirilmeden invazyon dışlanır"
+      ],
+      "img": "/galeri-turu/018.webp",
+      "special": true,
+      "field": false
+    }
+  ],
+  "ports": [
+    {
+      "name": "Mimari Adası",
+      "rank": "Mimari Okuyucu",
+      "lesson": "Küçük büyütmede önce dokunun genel düzenini okuyorsun. Nodül, septa, demet ve duktus birbirine göre nerede?",
+      "clue": "Sirozda nodülü çevreleyen septa, fibroadenomda yarığı biçimlendiren stroma: Tanısal ipucu çoğu kez iki yapının ilişkisinde.",
+      "icon": "mimari"
+    },
+    {
+      "name": "Hasar ve Onarım Adası",
+      "rank": "Doku Hasarı İz Sürücüsü",
+      "lesson": "İnflamasyonun varlığını görmekle kalmıyor, hangi doku bölmesinde olduğunu ve yapıyı nasıl değiştirdiğini ayırt ediyorsun.",
+      "clue": "Appendikste lümen ile kas tabakası, akciğerde alveol boşluğu ile septa, arterde damar duvarı ile çevresi aynı kanıtı vermez.",
+      "icon": "hasar"
+    },
+    {
+      "name": "Doku Kimliği Adası",
+      "rank": "Morfoloji Ustası",
+      "lesson": "Bir lezyonu tek bir gösterişli hücreyle değil, hücrelerin, stromanın ve matriksin oluşturduğu bileşimle tanıyorsun.",
+      "clue": "Warthin tümöründe onkositik epitel ile lenfoid stroma birlikte yol gösterir. Kemiğin dev hücreli tümöründe ise en büyük hücreler, neoplastik bileşen değildir.",
+      "icon": "kimlik"
+    },
+    {
+      "name": "Tümör Örüntüleri Adası",
+      "rank": "Tanı Kaşifi",
+      "lesson": "Hangi büyütmede hangi ipucunun işe yaradığını seçiyorsun: tümör adası ve damar ağı küçük büyütmede, çekirdek ayrıntısı daha yakından.",
+      "clue": "Tiroidde papiller mimari tek başına yeterli değildir. Böbrekte açık sitoplazma, dallanan damar ağı ve tümör mimarisiyle birlikte anlam kazanır.",
+      "icon": "tumor"
+    },
+    {
+      "name": "Profesör Adası",
+      "rank": "Tanı Sentezi Ustası",
+      "lesson": "Mimari, hücresel ayrıntı ve ayırıcı tanıyı birlikte tartıyorsun. En önemlisi, gördüğün bulgunun neyi kanıtlamadığını da belirtiyorsun.",
+      "clue": "Papilla invazyon demek değildir; derindeki epitel de her zaman invazyon değildir. Farklılaşma, destekleyici bulgu ve invazyon birbirinden ayrı değerlendirilir.",
+      "icon": "prof"
+    }
+  ]
+}
