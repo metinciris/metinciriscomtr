@@ -14,6 +14,8 @@ export async function buildBlogSearch(posts, outputPath, getTags) {
       const tags = getTags(post).map(tag => '<i data-pagefind-filter="tag">' + escape(tag) + '</i>').join('');
       const html = '<html lang="tr"><head><title>' + title + '</title></head><body><main data-pagefind-body>' +
         '<meta data-pagefind-meta="title[content]" content="' + title + '">' +
+        // Preserve original punctuation and Turkish characters for the result preview.
+        '<meta data-pagefind-meta="source_text[content]" content="' + escape(JSON.stringify(post.bodyText)) + '">' +
         '<div data-pagefind-weight="8">' + escape(foldBlogSearch(post.title) + ' ' + blogTitleAliases(post.title)) + '</div>' +
         '<p>' + escape(foldBlogSearch(post.bodyText + ' ' + post.labels.join(' '))) + '</p>' +
         '<div data-pagefind-ignore="index">' + tags + '</div></main></body></html>';

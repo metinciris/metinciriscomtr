@@ -17,8 +17,9 @@ import DOMPurify from 'dompurify';
 import { PageContainer } from '../components/PageContainer';
 import { Input } from '../components/ui/input';
 import { BlogRecommendations } from '../components/BlogRecommendations';
-import { searchBlogIndex } from '../utils/blogPagefind';
+import { blogHitSourceText, searchBlogIndex } from '../utils/blogPagefind';
 import { foldBlogSearch, blogTitleAliases } from '../utils/blogSearchTerms.js';
+import { blogSearchSnippet } from '../utils/blogSearchSnippet';
 import './Blog.css';
 import { PITFALLS } from '../data/tani-tuzaklari';
 import { pitfallUrl, relatedPitfallIdsForPost } from '../utils/pitfallBlogLinks.js';
@@ -671,7 +672,10 @@ function BlogList({
     Promise.all(active.hits.slice(start, start + postsPerPage).map(hit => hit.data()))
       .then((results) => {
         if (cancelled) return;
-        const matches = results.map(hit => postsByPath.get(hit.url)).filter((post): post is BlogPost => Boolean(post));
+        const matches = results.flatMap(hit => {
+          const post = postsByPath.get(hit.url);
+          return post ? [{ ...post, bodyText: blogHitSourceText(hit.meta?.source_text) }] : [];
+        });
         setPageResults({ key: resultPageKey, posts: matches, failed: matches.length !== results.length });
       }).catch(() => {
         if (!cancelled) setPageResults({ key: resultPageKey, posts: [], failed: true });
@@ -789,7 +793,34 @@ function BlogList({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {normalizedSearch ? (
+            <ol aria-label="Blog arama sonuçları" className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white px-4 shadow-sm sm:px-6">
+              {visiblePosts.map((post) => {
+                const snippet = blogSearchSnippet(post.bodyText, normalizedSearch);
+                const titleMatches = foldBlogSearch(post.title + ' ' + blogTitleAliases(post.title)).includes(normalizedSearch);
+                return (
+                  <li key={post.id} className="py-4">
+                    <h2 className="text-base font-semibold leading-snug text-gray-900 sm:text-lg">
+                      <a href={post.path} className="hover:text-green-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                        {post.title}
+                      </a>
+                    </h2>
+                    {snippet ? (
+                      <p className="mt-1.5 text-sm leading-relaxed text-gray-700 [overflow-wrap:anywhere]">
+                        {snippet.map(({ text, match }, index) => match
+                          ? <mark key={index} className="rounded-sm bg-amber-100 px-0.5 font-medium text-amber-950">{text}</mark>
+                          : <React.Fragment key={index}>{text}</React.Fragment>)}
+                      </p>
+                    ) : titleMatches ? (
+                      <p className="mt-1.5 text-sm text-gray-600">Başlık eşleşmesi</p>
+                    ) : post.excerpt ? (
+                      <p className="mt-1.5 text-sm leading-relaxed text-gray-700"><span className="font-medium">Özet: </span>{post.excerpt}</p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+          ) : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visiblePosts.map((post) => {
               const visibleLabels = post.labels.filter(
                 (label) => label.toLocaleLowerCase('tr-TR') !== 'blog',
@@ -845,7 +876,7 @@ function BlogList({
                 </article>
               );
             })}
-          </div>
+          </div>}
 
           <div className="mt-6 text-center text-sm text-gray-500">
             {resultCount} yazı · Sayfa {currentPage} / {totalPages}

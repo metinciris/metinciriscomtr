@@ -1,5 +1,5 @@
 interface Hit {
-  data: () => Promise<{ url: string }>;
+  data: () => Promise<{ url: string; meta?: { source_text?: string } }>;
 }
 
 interface SearchEngine {
@@ -15,4 +15,14 @@ export function searchBlogIndex(query: string, tag: string | null): Promise<{ re
     throw error;
   });
   return engine.then(api => api.search(query, tag ? { filters: { tag } } : undefined));
+}
+
+export function blogHitSourceText(value: string | undefined): string {
+  if (!value) return '';
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return typeof parsed === 'string' ? parsed : '';
+  } catch {
+    return '';
+  }
 }
