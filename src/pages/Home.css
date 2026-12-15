@@ -482,19 +482,27 @@
 }
 .home-precipitation-rain::before,
 .home-precipitation-rain::after {
-  background-image: linear-gradient(105deg, transparent 46%, rgba(63, 104, 151, .5) 48%, rgba(63, 104, 151, .5) 51%, transparent 53%);
-  background-size: 37px 83px;
-  opacity: .25;
-  animation: home-rain-fall .9s linear infinite;
+  inset: -195px -6rem 0;
+}
+/* Small tapered drops, not gradients that span the entire tile.
+   Each layer travels exactly one tile height, so the loop has no jump. */
+.home-precipitation-rain::before {
+  --rain-tile-height: 143px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22157%22%20height%3D%22143%22%20viewBox%3D%220%200%20157%20143%22%3E%3Cg%20transform%3D%22translate%2818%2025%29%20rotate%286%29%20scale%280.61%29%22%20opacity%3D%220.46%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2867%2014%29%20rotate%286%29%20scale%280.44%29%22%20opacity%3D%220.4%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28136%2051%29%20rotate%286%29%20scale%280.58%29%22%20opacity%3D%220.5%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28111%20100%29%20rotate%286%29%20scale%280.43%29%22%20opacity%3D%220.45%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2841%20125%29%20rotate%286%29%20scale%280.53%29%22%20opacity%3D%220.48%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-size: 157px var(--rain-tile-height);
+  opacity: .65;
+  animation: home-rain-fall 2.15s linear -.8s infinite;
 }
 .home-precipitation-rain::after {
-  background-size: 53px 83px;
-  opacity: .12;
-  animation-duration: 1.4s;
+  --rain-tile-height: 181px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22211%22%20height%3D%22181%22%20viewBox%3D%220%200%20211%20181%22%3E%3Cg%20transform%3D%22translate%2828%2059%29%20rotate%286%29%20scale%281%29%22%20opacity%3D%220.48%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28151%2021%29%20rotate%286%29%20scale%280.8%29%22%20opacity%3D%220.5%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28198%20133%29%20rotate%286%29%20scale%280.75%29%22%20opacity%3D%220.43%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2887%20151%29%20rotate%286%29%20scale%280.9%29%22%20opacity%3D%220.47%22%3E%3Cpath%20fill%3D%22%23527da1%22%20d%3D%22M0-8C.35-6.9%201.55-1.2%201.55.25a1.55%201.65%200%201%201-3.1%200C-1.55-1.2-.35-6.9%200-8Z%22%2F%3E%3Cpath%20d%3D%22M.65-.55Q1.05.2.62.86%22%20stroke%3D%22%23effaff%22%20stroke-width%3D%22.42%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-size: 211px var(--rain-tile-height);
+  opacity: .77;
+  animation: home-rain-fall 1.32s linear -.45s infinite;
 }
 @keyframes home-rain-fall {
   from { transform: translateY(0); }
-  to { transform: translateY(83px); }
+  to { transform: translateY(var(--rain-tile-height)); }
 }
 .home-weather-tile:focus-visible {
   outline: 3px solid #1d4ed8;
