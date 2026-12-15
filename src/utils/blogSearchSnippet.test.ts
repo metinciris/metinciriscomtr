@@ -5,6 +5,7 @@ describe('blog search sentence', () => {
   it('uses the matching sentence instead of the opening and preserves the original writing', () => {
     const parts = blogSearchSnippet('Giriş burada. Şeffaf hücreli alanlar izlendi. Son cümle.', 'seffaf hucreli');
     expect(parts?.map(x => x.text).join('')).toBe('Şeffaf hücreli alanlar izlendi.');
+    expect(blogSearchSnippet('İmmünohistokimya: MUC4 ve sınırları\nGüçlü MUC4 boyanması sıktır.', 'muc4')?.map(p => p.text).join('')).toBe('Güçlü MUC4 boyanması sıktır.');
     expect(blogSearchSnippet('İHK ve moleküler yaklaşım\nMUC4 çoğu olguda pozitiftir.', 'muc4')?.[0].text).toBe('MUC4');
     expect(parts?.filter(x => x.match).map(x => x.text)).toEqual(['Şeffaf', 'hücreli']);
   });

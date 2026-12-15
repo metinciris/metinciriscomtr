@@ -42,11 +42,14 @@ export function blogSearchSnippet(text: string, query: string): SnippetPart[] | 
       if (!ranges.length) continue;
       // Keep the first equally good sentence rather than changing snippets
       // because a later paragraph happens to repeat the term.
-      const score = (phrase ? 100 : 0) + exact.size * 4 + prefixes.size;
+      // A matching section heading is useful only if there is no matching
+      // prose. In particular, don't stop at "İmmünohistokimya: MUC4".
+      const isProse = /[.!?…](?:["'”’»)]|\s*\[[\d,–— -]+\])*$/.test(sentence) || words.length >= 9;
+      const score = (isProse ? 200 : 0) + (phrase ? 100 : 0) + exact.size * 4 + prefixes.size;
       if (!best || score > best.score) best = { sentence, ranges, score };
-      if (phrase || (terms.length === 1 && exact.size)) break;
+      if (isProse && (phrase || (terms.length === 1 && exact.size))) break;
     }
-    if (best && (best.score >= 100 || (terms.length === 1 && best.score >= 4))) break;
+    if (best && (best.score >= 300 || (terms.length === 1 && best.score >= 204))) break;
   }
   if (!best) return null;
   const { sentence, ranges } = best;
