@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T17:42:10.568426+00:00",
+  "generated_at": "2026-12-15T21:51:50.468311+00:00",
   "entries": {
     "64f318ab9bf963ffc1444d6b": {
       "title": "Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Göre Performansının Değerlendirilmesi.",
@@ -29,15 +29,6 @@
       "file": "9f145e801db5f3e2f2a68fd5.mp3",
       "generated_at": "2026-12-01T19:34:49.263730+00:00"
     },
-    "5c8dd47d5dc886e1de066d84": {
-      "title": "Tekrarlayan HMGA2 yeniden düzenlemeleri ve karakteristik metilasyon profili ile birlikte eklem çevresi/eklem içi kondrohamartomatöz tümör.",
-      "journal": "Modern Pathology",
-      "pmid": "43085664",
-      "fingerprint": "fcb6402bb883185d1c3e7695fb7d5afd2141abe2e58a12a2609414add90b25c3",
-      "engine": "ema-lightning",
-      "file": "5c8dd47d5dc886e1de066d84.mp3",
-      "generated_at": "2026-12-14T17:42:10.568426+00:00"
-    },
     "c819f73fc9ea0e34faba7f9b": {
       "title": "Primer Kardiyak Anjiosarkomda PRAME: 50 Anjiosarkomda Anatomik Bölgeye Özgü Ekspresyon ve Antijen Yönlendirmeli Tedaviyle İlişkisi.",
       "journal": "Modern Pathology",
@@ -64,15 +55,6 @@
       "engine": "ema-lightning",
       "file": "01b8ce9df299b830e35ad9c7.mp3",
       "generated_at": "2026-11-26T11:05:03.951479+00:00"
-    },
-    "9fe794d5da71447bf1b2b438": {
-      "title": "Nadir p16 ve p53 ekspresyon patern kombinasyonlarına sahip 30 vulvar skuamöz hücreli karsinomda TP53 sekanslaması ve yüksek riskli HPV durumu.",
-      "journal": "Modern Pathology",
-      "pmid": "43072554",
-      "fingerprint": "bb09dfdd4393d78729102f129dcb4d3a3c85b36f1a711037b0dd1c0b175d038e",
-      "engine": "ema-lightning",
-      "file": "9fe794d5da71447bf1b2b438.mp3",
-      "generated_at": "2026-12-14T17:42:10.568426+00:00"
     },
     "9c545e3aaaa4617d2df9d25b": {
       "title": "Dr. Virginia A. LiVolsi: Bir Alanı Şekillendiren ve Nesillere İlham Veren Bir Yaşam.",
@@ -173,14 +155,14 @@
       "file": "f150fb71187df7b9bfd50cd4.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
-    "f23ad4cf4ec63cee1ce206e9": {
-      "title": "MrgprD aracılığıyla gerçekleşen makrofaj polarizasyonu, farelerde kimyasal olarak indüklenen kolite yol açar.",
+    "cad2b018137d0c3a754b747d": {
+      "title": "Mükemmel tanısal doğruluğun ötesinde: Baş ve boyun kanserinde gizli lenf düğümü metastazı için CELLSEARCH'ün doğrulanması (†).",
       "journal": "The Journal of Pathology",
-      "pmid": "42816791",
-      "fingerprint": "6d6a04ac31128eb42aa82b7efc9a61257a1e3b9b899be3a62ba36fe9caecd02c",
+      "pmid": "43182696",
+      "fingerprint": "547c0ad5ef91767de9a9a71db583965ce5a776fb974ae070462db0c62955a77b",
       "engine": "ema-lightning",
-      "file": "f23ad4cf4ec63cee1ce206e9.mp3",
-      "generated_at": "2026-11-15T20:46:27.992982+00:00"
+      "file": "cad2b018137d0c3a754b747d.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
     "2ce154f2dce612e45bded3be": {
       "title": "Biyopsideki Kribriform Bez Boyutu, 2. Evre Prostat Kanserinde Olumsuz Patoloji ve Biyokimyasal Nüks Riskini Sınıflandırır.",
@@ -190,15 +172,6 @@
       "engine": "ema-lightning",
       "file": "2ce154f2dce612e45bded3be.mp3",
       "generated_at": "2026-12-12T17:01:11.155101+00:00"
-    },
-    "0fa89f2d2a364e50ededf85e": {
-      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Alt Kümesini Karakterize Eder.",
-      "journal": "American Journal of Surgical Pathology",
-      "pmid": "43162033",
-      "fingerprint": "562cb877d09863e329e81c0e132350f314bd8233e251e3e2e18298ade20b682b",
-      "engine": "ema-lightning",
-      "file": "0fa89f2d2a364e50ededf85e.mp3",
-      "generated_at": "2026-12-14T17:42:10.568426+00:00"
     },
     "bf346305461db4db697ad208": {
       "title": "Eozinofilik Solid ve Kistik Böbrek Hücreli Karsinom Kohortunda TSC/MTOR Değişikliğine Uğramış Böbrek Tümörleri için Vekil Belirteç Olarak GPNMB İmmün Boyamasının Değerlendirilmesi.",
@@ -254,14 +227,14 @@
       "file": "f5dc9734622e1191efce9a37.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
-    "532437e85cbad468500b4759": {
-      "title": "Böbreğin Erişkin Karma Epitel ve Stromal Tümörü, Tekrarlayan Tüm Kromozom 12 Kazanımı İçerir.",
+    "d0358b7b245f55fcaa7f608b": {
+      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
       "journal": "American Journal of Surgical Pathology",
       "pmid": "42750419",
-      "fingerprint": "577f8bc6b38d298d7b00ecbeda7be540e65177ee881dbf5144b6bc2f3a8a8955",
+      "fingerprint": "c8dfcb0953591945a0724ae4b7973dad39e996c26d6d2fa1f13f4a923006e5fe",
       "engine": "ema-lightning",
-      "file": "532437e85cbad468500b4759.mp3",
-      "generated_at": "2026-12-14T17:42:10.568426+00:00"
+      "file": "d0358b7b245f55fcaa7f608b.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
     "113599c22172dca62d1cef06": {
       "title": "Kronik Histiyositik İntervillositiste Plasental Enterovirüs Enfeksiyonu Belirgin Değildir.",
@@ -442,6 +415,15 @@
       "engine": "ema-lightning",
       "file": "84a93ca8da5bb515012c26ef.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
+    },
+    "428657271eb2fdd98b3a65a4": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
+      "journal": "Archives of Pathology & Laboratory Medicine",
+      "pmid": "43042959",
+      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
+      "engine": "ema-lightning",
+      "file": "428657271eb2fdd98b3a65a4.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
     "0f2f8751104932b023a15cfa": {
       "title": "Saf müsinöz meme karsinomu sıklıkla HER2 ekspresyonunun heterojen seviyeleriyle mide benzeri bir fenotip sergiler ancak CLDN18.2 içermez.",
@@ -794,14 +776,14 @@
       "file": "bc7ece553cbaf3dab8a8471e.mp3",
       "generated_at": "2026-12-11T18:23:29.007015+00:00"
     },
-    "764cce4da1fd69fa4e5d35f0": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "5812c42a861e736ac9e6ef8f29b7d3177aa175372eb39c4ef5c2469e1fc90f0f",
+    "3b0eee0e32fff9f7161c3f5e": {
+      "title": "Ailevi meme kanseri: kalıtsal nedenler, patolojik ilişkiler ve genetik test kılavuzları.",
+      "journal": "Pathology",
+      "pmid": "43181405",
+      "fingerprint": "ac142299363a49cac6d52dcd53340525609b78013ab02b4888855dc508f4cb24",
       "engine": "ema-lightning",
-      "file": "764cce4da1fd69fa4e5d35f0.mp3",
-      "generated_at": "2026-12-14T17:42:10.568426+00:00"
+      "file": "3b0eee0e32fff9f7161c3f5e.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
     "7a888b140b4866a5abd6783a": {
       "title": "Avustralya'da Kanseri Önleme: HIV ile yaşayan kişilerde anal kanserin önlenmesine yönelik Avustralya tarama kılavuzları: patologların bakış açısı.",
@@ -882,15 +864,6 @@
       "fingerprint": "279f8c7bf95ff26cab65f6e954e9694b40f164bc5330f30b4b5f2d94286be321",
       "engine": "ema-lightning",
       "file": "6c3c02c7c987542330d9733d.mp3",
-      "generated_at": "2026-11-22T09:56:04.781924+00:00"
-    },
-    "d0ac412db8b3d3762d4bd06a": {
-      "title": "Rektus femoris kasında miksoid iğsi hücreli lipoma benzeri bileşen ve belirgin lenfoid hiperplazi içeren intramüsküler lipoma.",
-      "journal": "Pathology",
-      "pmid": "42864193",
-      "fingerprint": "db088ae458fd042e1fd679f0ec2bf9b3286a77787ffeb23f37d7c20524d73c91",
-      "engine": "ema-lightning",
-      "file": "d0ac412db8b3d3762d4bd06a.mp3",
       "generated_at": "2026-11-22T09:56:04.781924+00:00"
     },
     "235f2102adaeb1d91d3d5a16": {
@@ -1073,54 +1046,41 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "be3cc8141d250c6f0a40a00d": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "0d781a65b1a5acfb418bce14ffbd9d7f3b776a94cd7bcb13eb2f46bb14d62dee",
+    "e72b31d5c01a23e026f0a2da": {
+      "title": "Tekrarlayan HMGA2 yeniden düzenlemeleri ve karakteristik metilasyon profili ile birlikte para-/intraartiküler kondrohamartomatöz tümör.",
+      "journal": "Modern Pathology",
+      "pmid": "43085664",
+      "fingerprint": "1893e5d8458e46aff0d4aa3b4ecc40c6709d4e8e0e3ce7efedf1df1419170255",
       "engine": "ema-lightning",
-      "file": "be3cc8141d250c6f0a40a00d.mp3",
-      "generated_at": "2026-12-14T17:42:10.568426+00:00"
+      "file": "e72b31d5c01a23e026f0a2da.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
-    "c743a8fdef004b4575b9c86c": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "ac19fe306521dfed03db97377881fccbb330edb7f45c5e4d2b640a8d641d2685",
-      "file": "c743a8fdef004b4575b9c86c.mp3",
-      "generated_at": "2026-12-05T09:30:25.259507+00:00"
+    "8ceeae85ebb523852de14f40": {
+      "title": "p16 ve p53 ekspresyon paternlerinin nadir kombinasyonlarına sahip 30 vulvar skuamöz hücreli karsinomda TP53 sekanslaması ve yüksek riskli HPV durumu.",
+      "journal": "Modern Pathology",
+      "pmid": "43072554",
+      "fingerprint": "cef5b5a95ab480607692a5f52e0835eb23da57dc8dc0c9316d4f8d9fc19886a6",
+      "engine": "ema-lightning",
+      "file": "8ceeae85ebb523852de14f40.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
-    "cad2b018137d0c3a754b747d": {
-      "title": "Mükemmel tanısal doğruluğun ötesinde: Baş ve boyun kanserinde gizli lenf düğümü metastazı için CELLSEARCH'ün doğrulanması (†).",
-      "journal": "The Journal of Pathology",
-      "pmid": "43182696",
-      "fingerprint": "d5a388305c0c0b0a58a4ee6bbba00a7d8fbe6b9881362b435f4ccb1541ee09a1",
-      "file": "cad2b018137d0c3a754b747d.mp3",
-      "generated_at": "2026-12-15T09:30:42.394257+00:00"
-    },
-    "d0358b7b245f55fcaa7f608b": {
-      "title": "Böbreğin Erişkin Karma Epitelyal ve Stromal Tümörü, Tekrarlayan Tüm 12. Kromozom Kazanımı İçerir.",
+    "9662362cec34fa2b2947ad9b": {
+      "title": "TUBA1A::GLI1 ve NCOR2::GLI1 Füzyonları, GLI1 Yeniden Düzenlenmiş Epiteloid Mezenkimal Neoplazmlar Spektrumunda Ayırt Edici Bir S100/SOX10-İfade Eden Alt Kümeyi Karakterize Eder.",
       "journal": "American Journal of Surgical Pathology",
-      "pmid": "42750419",
-      "fingerprint": "ccfb6687cd940104f7a9e85d6397e1ade80ffa41dac2dcaeb5ea6fdae7f0aefb",
-      "file": "d0358b7b245f55fcaa7f608b.mp3",
-      "generated_at": "2026-12-02T09:32:24.971364+00:00"
+      "pmid": "43162033",
+      "fingerprint": "b300da5849c8a52ba73ea9b7dd75568806c5dbc61faede2a1941516bfd9144c7",
+      "engine": "ema-lightning",
+      "file": "9662362cec34fa2b2947ad9b.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     },
-    "428657271eb2fdd98b3a65a4": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "37ee869a5e7a75bc58f5bc27ff5c6a0b57a7d037187a802e491ba4fe33407b15",
-      "file": "428657271eb2fdd98b3a65a4.mp3",
-      "generated_at": "2026-11-22T09:30:30.978912+00:00"
-    },
-    "3b0eee0e32fff9f7161c3f5e": {
-      "title": "Ailevi meme kanseri: kalıtsal nedenler, patolojik ilişkiler ve genetik test kılavuzları.",
-      "journal": "Pathology",
-      "pmid": "43181405",
-      "fingerprint": "b50d8df53d1bd8a0b853a207f56b4341c8207003008b4eaeddb2eaf26f0335ec",
-      "file": "3b0eee0e32fff9f7161c3f5e.mp3",
-      "generated_at": "2026-12-15T09:30:42.394257+00:00"
+    "8b467bd11ba54cec8be0e985": {
+      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43044320",
+      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
+      "engine": "ema-lightning",
+      "file": "8b467bd11ba54cec8be0e985.mp3",
+      "generated_at": "2026-12-15T21:51:50.468311+00:00"
     }
   }
 }
