@@ -24,3 +24,4 @@
 .card .captain-label{margin:0;color:#795022;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em;font-weight:850}
 .captain-welcome blockquote{margin:.3rem 0 0;color:#253d42;font:600 clamp(.92rem,1.8vw,1.16rem)/1.5 Georgia,serif}
 @media(max-width:360px){.captain-welcome{gap:10px}.captain-porthole{width:60px}}
+.tour-reading a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;color:#005968}
