@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T08:25:30.014157+00:00",
+  "generated_at": "2026-12-21T09:10:37.508835+00:00",
   "entries": {
     "156c7b1175ac86fca9950722": {
       "title": "Meme Kanserinde Tedavi Eşiklerine Yakın Patolojik Tümör Boyutu Bildiriminin Klinik Etkisi.",
@@ -137,14 +137,14 @@
       "file": "be30be811f39f4a3d0a34613.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
-    "5838401f79c2fdcc42c379e8": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+    "c743a8fdef004b4575b9c86c": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
       "journal": "The Journal of Pathology",
       "pmid": "42773405",
-      "fingerprint": "8958375c49773e7cfd49e71f2138a2d4162786449b3335cc69927449ba0c7fe8",
+      "fingerprint": "e7be02f50a4a9f521e8e622ef022dc95c9367c23be658345b2fdb7f2e1c794a0",
       "engine": "ema-lightning",
-      "file": "5838401f79c2fdcc42c379e8.mp3",
-      "generated_at": "2026-12-19T08:07:01.945700+00:00"
+      "file": "c743a8fdef004b4575b9c86c.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
     "af466d8be2e76c6a2c6b4ce9": {
       "title": "Kanserde laktat ve laktilasyon: metabolik düzenleme, immün modülasyon ve tedavi fırsatları.",
@@ -479,14 +479,14 @@
       "file": "878d9a86b03bdb5675c06dee.mp3",
       "generated_at": "2026-12-17T08:36:59.169982+00:00"
     },
-    "55e5b6f45a64cef366130cd0": {
-      "title": "Primer sayısının artırılması, prostat kanseri FFPE iğne biyopsilerinde somatik BRCA1 ve BRCA2 moleküler testinin başarı oranını artırır.",
+    "f7e2e223c9129f8817354442": {
+      "title": "Primer sayısının artırılması, prostat kanseri FFPE iğne biyopsilerinde somatik BRCA1 ve BRCA2 moleküler testlerinin başarı oranını artırır.",
       "journal": "Virchows Archiv",
       "pmid": "43193665",
-      "fingerprint": "9c3f41ed4aa9065f0a7d62d980eabf16af8146a3484423bb05c5921601b6a271",
+      "fingerprint": "59116a8a78ea1838a66329f505294e3239216d117b9d69dc56c3fec13efeb056",
       "engine": "ema-lightning",
-      "file": "55e5b6f45a64cef366130cd0.mp3",
-      "generated_at": "2026-12-19T08:07:01.945700+00:00"
+      "file": "f7e2e223c9129f8817354442.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
     "b67bca36fc1b76357a4e4dc8": {
       "title": "Dünya Sağlık Örgütü'nün yumuşak doku ve kemik tümörleri sınıflandırmasının (5. baskı) referanslarının bibliyometrik incelemesi.",
@@ -541,6 +541,24 @@
       "engine": "ema-lightning",
       "file": "c239b60f93356c752dc7ec06.mp3",
       "generated_at": "2026-12-06T10:34:14.329939+00:00"
+    },
+    "f465034e76feca2515b84770": {
+      "title": "Amerika Birleşik Devletleri'ndeki patoloji uzmanlık öğrencilerinin karşılaştığı zorluklar: bir anket çalışmasının sonuçları.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43217685",
+      "fingerprint": "11f6399f8d4bd1426f473e8ac9cda406eaa9070e7bb461413e3c87bbd45ec0db",
+      "engine": "ema-lightning",
+      "file": "f465034e76feca2515b84770.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
+    },
+    "ada392cbe3df4a298dbb39c2": {
+      "title": "Gastrointestinal mukoza ile ilişkili lenfoid doku lenfomasının klinikopatolojik özellikleri: tek merkezli retrospektif bir çalışma.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43216016",
+      "fingerprint": "3d8ef51fbb94d9e1ec1632fa4a48e7dc7ac42ad08550feb47cdd4d9d29f2fa58",
+      "engine": "ema-lightning",
+      "file": "ada392cbe3df4a298dbb39c2.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
     "dd8807c25069cf16022f73bc": {
       "title": "Pigmentli melanositik dokuların histopatolojik, immünohistokimyasal ve moleküler analizi için geliştirilmiş bir melanin ağartma yöntemi.",
@@ -614,24 +632,6 @@
       "file": "5f64bb5d3152857c0e9c6dff.mp3",
       "generated_at": "2026-12-12T17:01:11.155101+00:00"
     },
-    "418ac11ffc16b9e0ca13dba3": {
-      "title": "Kanser tanısında morfoloji-moleküler uyumsuzluğun giderilmesi: Doğrulama, yeniden sınıflandırma ve klinik eylem için entegre bir patoloji-laboratuvar çerçevesi.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43170787",
-      "fingerprint": "47c64d653fa30c4a018eeb86f76690fa25751eacf146f7993391d557dfce5628",
-      "engine": "ema-lightning",
-      "file": "418ac11ffc16b9e0ca13dba3.mp3",
-      "generated_at": "2026-12-12T17:01:11.155101+00:00"
-    },
-    "9152fcfa184de46d029ac960": {
-      "title": "Klinik laboratuvar testlerinin değeri: Hasta hakları savunucusu örgütler arasında yapılan bir anket.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43164595",
-      "fingerprint": "b5162c6c0f41366894da53386fef352fa626fa6ec484bd10e0b8fe2b8426760e",
-      "engine": "ema-lightning",
-      "file": "9152fcfa184de46d029ac960.mp3",
-      "generated_at": "2026-12-19T08:07:01.945700+00:00"
-    },
     "a0de7942562d440b792243db": {
       "title": "İzole safra taşı oluşumunu, ilişkili safra kanalı patolojisinden ayırt etmek için safra kesesinin histolojik değerlendirmesi: Retrospektif kesitsel bir çalışma.",
       "journal": "Human Pathology",
@@ -641,14 +641,14 @@
       "file": "a0de7942562d440b792243db.mp3",
       "generated_at": "2026-12-19T08:07:01.945700+00:00"
     },
-    "fd51c03f5251918e74576c07": {
-      "title": "Mesane Kanserinin Histolojik Alt Tiplerinin (Varyantlarının) Güncel Sınıflandırılması: Son Gelişmeler ve Tanısal Zorluklar.",
+    "8e4f856bda02f7f369ceeb86": {
+      "title": "Mesane kanserinin histolojik alt tiplerinin (varyantlarının) güncel sınıflandırması: Son gelişmeler ve tanısal zorluklar.",
       "journal": "Human Pathology",
       "pmid": "43205851",
-      "fingerprint": "3ea9bb1d27f2926306bc52707a0a4055b31b9077da04e09e83e3aeed5fdd9334",
+      "fingerprint": "fec646c3eb08ceb2cf3b2c7e4ce8d602e8ca081cb6e71b5ddb2403b80bf136b2",
       "engine": "ema-lightning",
-      "file": "fd51c03f5251918e74576c07.mp3",
-      "generated_at": "2026-12-19T08:07:01.945700+00:00"
+      "file": "8e4f856bda02f7f369ceeb86.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
     "110807109ffcd35d2ba6c8d4": {
       "title": "Kompozit feokromositoma/paraganglioma-ganglionöromanın farklı bileşenlerinde ortak genomik değişiklikler: klinikopatolojik ve moleküler bir çalışma.",
@@ -658,6 +658,15 @@
       "engine": "ema-lightning",
       "file": "110807109ffcd35d2ba6c8d4.mp3",
       "generated_at": "2026-12-19T08:07:01.945700+00:00"
+    },
+    "18e5844911c24fb159db7663": {
+      "title": "Üst üriner sistem ürotelyal karsinomunda aldatıcı derecede sıradan morfoloji: Potansiyel olarak ciddi klinik sonuçlara yol açabilecek bir derecelendirme hatası.",
+      "journal": "Human Pathology",
+      "pmid": "43205849",
+      "fingerprint": "a6e1ab7e6844560f559a93c8cb7e0dafc69aec67ac5ffd6f5946e046ad2edef1",
+      "engine": "ema-lightning",
+      "file": "18e5844911c24fb159db7663.mp3",
+      "generated_at": "2026-12-20T08:25:30.014157+00:00"
     },
     "b3dd5413133d562c6706fd3e": {
       "title": "Endometrioid tip endometrial karsinomda S100A4, nükleer β-katenin ve glikojen sentaz kinaz-3β ile etkileşimler yoluyla skuamöz farklılaşmanın oluşumundaki moleküler olaylar.",
@@ -677,14 +686,14 @@
       "file": "09961f7fb4c9372bef2f219f.mp3",
       "generated_at": "2026-12-18T08:29:57.943099+00:00"
     },
-    "e205b8d2bff25e0ca4c7b027": {
-      "title": "75 NTRK1 Füzyon Spitz Tümörünün Morfolojik, İmmünohistokimyasal ve Sonuç Çalışması.",
+    "2ffdf8fcf525efe4b84c22cd": {
+      "title": "75 NTRK1 füzyonlu Spitz tümörünün morfolojik, immünohistokimyasal ve sonuç odaklı bir çalışması.",
       "journal": "Human Pathology",
       "pmid": "43198797",
-      "fingerprint": "3f53896ce5bef136662fa359e349ddf4539515daff2230455988b9dda166ed60",
+      "fingerprint": "9d927f132ab7046dbb67a0e9d3e8c9a23cc8a527cc78d1cbdcfead1d834af8ae",
       "engine": "ema-lightning",
-      "file": "e205b8d2bff25e0ca4c7b027.mp3",
-      "generated_at": "2026-12-18T08:29:57.943099+00:00"
+      "file": "2ffdf8fcf525efe4b84c22cd.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
     "df93f9603f75325ed64a3557": {
       "title": "Dünya Sağlık Örgütü histolojik sınıflandırmasının üçüncü (2004) ile beşinci (2022) baskıları arasında foliküler tiroid karsinomunun prognozunun karşılaştırılması: En yeni kriterlerin geçerliliğinin ve zorluklarının değerlendirilmesi.",
@@ -695,14 +704,14 @@
       "file": "df93f9603f75325ed64a3557.mp3",
       "generated_at": "2026-12-13T16:13:48.631697+00:00"
     },
-    "9a4722c99d1b32923fb8c597": {
-      "title": "Kolorektal Kanser Oluşumunda Eş Zamanlı KRAS ve BRAF Sürücü Mutasyonları: Mekansal Olarak Ayrılmış Alt Klonlara Dair Kanıtlar.",
+    "7320b8c9460453d1842084e0": {
+      "title": "Kolorektal kanser oluşumunda eş zamanlı KRAS ve BRAF sürücü mutasyonları: Mekansal olarak ayrılmış alt klonlara dair kanıtlar.",
       "journal": "Human Pathology",
       "pmid": "43154340",
-      "fingerprint": "da5ad06c106823dbd65da8e78af46097c0dc67f44365a3e3c09dac894060681c",
+      "fingerprint": "222249b4cdacc72f3039001b316ca242417d36265858792a80b19bb39c124f13",
       "engine": "ema-lightning",
-      "file": "9a4722c99d1b32923fb8c597.mp3",
-      "generated_at": "2026-12-11T18:23:29.007015+00:00"
+      "file": "7320b8c9460453d1842084e0.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
     "17b8997a7ab81732ad627f30": {
       "title": "Yeni tekrarlayan TERT translokasyonları da dahil olmak üzere gen füzyonları içeren böbrek hücreli karsinomların klinikopatolojik ve moleküler özellikleri.",
@@ -784,24 +793,6 @@
       "engine": "ema-lightning",
       "file": "8af2ccce5647d81f561881e2.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "bc7ece553cbaf3dab8a8471e": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "c6a944432bac307f591f8d000c800075c2ac8a415a56c76fb0ed2aeff83d7b23",
-      "engine": "ema-lightning",
-      "file": "bc7ece553cbaf3dab8a8471e.mp3",
-      "generated_at": "2026-12-20T08:25:30.014157+00:00"
-    },
-    "8b467bd11ba54cec8be0e985": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
-      "engine": "ema-lightning",
-      "file": "8b467bd11ba54cec8be0e985.mp3",
-      "generated_at": "2026-12-20T08:25:30.014157+00:00"
     },
     "3b0eee0e32fff9f7161c3f5e": {
       "title": "Ailevi meme kanseri: kalıtsal nedenler, patolojik ilişkiler ve genetik test kılavuzları.",
@@ -901,6 +892,15 @@
       "engine": "ema-lightning",
       "file": "235f2102adaeb1d91d3d5a16.mp3",
       "generated_at": "2026-11-21T09:58:01.679107+00:00"
+    },
+    "f9fff657d452a0727a768041": {
+      "title": "Filistin'in Batı Şeria bölgesinde testis seminoması: 20 yıllık laboratuvar tabanlı klinikopatolojik seri.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43212572",
+      "fingerprint": "cce9d987de70fbbf76948b3e1da85fff0989fe3a456ddde63177471534e967c4",
+      "engine": "ema-lightning",
+      "file": "f9fff657d452a0727a768041.mp3",
+      "generated_at": "2026-12-20T08:25:30.014157+00:00"
     },
     "3d151eded0e8138f913a3d63": {
       "title": "Belirtilmemiş atipik bez hücrelerindeki yüksek dereceli lezyonların risk sınıflandırması: HPV filogenetik soylarını ve çoklu HPV enfeksiyonunu içeren geliştirilmiş bir model.",
@@ -1064,95 +1064,23 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "18e5844911c24fb159db7663": {
-      "title": "Üst üriner sistem ürotelyal karsinomunda aldatıcı derecede sıradan morfoloji: Potansiyel olarak ciddi klinik sonuçlara yol açabilecek bir derecelendirme hatası.",
-      "journal": "Human Pathology",
-      "pmid": "43205849",
-      "fingerprint": "a6e1ab7e6844560f559a93c8cb7e0dafc69aec67ac5ffd6f5946e046ad2edef1",
+    "47247ce81ba96a80abebb1eb": {
+      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye düzeltme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43045627",
+      "fingerprint": "91ad4ff10678581c01a1180fe78643dccbf7acb2e235b427f0a939507bfaf182",
       "engine": "ema-lightning",
-      "file": "18e5844911c24fb159db7663.mp3",
-      "generated_at": "2026-12-20T08:25:30.014157+00:00"
+      "file": "47247ce81ba96a80abebb1eb.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
-    "f9fff657d452a0727a768041": {
-      "title": "Filistin'in Batı Şeria bölgesinde testis seminoması: 20 yıllık laboratuvar tabanlı klinikopatolojik seri.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43212572",
-      "fingerprint": "cce9d987de70fbbf76948b3e1da85fff0989fe3a456ddde63177471534e967c4",
+    "764cce4da1fd69fa4e5d35f0": {
+      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43044320",
+      "fingerprint": "5812c42a861e736ac9e6ef8f29b7d3177aa175372eb39c4ef5c2469e1fc90f0f",
       "engine": "ema-lightning",
-      "file": "f9fff657d452a0727a768041.mp3",
-      "generated_at": "2026-12-20T08:25:30.014157+00:00"
-    },
-    "c743a8fdef004b4575b9c86c": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "ac19fe306521dfed03db97377881fccbb330edb7f45c5e4d2b640a8d641d2685",
-      "file": "c743a8fdef004b4575b9c86c.mp3",
-      "generated_at": "2026-12-05T09:30:25.259507+00:00"
-    },
-    "e3eb6d9f58ef7d0d8d4fcc56": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: homolog rekombinasyon eksikliğinin ve moleküler heterojenliğin yüksek sıklığı.",
-      "journal": "Histopathology",
-      "pmid": "42697596",
-      "fingerprint": "d60e022d35162ce897e37761d19bda53d4ef25e67d4c0bc549e221c9c48634d1",
-      "file": "e3eb6d9f58ef7d0d8d4fcc56.mp3",
-      "generated_at": "2026-12-16T09:32:40.212706+00:00"
-    },
-    "be3cc8141d250c6f0a40a00d": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "451cd3569d44f0dea735d1dc73bb48aa58c9d30e1427f5fe90d24b7896a5af98",
-      "file": "be3cc8141d250c6f0a40a00d.mp3",
-      "generated_at": "2026-11-24T09:30:25.321921+00:00"
-    },
-    "f7e2e223c9129f8817354442": {
-      "title": "Primer sayısının artırılması, prostat kanseri FFPE iğne biyopsilerinde somatik BRCA1 ve BRCA2 moleküler testlerinin başarı oranını artırır.",
-      "journal": "Virchows Archiv",
-      "pmid": "43193665",
-      "fingerprint": "0c60b7d79d6afe3aecbef79d8d47da91601a4fd1c1a1537f32e7ac0cbaa2ebdb",
-      "file": "f7e2e223c9129f8817354442.mp3",
-      "generated_at": "2026-12-21T06:01:37.399302+00:00"
-    },
-    "f465034e76feca2515b84770": {
-      "title": "Amerika Birleşik Devletleri'ndeki patoloji uzmanlık öğrencilerinin karşılaştığı zorluklar: bir anket çalışmasının sonuçları.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43217685",
-      "fingerprint": "34b6e865dde8745feba0f873d70e6313433c8a80e0ec799615f6882af05e729d",
-      "file": "f465034e76feca2515b84770.mp3",
-      "generated_at": "2026-12-21T06:01:37.399302+00:00"
-    },
-    "ada392cbe3df4a298dbb39c2": {
-      "title": "Gastrointestinal mukoza ile ilişkili lenfoid doku lenfomasının klinikopatolojik özellikleri: tek merkezli retrospektif bir çalışma.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43216016",
-      "fingerprint": "fded1b41dbe16a2ee8d85823c1217b0b7fb14c18fc92e2f78f9caca67cb49a05",
-      "file": "ada392cbe3df4a298dbb39c2.mp3",
-      "generated_at": "2026-12-21T06:01:37.399302+00:00"
-    },
-    "8e4f856bda02f7f369ceeb86": {
-      "title": "Mesane kanserinin histolojik alt tiplerinin (varyantlarının) güncel sınıflandırması: Son gelişmeler ve tanısal zorluklar.",
-      "journal": "Human Pathology",
-      "pmid": "43205851",
-      "fingerprint": "696c1e075f87ab8861f20a03419f45472446e3335ff296032d69ef2f81478528",
-      "file": "8e4f856bda02f7f369ceeb86.mp3",
-      "generated_at": "2026-12-21T06:01:37.399302+00:00"
-    },
-    "2ffdf8fcf525efe4b84c22cd": {
-      "title": "75 NTRK1 füzyonlu Spitz tümörünün morfolojik, immünohistokimyasal ve sonuç odaklı bir çalışması.",
-      "journal": "Human Pathology",
-      "pmid": "43198797",
-      "fingerprint": "a37c9aa948a9901e2b9a1a45e61f206e0fef1dd26b634e59f9beddad2f03424c",
-      "file": "2ffdf8fcf525efe4b84c22cd.mp3",
-      "generated_at": "2026-12-21T06:01:37.399302+00:00"
-    },
-    "7320b8c9460453d1842084e0": {
-      "title": "Kolorektal kanser oluşumunda eş zamanlı KRAS ve BRAF sürücü mutasyonları: Mekansal olarak ayrılmış alt klonlara dair kanıtlar.",
-      "journal": "Human Pathology",
-      "pmid": "43154340",
-      "fingerprint": "a1681d99a71949a5b355708e88bc3041744ce9c15a488a4f495de7be1fb9ff13",
-      "file": "7320b8c9460453d1842084e0.mp3",
-      "generated_at": "2026-12-21T06:01:37.399302+00:00"
+      "file": "764cce4da1fd69fa4e5d35f0.mp3",
+      "generated_at": "2026-12-21T09:10:37.508835+00:00"
     }
   }
 }
