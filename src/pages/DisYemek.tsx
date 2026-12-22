@@ -52,6 +52,12 @@ const isoToday = (now: Date) => {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
   return ['year', 'month', 'day'].map(k => parts.find(p => p.type === k)?.value).join('-');
 };
+// Turkey uses UTC+03:00 year-round. Refresh precisely at the next local midnight,
+// as well as periodically for the time-sensitive menu prompt.
+const nextClockRefresh = (now: Date) => {
+  const nextMidnight = Date.parse(isoToday(now) + 'T00:00:00+03:00') + 86_400_000;
+  return Math.max(1, Math.min(30_000, nextMidnight - now.getTime()));
+};
 const dateLabel = (date: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: ZONE, day: 'numeric', month: 'long', weekday: 'long' }).format(new Date(date + 'T12:00:00+03:00'));
 const fullDateLabel = (date: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: ZONE, day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(new Date(date + 'T12:00:00+03:00'));
 const monthLabel = (month: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: ZONE, month: 'long', year: 'numeric' }).format(new Date(month + '-01T12:00:00+03:00'));
@@ -61,6 +67,9 @@ const savedVote = (date: string): number => {
     const score = Number(localStorage.getItem(voteKey(date)));
     return Number.isInteger(score) && score >= 1 && score <= 5 ? score : 0;
   } catch { return 0; }
+};
+const hasSharedVote = (date: string): boolean => {
+  try { return localStorage.getItem(voteKey(date) + ':shared') === 'yes'; } catch { return false; }
 };
 const validConfig = (config: VoteConfig | null): config is VoteConfig => Boolean(config && /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+$/.test(config.formUrl) && /^entry\.\d+$/.test(config.dateField) && /^entry\.\d+$/.test(config.scoreField));
 
@@ -131,16 +140,14 @@ function VoteSummary({ date, days, unavailable }: { date: string; days: DentalVo
   );
 }
 
-function DailyRating({ date, prompt, config, onSent }: { date: string; prompt: string; config: VoteConfig | null; onSent: () => void }) {
+function DailyRating({ date, prompt, config, onSent, onClockRefresh }: { date: string; prompt: string; config: VoteConfig | null; onSent: () => void; onClockRefresh: () => void }) {
   const [score, setScore] = useState(() => savedVote(date));
   const [hover, setHover] = useState(0);
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState('');
   const [burst, setBurst] = useState(0);
   const [failed, setFailed] = useState(false);
-  const [sharedSent, setSharedSent] = useState(() => {
-    try { return localStorage.getItem(voteKey(date) + ':shared') === 'yes'; } catch { return false; }
-  });
+  const [sharedSent, setSharedSent] = useState(() => hasSharedVote(date));
   const submitLock = useRef(false);
   const reloadTimer = useRef<number | null>(null);
   const mounted = useRef(true);
@@ -151,16 +158,50 @@ function DailyRating({ date, prompt, config, onSent }: { date: string; prompt: s
       if (reloadTimer.current !== null) window.clearTimeout(reloadTimer.current);
     };
   }, []);
+  // Synchronize completed ratings across tabs using the same browser storage.
+  useEffect(() => {
+    const syncVote = () => {
+      if (hasSharedVote(date)) {
+        setScore(savedVote(date));
+        setHover(0);
+        setSharedSent(true);
+      }
+    };
+    const storageChanged = (event: StorageEvent) => {
+      if (event.key === voteKey(date) + ':shared') syncVote();
+    };
+    window.addEventListener('storage', storageChanged);
+    window.addEventListener('focus', syncVote);
+    syncVote();
+    return () => {
+      window.removeEventListener('storage', storageChanged);
+      window.removeEventListener('focus', syncVote);
+    };
+  }, [date]);
   const shared = validConfig(config);
+  const canRateCurrentDay = () => {
+    // A suspended background tab may not yet have processed its midnight timer.
+    if (isoToday(new Date()) !== date) {
+      onClockRefresh();
+      return false;
+    }
+    if (hasSharedVote(date)) {
+      setScore(savedVote(date));
+      setHover(0);
+      setSharedSent(true);
+      return false;
+    }
+    return true;
+  };
   const selectRating = (value: number) => {
-    if (sending || sharedSent || submitLock.current) return;
+    if (sending || sharedSent || submitLock.current || !canRateCurrentDay()) return;
     setScore(value);
     setHover(0);
     setFailed(false);
     setMessage('');
   };
   const submit = async () => {
-    if (sending || sharedSent || submitLock.current || !shared || !config || !Number.isInteger(score) || score < 1 || score > 5) return;
+    if (sending || sharedSent || submitLock.current || !shared || !config || !Number.isInteger(score) || score < 1 || score > 5 || !canRateCurrentDay()) return;
     submitLock.current = true;
     setSending(true);
     setHover(0);
@@ -197,7 +238,7 @@ function DailyRating({ date, prompt, config, onSent }: { date: string; prompt: s
     <section className="dental-rating" aria-label="Günün yemeğini puanlayın">
       <div className="dental-rating-copy">
         <h2>{prompt}</h2>
-        <p>{shared ? 'Yıldızınızı seçin ve reytinginizi gönderin. Her cihazdan günde bir reyting.' : 'Reyting bağlantısı şu anda hazır değil.'}</p>
+        <p>{shared ? 'Yıldızınızı seçip gönderin. Bu tarayıcıdan günde bir reyting; Türkiye saatiyle 00.00’da yenilenir.' : 'Reyting bağlantısı şu anda hazır değil.'}</p>
       </div>
       <div className="dental-stars-wrap">
         <div className="dental-stars" onMouseLeave={() => setHover(0)}>
@@ -290,8 +331,22 @@ export function DisYemek() {
   const [now, setNow] = useState(() => new Date());
   const today = isoToday(now);
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 30_000);
-    return () => window.clearInterval(timer);
+    let timer: number | undefined;
+    const updateClock = () => {
+      const current = new Date();
+      setNow(current);
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = window.setTimeout(updateClock, nextClockRefresh(current));
+    };
+    updateClock();
+    // Background pages may be suspended or their timers throttled.
+    window.addEventListener('focus', updateClock);
+    document.addEventListener('visibilitychange', updateClock);
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      window.removeEventListener('focus', updateClock);
+      document.removeEventListener('visibilitychange', updateClock);
+    };
   }, []);
   const [data, setData] = useState<MenuData | null>(null);
   const [archive, setArchive] = useState<MenuDay[]>([]);
@@ -353,7 +408,7 @@ export function DisYemek() {
             ))}</div>
           ) : <div className="dental-empty"><Coffee size={30} /><div><strong>{status === 'error' ? 'Yemek listesi bağlantısı şu anda yüklenemedi.' : !isCurrent ? 'Bu ayın menüsü henüz güncellenmedi.' : 'Bugün için yayımlanmış menü bulunmuyor.'}</strong><p>{nextMenu ? 'Sıradaki menü: ' + dateLabel(nextMenu.date) : 'Güncel liste için resmî kaynağa göz atabilirsiniz.'}</p><a href={SOURCE} target="_blank" rel="noopener noreferrer">Resmî yemek listesi <ExternalLink size={13} /></a></div></div>}
         </section>
-        {menu && <DailyRating key={today} date={today} prompt={ratingTitle(now)} config={config} onSent={() => setVoteRefresh(n => n + 1)} />}
+        {menu && <DailyRating key={today} date={today} prompt={ratingTitle(now)} config={config} onSent={() => setVoteRefresh(n => n + 1)} onClockRefresh={() => setNow(new Date())} />}
         <VoteSummary date={today} days={voteDays} unavailable={votesUnavailable} />
         {data && <section className="dental-month" aria-labelledby="dental-month-title">
           <div className="dental-section-head"><div><h2 id="dental-month-title">Sonraki menüler</h2><p className="dental-month-caption">{monthLabel(data.month)}</p></div><CalendarDays size={28} /></div>
