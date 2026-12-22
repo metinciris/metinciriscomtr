@@ -31,6 +31,7 @@ function DailyRating({ date, config }: { date: string; config: VoteConfig | null
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState('');
   const [burst, setBurst] = useState(0);
+  const [failed, setFailed] = useState(false);
   const [sharedSent, setSharedSent] = useState(() => {
     try { return localStorage.getItem(voteKey(date) + ':shared') === 'yes'; } catch { return false; }
   });
@@ -45,23 +46,25 @@ function DailyRating({ date, config }: { date: string; config: VoteConfig | null
       return;
     }
     setSending(true);
+    setFailed(false);
     setMessage('');
     try {
-      const body = new URLSearchParams({ [config.dateField]: date, [config.scoreField]: String(value) });
+      const body = new URLSearchParams({ [config.dateField]: date, [config.scoreField]: String(value), [config.dateField + '_sentinel']: '', [config.scoreField + '_sentinel']: '', fvv: '1', pageHistory: '0', submissionTimestamp: '-1' });
       const response = await fetch(config.formUrl + '/formResponse', { method: 'POST', mode: 'no-cors', body, credentials: 'omit', keepalive: true });
       if (response.type !== 'opaque' && !response.ok) throw new Error('Oy gönderilemedi');
       setSharedSent(true);
       try { localStorage.setItem(voteKey(date) + ':shared', 'yes'); } catch { /* device storage may be unavailable */ }
       setMessage('Oy isteği gönderildi. Teşekkürler!');
     } catch {
-      setMessage('Oy isteği gönderilemedi. Tekrar deneyebilirsiniz.');
+      setFailed(true);
+      setMessage('Oy isteği gönderilemedi. Tekrar deneyebilir veya formu açabilirsiniz.');
     } finally { setSending(false); }
   };
   return (
     <section className="dental-rating" aria-label="Günün yemeğini puanlayın">
       <div className="dental-rating-copy">
         <h2>Bugünün menüsü nasıldı?</h2>
-        <p>{shared ? 'Bugünkü lezzete 1–5 yıldız verin.' : 'Günlük kişisel puanınız · ortak sayım henüz etkin değil.'}</p>
+        <p>{shared ? 'Anonim olarak 1–5 yıldız verin. Her cihazdan günde bir oy.' : 'Günlük kişisel puanınız · ortak sayım henüz etkin değil.'}</p>
       </div>
       <div className="dental-stars-wrap">
         <div className="dental-stars" onMouseLeave={() => setHover(0)}>
@@ -74,6 +77,7 @@ function DailyRating({ date, config }: { date: string; config: VoteConfig | null
         {burst > 0 && <div key={burst} className="dental-sparkles" aria-hidden="true">{['✦', '✧', '✦', '✧', '✦'].map((s, i) => <span key={i}>{s}</span>)}</div>}
         <p className="dental-rating-reaction" aria-live="polite">{hover || score ? REACTIONS[(hover || score) - 1] : 'Yıldızlara dokunun'}</p>
         {message && <p className="dental-vote-message" role="status">{message}</p>}
+        {failed && config && shared && <a className="dental-form-fallback" href={config.formUrl + '/viewform?' + new URLSearchParams({ usp: 'pp_url', [config.dateField]: date, [config.scoreField]: String(score) })} target="_blank" rel="noopener noreferrer">Oylama formunu aç <ExternalLink size={13} /></a>}
         {sharedSent && !message && <p className="dental-vote-message"><Check size={14} /> Bugün oy isteği zaten gönderildi.</p>}
       </div>
     </section>
