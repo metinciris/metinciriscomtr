@@ -12,12 +12,48 @@ type VoteConfig = { formUrl: string; dateField: string; scoreField: string };
 const SOURCE = 'https://dishekhastane.sdu.edu.tr/tr/kurumsal/hastane-yemek-listesi-17537s.html';
 const ZONE = 'Europe/Istanbul';
 const REACTIONS = ['Bugün olmadı', 'Daha iyi olabilir', 'Fena değil', 'Gayet lezzetli', 'Şefin ellerine sağlık!'];
-const FOOD_ICONS = ['🥣', '🍽️', '🥗', '🍮'];
-const isoToday = () => {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+// Categorize by the actual meal name, not its position on the tray.
+const foodIcon = (name: string) => {
+  const dish = name.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/ı/g, 'i');
+  if (/corba|corbasi/.test(dish)) return '🥣';
+  if (/salata|salatasi/.test(dish)) return '🥗';
+  if (/baklava|sambali|helva|serbetli|kadayif|revani|tulumba|sekerpare/.test(dish)) return '🥮';
+  if (/kek|trilece|pasta tatli|profiterol|tiramisu/.test(dish)) return '🍰';
+  if (/sutlac|keskul|muhallebi|puding|kazandibi|tatli/.test(dish)) return '🍮';
+  if (/meyve|elma|armut|portakal|mandalina|muz|karpuz|kavun/.test(dish)) return '🍎';
+  if (/ayran|sut\b/.test(dish)) return '🥛';
+  if (/yogurt|cacik|haydari/.test(dish)) return '🥛';
+  if (/tursu/.test(dish)) return '🥒';
+  if (/pilav|bulgur/.test(dish)) return '🍚';
+  if (/makarna|eriste|spagetti/.test(dish)) return '🍝';
+  if (/nohut|kuru fasulye|barbunya|mercimek|bezelye/.test(dish)) return '🫘';
+  if (/taze fasulye|ispanak|pazi|pirasa|karalahana|lahana|sebze/.test(dish)) return '🥬';
+  if (/patlican/.test(dish)) return '🍆';
+  if (/patates/.test(dish)) return '🥔';
+  if (/karnabahar|brokoli/.test(dish)) return '🥦';
+  if (/kabak/.test(dish)) return '🥒';
+  if (/mantar/.test(dish)) return '🍄';
+  if (/balik|somon|levrek|hamsi|cipura|alabalik/.test(dish)) return '🐟';
+  if (/tavuk|hindi/.test(dish)) return '🍗';
+  if (/kofte|kebap|kebabi|et\b|kuzu|dana|ciger|elbasan|ankara tava|sote|rosto|kiyma|doner/.test(dish)) return '🍖';
+  if (/borek|pogaca|simit|ekmek/.test(dish)) return '🥐';
+  if (/yumurta|omlet/.test(dish)) return '🍳';
+  return '🍽️';
+};
+const ratingTitle = (now: Date) => {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+  const minutes = Number(parts.find(p => p.type === 'hour')?.value) * 60 + Number(parts.find(p => p.type === 'minute')?.value);
+  if (minutes < 11 * 60 + 30) return 'Bugünün menüsü nasıl görünüyor?';
+  if (minutes < 14 * 60) return 'Afiyet olsun! Menü nasıl?';
+  if (minutes < 18 * 60) return 'Bugünün menüsü nasıldı?';
+  return 'Bugünün lezzet notu kaç yıldız?';
+};
+const isoToday = (now: Date) => {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
   return ['year', 'month', 'day'].map(k => parts.find(p => p.type === k)?.value).join('-');
 };
 const dateLabel = (date: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: ZONE, day: 'numeric', month: 'long', weekday: 'long' }).format(new Date(date + 'T12:00:00+03:00'));
+const fullDateLabel = (date: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: ZONE, day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).format(new Date(date + 'T12:00:00+03:00'));
 const monthLabel = (month: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: ZONE, month: 'long', year: 'numeric' }).format(new Date(month + '-01T12:00:00+03:00'));
 const voteKey = (date: string) => 'dis-yemek-vote:' + date;
 const savedVote = (date: string): number => {
@@ -95,7 +131,7 @@ function VoteSummary({ date, days, unavailable }: { date: string; days: DentalVo
   );
 }
 
-function DailyRating({ date, config, onSent }: { date: string; config: VoteConfig | null; onSent: () => void }) {
+function DailyRating({ date, prompt, config, onSent }: { date: string; prompt: string; config: VoteConfig | null; onSent: () => void }) {
   const [score, setScore] = useState(() => savedVote(date));
   const [hover, setHover] = useState(0);
   const [sending, setSending] = useState(false);
@@ -134,7 +170,7 @@ function DailyRating({ date, config, onSent }: { date: string; config: VoteConfi
   return (
     <section className="dental-rating" aria-label="Günün yemeğini puanlayın">
       <div className="dental-rating-copy">
-        <h2>Bugünün menüsü nasıldı?</h2>
+        <h2>{prompt}</h2>
         <p>{shared ? 'Anonim olarak 1–5 yıldız verin. Her cihazdan günde bir oy.' : 'Günlük kişisel puanınız · ortak sayım henüz etkin değil.'}</p>
       </div>
       <div className="dental-stars-wrap">
@@ -193,7 +229,7 @@ function PastMenus({ menus, votes, unavailable, archiveUnavailable }: { menus: M
       <div className="dental-month-list">
         {days.map(day => <div className="dental-menu-row dental-history-row" key={day.date}>
           <div className="dental-menu-date"><b>{day.date.slice(-2)}</b><span>{new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: ZONE }).format(new Date(day.date + 'T12:00:00+03:00'))}</span></div>
-          <div className="dental-menu-items"><strong>{day.items[1] || day.items[0]}</strong><p>{day.items.filter((_, i) => i !== 1).join(' · ')}</p></div>
+          <div className="dental-menu-items"><strong><span className="dental-list-icon" aria-hidden="true">{foodIcon(day.items[1] || day.items[0])}</span>{day.items[1] || day.items[0]}</strong><p>{day.items.filter((_, i) => i !== 1).join(' · ')}</p></div>
           <PastDayRating vote={voteMap.get(day.date)} loaded={votes !== null} unavailable={unavailable} />
         </div>)}
       </div>
@@ -201,8 +237,34 @@ function PastMenus({ menus, votes, unavailable, archiveUnavailable }: { menus: M
   </details>;
 }
 
+function OfficialMenuImage({ data }: { data: MenuData }) {
+  const [attempt, setAttempt] = useState(0);
+  let original = '';
+  let versioned = '';
+  try {
+    const imageUrl = new URL(data.image, SOURCE);
+    if (imageUrl.protocol === 'https:') {
+      original = imageUrl.href;
+      // A new source URL or verified monthly revision gets a fresh browser image.
+      imageUrl.searchParams.set('v', data.month + '-' + data.checkedAt);
+      versioned = imageUrl.href;
+    }
+  } catch { /* The official source link below remains available. */ }
+  const src = attempt === 0 ? versioned : original;
+  return <details className="dental-source"><summary>Resmî menü görseli <ChevronDown size={17} /></summary>
+    {attempt >= 2 || !src ? <p>Görsel şu anda yüklenemedi. {original && <><a href={original} target="_blank" rel="noopener noreferrer">Görseli aç <ExternalLink size={13} /></a> veya </>}resmî sayfaya göz atın.</p> :
+      <a href={src} target="_blank" rel="noopener noreferrer"><img key={src} src={src} loading="lazy" onError={() => setAttempt(n => n + 1)} alt={monthLabel(data.month) + ' resmî yemek listesi'} /></a>}
+    <p>Kaynak: <a href={SOURCE} target="_blank" rel="noopener noreferrer">SDÜ Ağız ve Diş Sağlığı Hastanesi <ExternalLink size={13} /></a> · Kontrol: {dateLabel(data.checkedAt)}</p>
+  </details>;
+}
+
 export function DisYemek() {
-  const [today, setToday] = useState(isoToday);
+  const [now, setNow] = useState(() => new Date());
+  const today = isoToday(now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
   const [data, setData] = useState<MenuData | null>(null);
   const [archive, setArchive] = useState<MenuDay[]>([]);
   const [archiveUnavailable, setArchiveUnavailable] = useState(false);
@@ -228,8 +290,7 @@ export function DisYemek() {
         if (!Array.isArray(history.days) || !history.days.every(day => /^\d{4}-\d{2}-\d{2}$/.test(day.date) && Array.isArray(day.items) && day.items.length > 0 && day.items.every(item => typeof item === 'string'))) throw new Error('Invalid archive');
         setArchive(history.days); setArchiveUnavailable(false);
       }).catch(() => { if (!controller.signal.aborted) setArchiveUnavailable(true); });
-    const timer = window.setInterval(() => setToday(isoToday()), 30_000);
-    return () => { controller.abort(); window.clearInterval(timer); };
+    return () => controller.abort();
   }, [today]);
   const menu = data?.days.find(d => d.date === today);
   const currentMonth = today.slice(0, 7);
@@ -246,7 +307,7 @@ export function DisYemek() {
             <p className="dental-eyebrow"><Utensils size={16} /> SDÜ Ağız ve Diş Sağlığı Hastanesi</p>
             <h1>Diş Personel<br />Yemekhanesi</h1>
             <p>Günün en güzel molası. Afiyet olsun!</p>
-            <span className="dental-date"><CalendarDays size={17} /> {dateLabel(today)}</span>
+            <time className="dental-date" dateTime={today}><CalendarDays size={24} aria-hidden="true" /><span>{fullDateLabel(today)}</span></time>
           </div>
           <div className="dental-hero-art" aria-hidden="true"><span className="dental-steam">♨</span><span className="dental-plate">🍽️</span><span className="dental-spark">✦</span></div>
         </header>
@@ -258,13 +319,13 @@ export function DisYemek() {
           {status === 'loading' ? <p role="status" className="dental-empty">Menü hazırlanıyor…</p> : menu ? (
             <div className="dental-food-grid">{menu.items.map((item, i) => (
               <article className="dental-food" key={i} style={{ animationDelay: (i * 80) + 'ms' }}>
-                <span className="dental-food-icon" aria-hidden="true">{FOOD_ICONS[i % FOOD_ICONS.length]}</span>
+                <span className="dental-food-icon" aria-hidden="true">{foodIcon(item)}</span>
                 <div><h3>{item}</h3></div>
               </article>
             ))}</div>
           ) : <div className="dental-empty"><Coffee size={30} /><div><strong>{status === 'error' ? 'Yemek listesi bağlantısı şu anda yüklenemedi.' : !isCurrent ? 'Bu ayın menüsü henüz güncellenmedi.' : 'Bugün için yayımlanmış menü bulunmuyor.'}</strong><p>{nextMenu ? 'Sıradaki menü: ' + dateLabel(nextMenu.date) : 'Güncel liste için resmî kaynağa göz atabilirsiniz.'}</p><a href={SOURCE} target="_blank" rel="noopener noreferrer">Resmî yemek listesi <ExternalLink size={13} /></a></div></div>}
         </section>
-        {menu && <DailyRating key={today} date={today} config={config} onSent={() => setVoteRefresh(n => n + 1)} />}
+        {menu && <DailyRating key={today} date={today} prompt={ratingTitle(now)} config={config} onSent={() => setVoteRefresh(n => n + 1)} />}
         <VoteSummary date={today} days={voteDays} unavailable={votesUnavailable} />
         {data && <section className="dental-month" aria-labelledby="dental-month-title">
           <div className="dental-section-head"><div><h2 id="dental-month-title">Sonraki menüler</h2><p className="dental-month-caption">{monthLabel(data.month)}</p></div><CalendarDays size={28} /></div>
@@ -273,10 +334,10 @@ export function DisYemek() {
             {upcoming.length === 0 && <p className="dental-empty">Bu listede sonraki günler için yayımlanmış menü bulunmuyor.</p>}
             {upcoming.map(day => <div className="dental-menu-row" key={day.date}>
               <div className="dental-menu-date"><b>{day.date.slice(-2)}</b><span>{new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: ZONE }).format(new Date(day.date + 'T12:00:00+03:00'))}</span></div>
-              <div className="dental-menu-items"><strong>{day.items[1] || day.items[0]}</strong><p>{day.items.filter((_, i) => i !== 1).join(' · ')}</p></div>
+              <div className="dental-menu-items"><strong><span className="dental-list-icon" aria-hidden="true">{foodIcon(day.items[1] || day.items[0])}</span>{day.items[1] || day.items[0]}</strong><p>{day.items.filter((_, i) => i !== 1).join(' · ')}</p></div>
             </div>)}
           </div>
-          <details className="dental-source"><summary>Resmî menü görseli <ChevronDown size={17} /></summary><a href={data.image} target="_blank" rel="noopener noreferrer"><img src={data.image} loading="lazy" alt={monthLabel(data.month) + ' resmî yemek listesi'} /></a><p>Kaynak: <a href={SOURCE} target="_blank" rel="noopener noreferrer">SDÜ Ağız ve Diş Sağlığı Hastanesi <ExternalLink size={13} /></a> · Kontrol: {dateLabel(data.checkedAt)}</p></details>
+          <OfficialMenuImage key={data.month + data.image + data.checkedAt} data={data} />
         </section>}
         {(data || archive.length > 0) && <PastMenus menus={past} votes={voteDays} unavailable={votesUnavailable} archiveUnavailable={archiveUnavailable} />}
         <footer className="dental-footer"><a href="/hastane-yemek/">SDÜ Hastane Yemekhanesi →</a><a href="/universite-yemek/">SDÜ Öğrenci Yemek Menüsü →</a></footer>
