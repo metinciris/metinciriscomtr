@@ -114,3 +114,50 @@
   .dental-today .dental-food{min-height:66px}
   .dental-today .dental-food-grid{gap:9px}
 }
+
+/* A warmer, larger and gently inviting daily voting area. */
+.dental-rating{
+  flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;text-align:center;gap:13px;
+  padding:clamp(23px,3.7vw,33px) clamp(14px,3vw,28px);
+  background:radial-gradient(ellipse at 50% 55%,#fffdf2 0%,#fff9e6 48%,#fff1c9 100%);
+  border:1px solid #ead090;box-shadow:0 7px 24px #8b611716,inset 0 1px 0 #fffdfa;
+}
+.dental-rating h2{font-size:clamp(23px,3.8vw,33px);font-weight:850;letter-spacing:-.035em;line-height:1.16;color:#644715}
+.dental-rating-copy p{font-size:13px;margin:8px 0 0;color:#806536}
+.dental-stars-wrap{width:100%;max-width:440px}
+.dental-stars{gap:clamp(4px,1.1vw,12px);align-items:center;padding:5px 0}
+.dental-stars button{
+  width:clamp(44px,13vw,65px);height:clamp(44px,13vw,65px);min-width:0;min-height:44px;padding:3px;
+  color:#bb8b27;border-radius:16px;transition:transform .18s ease,color .18s ease,background-color .18s ease;
+}
+.dental-stars button svg{width:clamp(35px,10vw,51px);height:clamp(35px,10vw,51px);overflow:visible}
+.dental-stars button.is-lit{color:#dfa015;filter:drop-shadow(0 2px 4px #d799283f)}
+.dental-stars button:not(:disabled):hover{color:#e0a01d;background:#f6e5b666;transform:translateY(-3px) scale(1.08)}
+.dental-stars button:focus-visible{outline:2px solid #a67719;outline-offset:3px}
+.dental-rating-reaction{font-size:14px;line-height:1.35;color:#765019;margin:8px 0 0}
+.dental-vote-message{font-size:13px;margin:7px 0 0}
+.dental-star-flight{top:34px}
+@keyframes dental-vote-invite{
+  0%,17%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 transparent)}
+  6%{transform:translateY(-5px) scale(1.055);filter:drop-shadow(0 3px 5px #dcb04775)}
+  11%{transform:translateY(-1px) scale(1.02);filter:drop-shadow(0 1px 3px #dcb0474d)}
+}
+@supports selector(:has(*)){
+  .dental-stars:not(:has(button[aria-pressed="true"])):has(button:not(:disabled)):not(:hover):not(:focus-within) button:not(:disabled) svg{
+    animation:dental-vote-invite 5.8s ease-in-out infinite;
+  }
+  .dental-stars button:nth-child(2) svg{animation-delay:.12s!important}
+  .dental-stars button:nth-child(3) svg{animation-delay:.24s!important}
+  .dental-stars button:nth-child(4) svg{animation-delay:.36s!important}
+  .dental-stars button:nth-child(5) svg{animation-delay:.48s!important}
+}
+@media(max-width:520px){
+  .dental-rating{padding:22px 13px;gap:12px}
+  .dental-stars button{border-radius:12px}
+  .dental-stars{gap:4px}
+  .dental-rating-copy p{font-size:12px}
+  .dental-star-flight{top:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dental-stars button svg{animation:none!important}
+}
