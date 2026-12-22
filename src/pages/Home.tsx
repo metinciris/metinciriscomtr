@@ -134,6 +134,17 @@ export function Home({ onNavigate }: HomeProps) {
                 rel="noopener noreferrer"
               />
 
+              {/* Diş Personel Yemekhanesi */}
+              <MetroTile
+                title="Diş Yemekhanesi"
+                subtitle="Diş personel günlük menüsü"
+                icon={<Utensils size={38} />}
+                color="tile-edu-utility"
+                size="medium"
+                href="/ogrenci-yemek/"
+                onClick={() => onNavigate('ogrenci-yemek')}
+              />
+
               {/* Eczacılık */}
               <MetroTile
                 title="Eczacılık Patoloji Ders Notları"
@@ -298,17 +309,6 @@ export function Home({ onNavigate }: HomeProps) {
                 size="medium"
                 href="/hastane-yemek/"
                 onClick={() => onNavigate('hastane-yemek')}
-              />
-
-              {/* Diş Personel Yemekhanesi */}
-              <MetroTile
-                title="Diş Yemekhanesi"
-                subtitle="Diş personel günlük menüsü"
-                icon={<Utensils size={38} />}
-                color="tile-patient-utility"
-                size="medium"
-                href="/ogrenci-yemek/"
-                onClick={() => onNavigate('ogrenci-yemek')}
               />
 
               {/* Hava Durumu */}
