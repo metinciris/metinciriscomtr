@@ -280,6 +280,10 @@ export function DisYemek() {
         </section>}
         {(data || archive.length > 0) && <PastMenus menus={past} votes={voteDays} unavailable={votesUnavailable} archiveUnavailable={archiveUnavailable} />}
         <footer className="dental-footer"><a href="/hastane-yemek/">SDÜ Hastane Yemekhanesi →</a><a href="/universite-yemek/">SDÜ Öğrenci Yemek Menüsü →</a></footer>
+        <aside className="dental-source" aria-label="Feragatname ve Bilgilendirme">
+          <strong>Feragatname &amp; Bilgilendirme</strong>
+          <p>Bu platform eğlence, bilgilendirme ve kişisel proje amaçlıdır. SDÜ’nün resmî bir hizmeti değildir. Menü bilgileri resmî SDÜ kaynaklarıyla farklılık gösterebilir; güncel bilgi için <a href={SOURCE} target="_blank" rel="noopener noreferrer">resmî yemek listesi <ExternalLink size={13} /></a> esas alınmalıdır. Oylamalar ziyaretçilerin kişisel görüşlerini yansıtır.</p>
+        </aside>
       </div>
     </PageContainer>
   );
