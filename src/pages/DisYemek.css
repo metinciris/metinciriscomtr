@@ -161,3 +161,12 @@
 @media(prefers-reduced-motion:reduce){
   .dental-stars button svg{animation:none!important}
 }
+
+/* Separate the rating choice from its deliberate submission. */
+.dental-submit-rating{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:min(270px,100%);min-height:47px;margin:16px auto 1px;border-radius:13px;border:1px solid #b37d24;background:linear-gradient(135deg,#bc8d31,#a9761d);color:white;font:inherit;font-size:15px;font-weight:850;cursor:pointer;box-shadow:0 4px 10px #9c711d26;transition:background .18s,transform .18s,box-shadow .18s}
+.dental-submit-rating:not(:disabled):hover{background:linear-gradient(135deg,#cc982f,#a16e1b);transform:translateY(-2px);box-shadow:0 7px 13px #9c711d38}
+.dental-submit-rating:not(:disabled):active{transform:translateY(0)}
+.dental-submit-rating:disabled{background:#e9dfc6;border-color:#d8c9a7;box-shadow:none;color:#8c7953;cursor:default}
+.dental-submit-rating:focus-visible{outline:3px solid #bb8b27;outline-offset:3px}
+.dental-rating-thanks{width:fit-content;max-width:100%;gap:7px;padding:11px 16px;margin:14px auto 1px;background:#eaf2dc;border:1px solid #d0dfae;color:#3f6c3c;border-radius:13px;font-weight:800;line-height:1.35}
+.dental-rating-thanks svg{flex-shrink:0}
