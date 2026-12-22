@@ -51,7 +51,7 @@ function FlyingStars({ burst }: { burst: number }) {
   </div>;
 }
 
-function VoteSummary({ date, refreshKey }: { date: string; refreshKey: number }) {
+function useDentalVoteDays(date: string, refreshKey: number) {
   const [days, setDays] = useState<DentalVoteDay[] | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
@@ -73,6 +73,10 @@ function VoteSummary({ date, refreshKey }: { date: string; refreshKey: number })
     const timer = window.setInterval(() => void refresh(), 30_000);
     return () => { active = false; controller.abort(); window.clearTimeout(quickRefresh); window.clearInterval(timer); };
   }, [date, refreshKey]);
+  return { days, unavailable };
+}
+
+function VoteSummary({ date, days, unavailable }: { date: string; days: DentalVoteDay[] | null; unavailable: boolean }) {
   const stats = days ? calculateDentalVoteStats(days, date) : null;
   const metrics = [
     { label: 'Günün ortalaması', average: stats?.todayAverage, count: stats?.todayCount },
@@ -151,11 +155,60 @@ function DailyRating({ date, config, onSent }: { date: string; config: VoteConfi
   );
 }
 
+
+function PastDayRating({ vote, loaded, unavailable }: { vote?: DentalVoteDay; loaded: boolean; unavailable: boolean }) {
+  if (!loaded) return <div className="dental-history-rating dental-history-wait">{unavailable ? 'Puan alınamadı' : 'Puan yükleniyor…'}</div>;
+  const average = vote ? vote.sum / vote.count : 0;
+  const label = vote ? scoreFormat.format(average) + ' / 5 · ' + countFormat.format(vote.count) + ' oy' : 'Henüz oy yok';
+  return <div className="dental-history-rating" aria-label={label}>
+    <div className="dental-history-stars" aria-hidden="true">
+      {[0, 1, 2, 3, 4].map(i => <span className="dental-history-star" key={i}>
+        <Star size={19} strokeWidth={1.65} />
+        <span className="dental-history-star-fill" style={{ width: Math.min(100, Math.max(0, (average - i) * 100)) + '%' }}><Star size={19} strokeWidth={1.65} fill="currentColor" /></span>
+      </span>)}
+    </div>
+    <span className="dental-history-score">{vote ? <><strong>{scoreFormat.format(average)}</strong><span> / 5 · {countFormat.format(vote.count)} oy</span></> : 'Henüz oy yok'}</span>
+  </div>;
+}
+
+function PastMenus({ menus, votes, unavailable, archiveUnavailable }: { menus: MenuDay[]; votes: DentalVoteDay[] | null; unavailable: boolean; archiveUnavailable: boolean }) {
+  const voteMap = new Map(votes?.map(day => [day.date, day]));
+  const groups = new Map<string, MenuDay[]>();
+  for (const day of menus) {
+    const month = day.date.slice(0, 7);
+    const group = groups.get(month);
+    if (group) group.push(day);
+    else groups.set(month, [day]);
+  }
+  return <details className="dental-month dental-history">
+    <summary className="dental-history-heading">
+      <div><h2>Geçmiş menüler</h2><p className="dental-month-caption">{countFormat.format(menus.length)} gün</p></div>
+      <ChevronDown className="dental-history-chevron" size={26} aria-hidden="true" />
+    </summary>
+    {archiveUnavailable && <p className="dental-outdated">Önceki ayların arşivi şu anda alınamadı.</p>}
+    {unavailable && votes && <p className="dental-summary-note">Son doğrulanmış oylar gösteriliyor.</p>}
+    {menus.length === 0 && <p className="dental-empty">Henüz geçmiş menü bulunmuyor.</p>}
+    {[...groups.entries()].map(([month, days]) => <details className="dental-history-month" key={month} open={month === menus[0]?.date.slice(0, 7)}>
+      <summary><h3>{monthLabel(month)}</h3><span>{days.length} gün <ChevronDown size={16} aria-hidden="true" /></span></summary>
+      <div className="dental-month-list">
+        {days.map(day => <div className="dental-menu-row dental-history-row" key={day.date}>
+          <div className="dental-menu-date"><b>{day.date.slice(-2)}</b><span>{new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: ZONE }).format(new Date(day.date + 'T12:00:00+03:00'))}</span></div>
+          <div className="dental-menu-items"><strong>{day.items[1] || day.items[0]}</strong><p>{day.items.filter((_, i) => i !== 1).join(' · ')}</p></div>
+          <PastDayRating vote={voteMap.get(day.date)} loaded={votes !== null} unavailable={unavailable} />
+        </div>)}
+      </div>
+    </details>)}
+  </details>;
+}
+
 export function DisYemek() {
   const [today, setToday] = useState(isoToday);
   const [data, setData] = useState<MenuData | null>(null);
+  const [archive, setArchive] = useState<MenuDay[]>([]);
+  const [archiveUnavailable, setArchiveUnavailable] = useState(false);
   const [config, setConfig] = useState<VoteConfig | null>(null);
   const [voteRefresh, setVoteRefresh] = useState(0);
+  const { days: voteDays, unavailable: votesUnavailable } = useDentalVoteDays(today, voteRefresh);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     const controller = new AbortController();
@@ -169,6 +222,12 @@ export function DisYemek() {
     fetch('/data/dis-yemek-vote.json?v=20261222-2', { cache: 'no-store', signal: controller.signal })
       .then(r => r.ok ? r.json() as Promise<VoteConfig> : null)
       .then(setConfig).catch(() => {});
+    fetch('/data/dis-yemek-archive.json?date=' + today, { cache: 'no-store', signal: controller.signal })
+      .then(r => { if (!r.ok) throw new Error('Archive unavailable'); return r.json() as Promise<{ days: MenuDay[] }>; })
+      .then(history => {
+        if (!Array.isArray(history.days) || !history.days.every(day => /^\d{4}-\d{2}-\d{2}$/.test(day.date) && Array.isArray(day.items) && day.items.length > 0 && day.items.every(item => typeof item === 'string'))) throw new Error('Invalid archive');
+        setArchive(history.days); setArchiveUnavailable(false);
+      }).catch(() => { if (!controller.signal.aborted) setArchiveUnavailable(true); });
     const timer = window.setInterval(() => setToday(isoToday()), 30_000);
     return () => { controller.abort(); window.clearInterval(timer); };
   }, [today]);
@@ -177,6 +236,8 @@ export function DisYemek() {
   const isCurrent = data?.month === currentMonth;
   const upcoming = data?.days.filter(d => d.date > today) ?? [];
   const nextMenu = isCurrent ? upcoming[0] : undefined;
+  const past = [...new Map([...archive, ...(data?.days ?? [])].map(day => [day.date, day])).values()]
+    .filter(day => day.date < today).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <PageContainer className="dental-page-container">
       <div className="dental-page">
@@ -204,7 +265,7 @@ export function DisYemek() {
           ) : <div className="dental-empty"><Coffee size={30} /><div><strong>{status === 'error' ? 'Yemek listesi bağlantısı şu anda yüklenemedi.' : !isCurrent ? 'Bu ayın menüsü henüz güncellenmedi.' : 'Bugün için yayımlanmış menü bulunmuyor.'}</strong><p>{nextMenu ? 'Sıradaki menü: ' + dateLabel(nextMenu.date) : 'Güncel liste için resmî kaynağa göz atabilirsiniz.'}</p><a href={SOURCE} target="_blank" rel="noopener noreferrer">Resmî yemek listesi <ExternalLink size={13} /></a></div></div>}
         </section>
         {menu && <DailyRating key={today} date={today} config={config} onSent={() => setVoteRefresh(n => n + 1)} />}
-        <VoteSummary date={today} refreshKey={voteRefresh} />
+        <VoteSummary date={today} days={voteDays} unavailable={votesUnavailable} />
         {data && <section className="dental-month" aria-labelledby="dental-month-title">
           <div className="dental-section-head"><div><h2 id="dental-month-title">Sonraki menüler</h2><p className="dental-month-caption">{monthLabel(data.month)}</p></div><CalendarDays size={28} /></div>
           {!isCurrent && <p className="dental-outdated">Son doğrulanmış ay gösteriliyor. Yeni ayın menüsü henüz yayımlanmadı veya aktarılmadı.</p>}
@@ -217,6 +278,7 @@ export function DisYemek() {
           </div>
           <details className="dental-source"><summary>Resmî menü görseli <ChevronDown size={17} /></summary><a href={data.image} target="_blank" rel="noopener noreferrer"><img src={data.image} loading="lazy" alt={monthLabel(data.month) + ' resmî yemek listesi'} /></a><p>Kaynak: <a href={SOURCE} target="_blank" rel="noopener noreferrer">SDÜ Ağız ve Diş Sağlığı Hastanesi <ExternalLink size={13} /></a> · Kontrol: {dateLabel(data.checkedAt)}</p></details>
         </section>}
+        {(data || archive.length > 0) && <PastMenus menus={past} votes={voteDays} unavailable={votesUnavailable} archiveUnavailable={archiveUnavailable} />}
         <footer className="dental-footer"><a href="/hastane-yemek/">SDÜ Hastane Yemekhanesi →</a><a href="/universite-yemek/">SDÜ Öğrenci Yemek Menüsü →</a></footer>
       </div>
     </PageContainer>
