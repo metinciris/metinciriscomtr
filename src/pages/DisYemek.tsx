@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { calculateDentalVoteStats, parseDentalVoteSummary } from '../components/dentalMealStats';
 import type { DentalVoteDay } from '../components/dentalMealStats';
@@ -123,10 +123,10 @@ function VoteSummary({ date, days, unavailable }: { date: string; days: DentalVo
       {metrics.map(metric => (
         <div className="dental-summary-card" key={metric.label}>
           <div className="dental-summary-icon"><Star fill="currentColor" size={22} aria-hidden="true" /></div>
-          <div className="dental-summary-value"><h3>{metric.label}</h3><div><strong>{metric.average == null ? '—' : scoreFormat.format(metric.average)}</strong><span> / 5</span></div><p>{metric.count == null ? (unavailable ? 'Sonuçlar alınamadı' : 'Oylar yükleniyor…') : countFormat.format(metric.count) + ' oy'}</p></div>
+          <div className="dental-summary-value"><h3>{metric.label}</h3><div><strong>{metric.average == null ? '—' : scoreFormat.format(metric.average)}</strong><span> / 5</span></div><p>{metric.count == null ? (unavailable ? 'Sonuçlar alınamadı' : 'Reytingler yükleniyor…') : countFormat.format(metric.count) + ' reyting'}</p></div>
         </div>
       ))}
-      {unavailable && days && <p className="dental-summary-note">Son doğrulanmış oylar gösteriliyor.</p>}
+      {unavailable && days && <p className="dental-summary-note">Son doğrulanmış reytingler gösteriliyor.</p>}
     </section>
   );
 }
@@ -141,61 +141,89 @@ function DailyRating({ date, prompt, config, onSent }: { date: string; prompt: s
   const [sharedSent, setSharedSent] = useState(() => {
     try { return localStorage.getItem(voteKey(date) + ':shared') === 'yes'; } catch { return false; }
   });
+  const submitLock = useRef(false);
+  const reloadTimer = useRef<number | null>(null);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      if (reloadTimer.current !== null) window.clearTimeout(reloadTimer.current);
+    };
+  }, []);
   const shared = validConfig(config);
-  const submit = async (value: number) => {
-    if (sending || sharedSent || !Number.isInteger(value) || value < 1 || value > 5) return;
+  const selectRating = (value: number) => {
+    if (sending || sharedSent || submitLock.current) return;
     setScore(value);
-    setBurst(n => n + 1);
-    try { localStorage.setItem(voteKey(date), String(value)); } catch { /* still show the selection */ }
-    if (!shared || !config) {
-      setMessage('Puanınız bu cihazda saklandı.');
-      return;
-    }
+    setHover(0);
+    setFailed(false);
+    setMessage('');
+  };
+  const submit = async () => {
+    if (sending || sharedSent || submitLock.current || !shared || !config || !Number.isInteger(score) || score < 1 || score > 5) return;
+    submitLock.current = true;
     setSending(true);
+    setHover(0);
     setFailed(false);
     setMessage('');
     try {
-      const body = new URLSearchParams({ [config.dateField]: date, [config.scoreField]: String(value), [config.dateField + '_sentinel']: '', [config.scoreField + '_sentinel']: '', fvv: '1', pageHistory: '0', submissionTimestamp: '-1' });
+      const body = new URLSearchParams({ [config.dateField]: date, [config.scoreField]: String(score), [config.dateField + '_sentinel']: '', [config.scoreField + '_sentinel']: '', fvv: '1', pageHistory: '0', submissionTimestamp: '-1' });
       const response = await fetch(config.formUrl + '/formResponse', { method: 'POST', mode: 'no-cors', body, credentials: 'omit', keepalive: true });
-      if (response.type !== 'opaque' && !response.ok) throw new Error('Oy gönderilemedi');
+      if (response.type !== 'opaque' && !response.ok) throw new Error('Reyting gönderilemedi');
+      // Save the completed selection only after the submission request returns.
+      let saved = false;
+      try {
+        localStorage.setItem(voteKey(date), String(score));
+        localStorage.setItem(voteKey(date) + ':shared', 'yes');
+        saved = localStorage.getItem(voteKey(date) + ':shared') === 'yes';
+      } catch { /* A blocked storage setting should not cause a repeat submission. */ }
+      if (!mounted.current) return;
       setSharedSent(true);
-      try { localStorage.setItem(voteKey(date) + ':shared', 'yes'); } catch { /* device storage may be unavailable */ }
-      setMessage('Oy isteği gönderildi. Teşekkürler!');
+      setBurst(n => n + 1);
+      setMessage('Bugünkü reytinginiz için teşekkürler!');
       onSent();
+      // Let the star animation finish before reloading. If storage is blocked,
+      // remain on this page to avoid losing the completed-rating state.
+      if (saved) reloadTimer.current = window.setTimeout(() => window.location.reload(), 1800);
     } catch {
+      submitLock.current = false;
+      if (!mounted.current) return;
       setFailed(true);
-      setMessage('Oy isteği gönderilemedi. Tekrar deneyebilir veya formu açabilirsiniz.');
-    } finally { setSending(false); }
+      setMessage('Reyting gönderilemedi. Tekrar deneyebilir veya formu açabilirsiniz.');
+    } finally { if (mounted.current) setSending(false); }
   };
+  const activeScore = hover || score;
   return (
     <section className="dental-rating" aria-label="Günün yemeğini puanlayın">
       <div className="dental-rating-copy">
         <h2>{prompt}</h2>
-        <p>{shared ? 'Anonim olarak 1–5 yıldız verin. Her cihazdan günde bir oy.' : 'Günlük kişisel puanınız · ortak sayım henüz etkin değil.'}</p>
+        <p>{shared ? 'Yıldızınızı seçin ve reytinginizi gönderin. Her cihazdan günde bir reyting.' : 'Reyting bağlantısı şu anda hazır değil.'}</p>
       </div>
       <div className="dental-stars-wrap">
         <div className="dental-stars" onMouseLeave={() => setHover(0)}>
           {[1, 2, 3, 4, 5].map(value => (
-            <button key={value} type="button" aria-label={value + ' yıldız: ' + REACTIONS[value - 1]} aria-pressed={score === value} disabled={sending || sharedSent} onMouseEnter={() => setHover(value)} onFocus={() => setHover(value)} onBlur={() => setHover(0)} onClick={() => void submit(value)} className={value <= (hover || score) ? 'is-lit' : ''}>
-              <Star size={35} strokeWidth={1.8} fill={value <= (hover || score) ? 'currentColor' : 'none'} />
+            <button key={value} type="button" aria-label={value + ' yıldız: ' + REACTIONS[value - 1]} aria-pressed={score === value} disabled={sending || sharedSent} onMouseEnter={() => setHover(value)} onFocus={() => setHover(value)} onBlur={() => setHover(0)} onClick={() => selectRating(value)} className={value <= activeScore ? 'is-lit' : ''}>
+              <Star size={35} strokeWidth={1.8} fill={value <= activeScore ? 'currentColor' : 'none'} />
             </button>
           ))}
         </div>
         <FlyingStars burst={burst} />
-        <p className="dental-rating-reaction" aria-live="polite">{hover || score ? REACTIONS[(hover || score) - 1] : 'Yıldızlara dokunun'}</p>
-        {message && <p className="dental-vote-message" role="status">{message}</p>}
-        {failed && config && shared && <a className="dental-form-fallback" href={config.formUrl + '/viewform?' + new URLSearchParams({ usp: 'pp_url', [config.dateField]: date, [config.scoreField]: String(score) })} target="_blank" rel="noopener noreferrer">Oylama formunu aç <ExternalLink size={13} /></a>}
-        {sharedSent && !message && <p className="dental-vote-message"><Check size={14} /> Bugün oy isteği zaten gönderildi.</p>}
+        <p className="dental-rating-reaction" aria-live="polite">{activeScore ? activeScore + '/5 · ' + REACTIONS[activeScore - 1] : 'Yıldızlara dokunun'}</p>
+        {sharedSent ? <p className="dental-vote-message dental-rating-thanks" role="status"><Check size={18} /> Bugünkü reytinginiz için teşekkürler!</p> :
+          <button className="dental-submit-rating" type="button" disabled={!shared || sending || score < 1} onClick={() => void submit()}>
+            {sending ? 'Gönderiliyor…' : 'Reytingi gönder'} {!sending && <Check size={18} aria-hidden="true" />}
+          </button>}
+        {message && !sharedSent && <p className="dental-vote-message" role="status">{message}</p>}
+        {failed && config && shared && <a className="dental-form-fallback" href={config.formUrl + '/viewform?' + new URLSearchParams({ usp: 'pp_url', [config.dateField]: date, [config.scoreField]: String(score) })} target="_blank" rel="noopener noreferrer">Reyting formunu aç <ExternalLink size={13} /></a>}
       </div>
     </section>
   );
 }
 
-
 function PastDayRating({ vote, loaded, unavailable }: { vote?: DentalVoteDay; loaded: boolean; unavailable: boolean }) {
   if (!loaded) return <div className="dental-history-rating dental-history-wait">{unavailable ? 'Puan alınamadı' : 'Puan yükleniyor…'}</div>;
   const average = vote ? vote.sum / vote.count : 0;
-  const label = vote ? scoreFormat.format(average) + ' / 5 · ' + countFormat.format(vote.count) + ' oy' : 'Oy verilmedi';
+  const label = vote ? scoreFormat.format(average) + ' / 5 · ' + countFormat.format(vote.count) + ' reyting' : 'Reyting verilmedi';
   return <div className="dental-history-rating" aria-label={label}>
     <div className="dental-history-stars" aria-hidden="true">
       {[0, 1, 2, 3, 4].map(i => <span className="dental-history-star" key={i}>
@@ -203,7 +231,7 @@ function PastDayRating({ vote, loaded, unavailable }: { vote?: DentalVoteDay; lo
         <span className="dental-history-star-fill" style={{ width: Math.min(100, Math.max(0, (average - i) * 100)) + '%' }}><Star size={19} strokeWidth={1.65} fill="currentColor" /></span>
       </span>)}
     </div>
-    <span className="dental-history-score">{vote ? <><strong>{scoreFormat.format(average)}</strong><span> / 5 · {countFormat.format(vote.count)} oy</span></> : 'Oy verilmedi'}</span>
+    <span className="dental-history-score">{vote ? <><strong>{scoreFormat.format(average)}</strong><span> / 5 · {countFormat.format(vote.count)} reyting</span></> : 'Reyting verilmedi'}</span>
   </div>;
 }
 
@@ -222,7 +250,7 @@ function PastMenus({ menus, votes, unavailable, archiveUnavailable }: { menus: M
       <ChevronDown className="dental-history-chevron" size={26} aria-hidden="true" />
     </summary>
     {archiveUnavailable && <p className="dental-outdated">Önceki ayların arşivi şu anda alınamadı.</p>}
-    {unavailable && votes && <p className="dental-summary-note">Son doğrulanmış oylar gösteriliyor.</p>}
+    {unavailable && votes && <p className="dental-summary-note">Son doğrulanmış reytingler gösteriliyor.</p>}
     {menus.length === 0 && <p className="dental-empty">Henüz geçmiş menü bulunmuyor.</p>}
     {[...groups.entries()].map(([month, days]) => <details className="dental-history-month" key={month} open={month === menus[0]?.date.slice(0, 7)}>
       <summary><h3>{monthLabel(month)}</h3><span>{days.length} gün <ChevronDown size={16} aria-hidden="true" /></span></summary>
@@ -343,7 +371,7 @@ export function DisYemek() {
         <footer className="dental-footer"><a href="/hastane-yemek/">SDÜ Hastane Yemekhanesi →</a><a href="/universite-yemek/">SDÜ Öğrenci Yemek Menüsü →</a></footer>
         <aside className="dental-source" aria-label="Feragatname ve Bilgilendirme">
           <strong>Feragatname &amp; Bilgilendirme</strong>
-          <p>Bu platform eğlence, bilgilendirme ve kişisel proje amaçlıdır. SDÜ’nün resmî bir hizmeti değildir. Menü bilgileri resmî SDÜ kaynaklarıyla farklılık gösterebilir; güncel bilgi için <a href={SOURCE} target="_blank" rel="noopener noreferrer">resmî yemek listesi <ExternalLink size={13} /></a> esas alınmalıdır. Oylamalar ziyaretçilerin kişisel görüşlerini yansıtır.</p>
+          <p>Bu platform eğlence, bilgilendirme ve kişisel proje amaçlıdır. SDÜ’nün resmî bir hizmeti değildir. Menü bilgileri resmî SDÜ kaynaklarıyla farklılık gösterebilir; güncel bilgi için <a href={SOURCE} target="_blank" rel="noopener noreferrer">resmî yemek listesi <ExternalLink size={13} /></a> esas alınmalıdır. Reytingler ziyaretçilerin kişisel görüşlerini yansıtır.</p>
         </aside>
       </div>
     </PageContainer>
