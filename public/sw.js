@@ -41,6 +41,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
 
+    // Daily/monthly dental menu and vote configuration must not use stale-while-revalidate.
+    // Let the browser perform the page's explicit no-store request directly.
+    if (url.origin === self.location.origin && (url.pathname === '/data/dis-yemek.json' || url.pathname === '/data/dis-yemek-vote.json')) {
+        return;
+    }
+
     // 1. Cache First for Vite hashed assets (immutable)
     if (url.pathname.startsWith('/assets/')) {
         event.respondWith(

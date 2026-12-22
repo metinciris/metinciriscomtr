@@ -91,19 +91,19 @@ export function DisYemek() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/data/dis-yemek.json', { cache: 'no-store', signal: controller.signal })
+    fetch('/data/dis-yemek.json?date=' + today, { cache: 'no-store', signal: controller.signal })
       .then(r => { if (!r.ok) throw new Error('Menu unavailable'); return r.json() as Promise<MenuData>; })
       .then(menu => {
         if (!/^\d{4}-\d{2}$/.test(menu.month) || !Array.isArray(menu.days)) throw new Error('Invalid menu');
         setData(menu); setStatus('ready');
       })
       .catch(() => { if (!controller.signal.aborted) setStatus('error'); });
-    fetch('/data/dis-yemek-vote.json', { cache: 'no-store', signal: controller.signal })
+    fetch('/data/dis-yemek-vote.json?v=20261222-2', { cache: 'no-store', signal: controller.signal })
       .then(r => r.ok ? r.json() as Promise<VoteConfig> : null)
       .then(setConfig).catch(() => {});
     const timer = window.setInterval(() => setToday(isoToday()), 30_000);
     return () => { controller.abort(); window.clearInterval(timer); };
-  }, []);
+  }, [today]);
   const menu = data?.days.find(d => d.date === today);
   const currentMonth = today.slice(0, 7);
   const isCurrent = data?.month === currentMonth;
