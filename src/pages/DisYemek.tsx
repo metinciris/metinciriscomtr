@@ -28,7 +28,7 @@ const savedVote = (date: string): number => {
 };
 const validConfig = (config: VoteConfig | null): config is VoteConfig => Boolean(config && /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+$/.test(config.formUrl) && /^entry\.\d+$/.test(config.dateField) && /^entry\.\d+$/.test(config.scoreField));
 
-const STATS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRVYwvb-7mW6evSnnBlRDvMeyvkN8CQ-Au4xg0-Pzqo0KNOW8nB9VBHaszSF6-XOIbUu13f6W9O3BYq/pub?gid=20261222&single=true&output=csv';
+const STATS_URL = 'https://docs.google.com/spreadsheets/d/1f2ya_YrCM_F6vVrG3ZJ_vFJtoQHiY3efWTjmD8DOqK0/gviz/tq?tqx=out:csv&gid=1271760494&headers=1';
 const scoreFormat = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const countFormat = new Intl.NumberFormat('tr-TR');
 
@@ -59,7 +59,7 @@ function VoteSummary({ date, refreshKey }: { date: string; refreshKey: number })
     let active = true;
     const refresh = async () => {
       try {
-        const response = await fetch(STATS_URL + '&_=' + Date.now(), { cache: 'no-store', signal: controller.signal, credentials: 'omit' });
+        const response = await fetch(STATS_URL, { cache: 'no-store', signal: controller.signal, credentials: 'omit' });
         if (!response.ok) throw new Error('Puanlar alınamadı.');
         const result = parseDentalVoteSummary(await response.text());
         if (active) { setDays(result); setUnavailable(false); }
