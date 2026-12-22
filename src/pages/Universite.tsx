@@ -40,8 +40,15 @@ const ARCHIVE_LINKS = [
     title: 'Öğrenci Yemek Listesi',
     description: 'SDÜ kampüs yemekhanesi günlük menüsü.',
     icon: Utensils,
-    page: 'ogrenci-yemek',
+    page: 'universite-yemek',
     color: '#16A085',
+  },
+  {
+    title: 'Diş Personel Yemekhanesi',
+    description: 'SDÜ Ağız ve Diş Sağlığı Hastanesi günlük menüsü.',
+    icon: Utensils,
+    page: 'ogrenci-yemek',
+    color: '#117968',
   },
   {
     title: 'Hastane Yemek Listesi',

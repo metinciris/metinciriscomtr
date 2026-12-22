@@ -146,17 +146,6 @@ export function Home({ onNavigate }: HomeProps) {
                 rel="noopener noreferrer"
               />
 
-              {/* Öğrenci Yemek */}
-              <MetroTile
-                title="Öğrenci Yemek Listesi"
-                subtitle="SDÜ kampüs yemekhanesi"
-                icon={<Utensils size={38} />}
-                color="tile-edu-utility"
-                size="medium"
-                href="/ogrenci-yemek/"
-                onClick={() => onNavigate('ogrenci-yemek')}
-              />
-
               {/* Ders Programları */}
               <MetroTile
                 title="Patoloji Ders Programları"
@@ -311,6 +300,17 @@ export function Home({ onNavigate }: HomeProps) {
                 onClick={() => onNavigate('hastane-yemek')}
               />
 
+              {/* Diş Personel Yemekhanesi */}
+              <MetroTile
+                title="Diş Yemekhanesi"
+                subtitle="Diş personel günlük menüsü"
+                icon={<Utensils size={38} />}
+                color="tile-patient-utility"
+                size="medium"
+                href="/ogrenci-yemek/"
+                onClick={() => onNavigate('ogrenci-yemek')}
+              />
+
               {/* Hava Durumu */}
               <div className={`home-weather-tile home-weather-${weather.variant}`}
                 role="button" tabIndex={0}
@@ -350,7 +350,7 @@ export function Home({ onNavigate }: HomeProps) {
                 </span>
                 <span>
                   <span className="block text-lg font-bold leading-snug">Öğrenci Kaynakları</span>
-                  <span className="mt-1 block text-sm text-white/90">Ders notları, programlar ve yemek listesi</span>
+                  <span className="mt-1 block text-sm text-white/90">Ders notları ve programlar</span>
                 </span>
               </summary>
               <div className="border-t border-indigo-100 bg-white p-3">

@@ -601,14 +601,15 @@ export function HastaneYemek() {
           </div>
           <StudentLunchMenu />
 
-          <div className="flex justify-center mt-6">
+          <div className="flex flex-wrap gap-3 justify-center mt-6">
             <button
-              onClick={() => window.location.href = '/ogrenci-yemek'}
+              onClick={() => window.location.href = '/universite-yemek'}
               className="group flex items-center gap-2 px-6 py-3 bg-white border-2 border-[#16A085] text-[#16A085] rounded-2xl font-black hover:bg-[#16A085] hover:text-white transition-all shadow-sm"
             >
               <span>Tüm Öğrenci Menüleri</span>
               <ExternalLink size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </button>
+            <a href="/ogrenci-yemek/" className="flex items-center gap-2 px-6 py-3 bg-white border-2 border-[#16A085] text-[#16A085] rounded-2xl font-black hover:bg-[#16A085] hover:text-white transition-all shadow-sm">Diş Personel Yemekhanesi <ExternalLink size={18} /></a>
           </div>
         </div>
 
