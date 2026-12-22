@@ -67,3 +67,50 @@
 .dental-date svg{flex-shrink:0;color:#e2f5e8}
 .dental-list-icon{display:inline-block;margin-right:7px;font-size:17px;vertical-align:-1px;line-height:1}
 @media(max-width:520px){.dental-date{font-size:18px;padding:10px 11px;gap:7px}.dental-date svg{width:20px;height:20px}.dental-list-icon{font-size:15px;margin-right:5px}}
+
+/* A paper invitation for today's lunch, without changing the rest of the page. */
+.dental-today{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(26px,4.4vw,43px);
+  border:1px solid #d6bd88;border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fffefa 0%,transparent 62%),
+    radial-gradient(ellipse at 5% 93%,#ebdfc66e 0%,transparent 39%),
+    radial-gradient(ellipse at 96% 92%,#e8d5ae55 0%,transparent 40%),
+    linear-gradient(135deg,#fffdf7 0%,#fbf5e8 100%);
+  box-shadow:0 10px 27px #64492116,inset 0 0 25px #fffdf79c;
+}
+.dental-today::before{
+  content:"";position:absolute;inset:9px;z-index:-1;pointer-events:none;
+  border:1px solid #c6a66b8c;border-radius:15px;
+  box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 4px #d7c29a55;
+}
+.dental-today::after{
+  content:"";position:absolute;inset:13px;z-index:-1;pointer-events:none;border-radius:12px;
+  background:
+    radial-gradient(circle at 0 0,transparent 12px,#c1a06a9c 13px 14px,transparent 15px 22px,#c1a06a70 23px 24px,transparent 25px) top left/41px 41px no-repeat,
+    radial-gradient(circle at 100% 0,transparent 12px,#c1a06a9c 13px 14px,transparent 15px 22px,#c1a06a70 23px 24px,transparent 25px) top right/41px 41px no-repeat,
+    radial-gradient(circle at 0 100%,transparent 12px,#c1a06a9c 13px 14px,transparent 15px 22px,#c1a06a70 23px 24px,transparent 25px) bottom left/41px 41px no-repeat,
+    radial-gradient(circle at 100% 100%,transparent 12px,#c1a06a9c 13px 14px,transparent 15px 22px,#c1a06a70 23px 24px,transparent 25px) bottom right/41px 41px no-repeat;
+}
+.dental-today .dental-section-head{position:relative;justify-content:center;text-align:center;margin:0 0 23px;min-height:50px}
+.dental-today .dental-section-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(29px,4.4vw,43px);line-height:1.18;color:#284e43;font-style:italic;letter-spacing:-.035em}
+.dental-today .dental-section-head h2::after{content:"";display:block;margin:13px auto 0;width:126px;height:2px;background:linear-gradient(90deg,transparent,#c9ac77 33%,#ab8546 50%,#c9ac77 67%,transparent)}
+.dental-today .dental-tag{position:absolute;right:0;top:5px;background:#eaf0dc;border:1px solid #d2dcb5;color:#43714e}
+.dental-today .dental-food-grid{gap:12px}
+.dental-today .dental-food{background:#ffffffaa;border:1px solid #e4d5b6;border-radius:12px;box-shadow:0 2px 7px #76582709;min-height:89px}
+.dental-today .dental-food-icon{background:#fffefa;border:1px solid #e6d7b5;border-radius:50%;box-shadow:0 2px 7px #80632d10}
+.dental-today .dental-food h3{color:#28463a}
+.dental-today .dental-empty{background:#ffffffa0;border:1px solid #e4d5b6}
+@media(max-width:640px){
+  .dental-today .dental-section-head{flex-wrap:wrap;gap:10px;margin-bottom:17px}
+  .dental-today .dental-section-head>div{flex-basis:100%}
+  .dental-today .dental-tag{position:static}
+}
+@media(max-width:520px){
+  .dental-today{padding:24px 20px 23px;border-radius:19px}
+  .dental-today::before{inset:7px;border-radius:13px}
+  .dental-today::after{inset:11px}
+  .dental-today .dental-food{min-height:66px}
+  .dental-today .dental-food-grid{gap:9px}
+}
