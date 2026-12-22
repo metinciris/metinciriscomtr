@@ -159,7 +159,7 @@ function DailyRating({ date, config, onSent }: { date: string; config: VoteConfi
 function PastDayRating({ vote, loaded, unavailable }: { vote?: DentalVoteDay; loaded: boolean; unavailable: boolean }) {
   if (!loaded) return <div className="dental-history-rating dental-history-wait">{unavailable ? 'Puan alınamadı' : 'Puan yükleniyor…'}</div>;
   const average = vote ? vote.sum / vote.count : 0;
-  const label = vote ? scoreFormat.format(average) + ' / 5 · ' + countFormat.format(vote.count) + ' oy' : 'Henüz oy yok';
+  const label = vote ? scoreFormat.format(average) + ' / 5 · ' + countFormat.format(vote.count) + ' oy' : 'Oy verilmedi';
   return <div className="dental-history-rating" aria-label={label}>
     <div className="dental-history-stars" aria-hidden="true">
       {[0, 1, 2, 3, 4].map(i => <span className="dental-history-star" key={i}>
@@ -167,7 +167,7 @@ function PastDayRating({ vote, loaded, unavailable }: { vote?: DentalVoteDay; lo
         <span className="dental-history-star-fill" style={{ width: Math.min(100, Math.max(0, (average - i) * 100)) + '%' }}><Star size={19} strokeWidth={1.65} fill="currentColor" /></span>
       </span>)}
     </div>
-    <span className="dental-history-score">{vote ? <><strong>{scoreFormat.format(average)}</strong><span> / 5 · {countFormat.format(vote.count)} oy</span></> : 'Henüz oy yok'}</span>
+    <span className="dental-history-score">{vote ? <><strong>{scoreFormat.format(average)}</strong><span> / 5 · {countFormat.format(vote.count)} oy</span></> : 'Oy verilmedi'}</span>
   </div>;
 }
 
