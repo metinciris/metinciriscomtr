@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { calculateDentalVoteStats, parseDentalVoteSummary } from '../components/dentalMealStats';
+import type { DentalVoteDay } from '../components/dentalMealStats';
 import { CalendarDays, ExternalLink, Star, Utensils, Coffee, Check, ChevronDown } from 'lucide-react';
 import { PageContainer } from '../components/PageContainer';
 import './DisYemek.css';
@@ -25,7 +28,70 @@ const savedVote = (date: string): number => {
 };
 const validConfig = (config: VoteConfig | null): config is VoteConfig => Boolean(config && /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+$/.test(config.formUrl) && /^entry\.\d+$/.test(config.dateField) && /^entry\.\d+$/.test(config.scoreField));
 
-function DailyRating({ date, config }: { date: string; config: VoteConfig | null }) {
+const STATS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRVYwvb-7mW6evSnnBlRDvMeyvkN8CQ-Au4xg0-Pzqo0KNOW8nB9VBHaszSF6-XOIbUu13f6W9O3BYq/pub?gid=20261222&single=true&output=csv';
+const scoreFormat = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const countFormat = new Intl.NumberFormat('tr-TR');
+
+function FlyingStars({ burst }: { burst: number }) {
+  if (!burst) return null;
+  return <div key={burst} className="dental-star-flight" aria-hidden="true">
+    {Array.from({ length: 26 }, (_, i) => {
+      const angle = (i / 26) * Math.PI * 2;
+      const radius = 65 + (i % 5) * 17;
+      const style = {
+        '--dx': Math.round(Math.cos(angle) * radius) + 'px',
+        '--dy': Math.round(Math.sin(angle) * radius - 20) + 'px',
+        '--spin': (i % 2 ? 1 : -1) * (180 + i * 11) + 'deg',
+        '--delay': (i % 5) * 28 + 'ms',
+        color: ['#eab308', '#fbbf24', '#f59e0b', '#e87932', '#ffe27f'][i % 5],
+        fontSize: (15 + i % 4 * 5) + 'px',
+      } as CSSProperties;
+      return <span key={i} style={style}>★</span>;
+    })}
+  </div>;
+}
+
+function VoteSummary({ date, refreshKey }: { date: string; refreshKey: number }) {
+  const [days, setDays] = useState<DentalVoteDay[] | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await fetch(STATS_URL + '&_=' + Date.now(), { cache: 'no-store', signal: controller.signal, credentials: 'omit' });
+        if (!response.ok) throw new Error('Puanlar alınamadı.');
+        const result = parseDentalVoteSummary(await response.text());
+        if (active) { setDays(result); setUnavailable(false); }
+      } catch {
+        if (active && !controller.signal.aborted) setUnavailable(true);
+      }
+    };
+    void refresh();
+    // Google Sheets publishes the aggregate automatically; allow for its publication delay.
+    const quickRefresh = window.setTimeout(() => void refresh(), 8000);
+    const timer = window.setInterval(() => void refresh(), 30_000);
+    return () => { active = false; controller.abort(); window.clearTimeout(quickRefresh); window.clearInterval(timer); };
+  }, [date, refreshKey]);
+  const stats = days ? calculateDentalVoteStats(days, date) : null;
+  const metrics = [
+    { label: 'Günün ortalaması', average: stats?.todayAverage, count: stats?.todayCount },
+    { label: 'Genel ortalama', average: stats?.totalAverage, count: stats?.totalCount },
+  ];
+  return (
+    <section className="dental-summary" aria-label="Yemek değerlendirme sonuçları" aria-live="polite">
+      {metrics.map(metric => (
+        <div className="dental-summary-card" key={metric.label}>
+          <div className="dental-summary-icon"><Star fill="currentColor" size={22} aria-hidden="true" /></div>
+          <div className="dental-summary-value"><h3>{metric.label}</h3><div><strong>{metric.average == null ? '—' : scoreFormat.format(metric.average)}</strong><span> / 5</span></div><p>{metric.count == null ? (unavailable ? 'Sonuçlar alınamadı' : 'Oylar yükleniyor…') : countFormat.format(metric.count) + ' oy'}</p></div>
+        </div>
+      ))}
+      {unavailable && days && <p className="dental-summary-note">Son doğrulanmış oylar gösteriliyor.</p>}
+    </section>
+  );
+}
+
+function DailyRating({ date, config, onSent }: { date: string; config: VoteConfig | null; onSent: () => void }) {
   const [score, setScore] = useState(() => savedVote(date));
   const [hover, setHover] = useState(0);
   const [sending, setSending] = useState(false);
@@ -55,6 +121,7 @@ function DailyRating({ date, config }: { date: string; config: VoteConfig | null
       setSharedSent(true);
       try { localStorage.setItem(voteKey(date) + ':shared', 'yes'); } catch { /* device storage may be unavailable */ }
       setMessage('Oy isteği gönderildi. Teşekkürler!');
+      onSent();
     } catch {
       setFailed(true);
       setMessage('Oy isteği gönderilemedi. Tekrar deneyebilir veya formu açabilirsiniz.');
@@ -74,7 +141,7 @@ function DailyRating({ date, config }: { date: string; config: VoteConfig | null
             </button>
           ))}
         </div>
-        {burst > 0 && <div key={burst} className="dental-sparkles" aria-hidden="true">{['✦', '✧', '✦', '✧', '✦'].map((s, i) => <span key={i}>{s}</span>)}</div>}
+        <FlyingStars burst={burst} />
         <p className="dental-rating-reaction" aria-live="polite">{hover || score ? REACTIONS[(hover || score) - 1] : 'Yıldızlara dokunun'}</p>
         {message && <p className="dental-vote-message" role="status">{message}</p>}
         {failed && config && shared && <a className="dental-form-fallback" href={config.formUrl + '/viewform?' + new URLSearchParams({ usp: 'pp_url', [config.dateField]: date, [config.scoreField]: String(score) })} target="_blank" rel="noopener noreferrer">Oylama formunu aç <ExternalLink size={13} /></a>}
@@ -88,6 +155,7 @@ export function DisYemek() {
   const [today, setToday] = useState(isoToday);
   const [data, setData] = useState<MenuData | null>(null);
   const [config, setConfig] = useState<VoteConfig | null>(null);
+  const [voteRefresh, setVoteRefresh] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     const controller = new AbortController();
@@ -107,7 +175,8 @@ export function DisYemek() {
   const menu = data?.days.find(d => d.date === today);
   const currentMonth = today.slice(0, 7);
   const isCurrent = data?.month === currentMonth;
-  const nextMenu = isCurrent ? data?.days.find(d => d.date > today) : undefined;
+  const upcoming = data?.days.filter(d => d.date > today) ?? [];
+  const nextMenu = isCurrent ? upcoming[0] : undefined;
   return (
     <PageContainer className="dental-page-container">
       <div className="dental-page">
@@ -134,15 +203,16 @@ export function DisYemek() {
             ))}</div>
           ) : <div className="dental-empty"><Coffee size={30} /><div><strong>{status === 'error' ? 'Yemek listesi bağlantısı şu anda yüklenemedi.' : !isCurrent ? 'Bu ayın menüsü henüz güncellenmedi.' : 'Bugün için yayımlanmış menü bulunmuyor.'}</strong><p>{nextMenu ? 'Sıradaki menü: ' + dateLabel(nextMenu.date) : 'Güncel liste için resmî kaynağa göz atabilirsiniz.'}</p><a href={SOURCE} target="_blank" rel="noopener noreferrer">Resmî yemek listesi <ExternalLink size={13} /></a></div></div>}
         </section>
-        {menu && <DailyRating key={today} date={today} config={config} />}
+        {menu && <DailyRating key={today} date={today} config={config} onSent={() => setVoteRefresh(n => n + 1)} />}
+        <VoteSummary date={today} refreshKey={voteRefresh} />
         {data && <section className="dental-month" aria-labelledby="dental-month-title">
-          <div className="dental-section-head"><div><h2 id="dental-month-title">{monthLabel(data.month)}</h2></div><CalendarDays size={28} /></div>
+          <div className="dental-section-head"><div><h2 id="dental-month-title">Sonraki menüler</h2><p className="dental-month-caption">{monthLabel(data.month)}</p></div><CalendarDays size={28} /></div>
           {!isCurrent && <p className="dental-outdated">Son doğrulanmış ay gösteriliyor. Yeni ayın menüsü henüz yayımlanmadı veya aktarılmadı.</p>}
           <div className="dental-month-list">
-            {data.days.map(day => <div className={'dental-menu-row' + (day.date === today ? ' is-today' : '')} key={day.date}>
+            {upcoming.length === 0 && <p className="dental-empty">Bu listede sonraki günler için yayımlanmış menü bulunmuyor.</p>}
+            {upcoming.map(day => <div className="dental-menu-row" key={day.date}>
               <div className="dental-menu-date"><b>{day.date.slice(-2)}</b><span>{new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: ZONE }).format(new Date(day.date + 'T12:00:00+03:00'))}</span></div>
               <div className="dental-menu-items"><strong>{day.items[1] || day.items[0]}</strong><p>{day.items.filter((_, i) => i !== 1).join(' · ')}</p></div>
-              {day.date === today && <span className="dental-today-label">Bugün</span>}
             </div>)}
           </div>
           <details className="dental-source"><summary>Resmî menü görseli <ChevronDown size={17} /></summary><a href={data.image} target="_blank" rel="noopener noreferrer"><img src={data.image} loading="lazy" alt={monthLabel(data.month) + ' resmî yemek listesi'} /></a><p>Kaynak: <a href={SOURCE} target="_blank" rel="noopener noreferrer">SDÜ Ağız ve Diş Sağlığı Hastanesi <ExternalLink size={13} /></a> · Kontrol: {dateLabel(data.checkedAt)}</p></details>

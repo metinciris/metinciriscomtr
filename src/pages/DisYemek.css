@@ -25,3 +25,13 @@
 @media(prefers-reduced-motion:reduce){.dental-page *,.dental-page *:before,.dental-page *:after{animation:none!important;transition:none!important}.dental-sparkles{display:none}}
 
 .dental-form-fallback{display:inline-flex;align-items:center;gap:4px;color:#76551b;font-size:12px;text-decoration:underline;margin-top:6px}
+
+.dental-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.dental-summary-card{background:#fff;border:1px solid var(--dental-line);border-radius:17px;padding:17px 19px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 18px #143c2a0a}
+.dental-summary-icon{flex:0 0 44px;height:44px;border-radius:14px;background:#fff3cf;display:grid;place-items:center;color:#d3a32a}
+.dental-summary-value h3{margin:0 0 5px;font-size:13px;font-weight:750;color:var(--dental-muted)}.dental-summary-value strong{font-size:clamp(25px,4vw,32px);line-height:1;color:var(--dental-ink);font-weight:850;letter-spacing:-.03em}.dental-summary-value span{font-size:13px;color:var(--dental-muted);font-weight:700}.dental-summary-value p{margin:5px 0 0;font-size:12px;color:var(--dental-muted)}.dental-summary-note{grid-column:1 / -1;margin:0 2px;font-size:12px;color:var(--dental-muted)}
+.dental-star-flight{position:absolute;left:50%;top:25px;width:0;height:0;pointer-events:none;z-index:5;overflow:visible}.dental-star-flight span{position:absolute;top:0;left:0;transform-origin:center;opacity:0;line-height:1;filter:drop-shadow(0 1px 2px #af791c50);animation:dental-star-launch 1.15s cubic-bezier(.14,.71,.23,1) var(--delay) both}
+@keyframes dental-star-launch{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.35)}}
+.dental-month-caption{margin:5px 0 0;color:var(--dental-muted);font-size:13px}
+@media(max-width:520px){.dental-summary{gap:7px}.dental-summary-card{padding:12px 9px;gap:8px;align-items:flex-start}.dental-summary-icon{flex:0 0 28px;height:28px;border-radius:9px}.dental-summary-icon svg{width:16px;height:16px}.dental-summary-value h3{font-size:12px}.dental-summary-value strong{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.dental-star-flight{display:none}}
