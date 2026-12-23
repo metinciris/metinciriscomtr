@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageContainer } from '../components/PageContainer';
-import { ExternalLink, Send, Globe, Calendar, BookOpen, GraduationCap, FileText } from 'lucide-react';
+import { ExternalLink, MessageCircle, Send, Globe, Calendar, BookOpen, GraduationCap, FileText } from 'lucide-react';
 import { RelatedPages } from '../components/RelatedPages';
 
 interface TelegramChannel {
@@ -56,7 +56,7 @@ const telegramChannels: TelegramChannel[] = [
     },
     {
         name: 'Konsensüs Takip',
-        description: 'Patoloji konsensus toplantılarını 15 dakika önce bildirim olarak gönderir. konsensus.bolt.host sitesinden bildirim göndermektedir.',
+        description: 'Telegram’da patoloji konsensüs toplantılarından 15 dakika önce hatırlatma alabilirsiniz.',
         url: 'https://t.me/konsensustakip',
         emoji: '📅'
     }
@@ -182,7 +182,7 @@ export function PatolojiMakaleTakip() {
                         <div className="p-2.5 bg-[#0088cc] rounded-xl">
                             <Send size={24} className="text-white" />
                         </div>
-                        <h2 className="text-2xl font-bold text-slate-800">Telegram Kanallarımız</h2>
+                        <h2 className="text-2xl font-bold text-slate-800">Telegram ve WhatsApp Kanallarımız</h2>
                     </div>
                     <p className="text-slate-600 text-sm md:text-base ml-1 leading-relaxed">
                         PubMed&apos;e düştüğü gün öğle saatinde bildirim. Başlık, dergi, yazarlar ve PubMed bağlantısı API ile sağlanır.
@@ -227,6 +227,18 @@ export function PatolojiMakaleTakip() {
                             </div>
                         </a>
                     ))}
+                    <a href="https://whatsapp.com/channel/0029VbEq1Gy2Jl8BtDSA1N0Z"
+                        target="_blank" rel="noopener noreferrer"
+                        className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50 p-6 shadow-lg transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-emerald-700">
+                        <div className="mb-3 flex flex-wrap items-center gap-2">
+                            <MessageCircle size={22} className="text-emerald-700" />
+                            <h3 className="font-semibold text-slate-800">WhatsApp · Konsensüs Takip</h3>
+                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-900">Beta</span>
+                        </div>
+                        <p className="text-sm text-slate-700">Toplantıdan 15 dakika önce hatırlatma, katılım bilgileri ve varsa afiş paylaşılır.</p>
+                        <p className="mt-2 mb-4 text-sm text-slate-600">Bağlantı kesilirse bazı duyurular ulaşmayabilir. Toplantıları Telegram’dan da takip edebilirsiniz.</p>
+                        <span className="mt-auto flex items-center gap-2 text-sm font-semibold text-emerald-800">WhatsApp kanalına git <ExternalLink size={15} /></span>
+                    </a>
                 </div>
             </section>
 
