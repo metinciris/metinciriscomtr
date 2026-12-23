@@ -57,7 +57,7 @@ export const MAKALE_SUBTITLES = [
 ];
 
 export const GALERI_SUBTITLES = [
-  'Dijital patoloji slaytları',
+  'Dijital preparatlar ve vaka turu',
   'Histopatoloji vaka arşivi',
   'Yüksek çözünürlüklü lamlar',
   'İnteraktif doku inceleme',

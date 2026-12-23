@@ -52,3 +52,16 @@
 .kurul-quiz-secondary{background:#fff;border:1px solid #176a58;color:#176a58}
 .kurul-quiz-secondary:not(:disabled):hover{background:#e7f4ee;color:#105646}
 .kurul-quiz-retry-label{margin:12px 0 0;color:#6d5424;font-size:12px;font-weight:750}
+
+/* Visual diagnosis questions use the real local histology image; the full
+ * virtual slide link is part of the feedback, never the question prompt. */
+.kurul-quiz-figure{max-width:650px;margin:0 auto 16px;text-align:center}
+.kurul-quiz-image-link{display:block;position:relative;isolation:isolate;border:1px solid #cdded7;border-radius:13px;overflow:hidden;background:#eff4f1;line-height:0;cursor:zoom-in}
+.kurul-quiz-image-link img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#eff4f1}
+.kurul-quiz-image-zoom{position:absolute;right:9px;bottom:9px;display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #d9e9e2;border-radius:9px;background:#fff;color:#254d42;line-height:1.25;font-size:12px;font-weight:800;box-shadow:0 3px 8px #274d3d2b}
+.kurul-quiz-figure figcaption{font-size:12px;color:#55746b;margin:7px 0 0;line-height:1.4}
+.kurul-quiz-image-link:focus-visible,.kurul-quiz-slide-link:focus-visible{outline:3px solid #0e8570;outline-offset:3px}
+.kurul-quiz-image-error{padding:12px;border:1px solid #ecd5ae;color:#765318;background:#fff8e9;border-radius:10px;font-size:14px;line-height:1.5}
+.kurul-quiz-image-error a{text-decoration:underline}
+.kurul-quiz-slide-link{display:flex;width:fit-content;min-height:44px;align-items:center;gap:7px;color:inherit;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin:0 0 7px}
+@media(max-width:480px){.kurul-quiz-image-zoom{right:6px;bottom:6px;padding:6px 8px}.kurul-quiz-image-link img{max-height:340px}}

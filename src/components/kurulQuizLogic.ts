@@ -1,8 +1,10 @@
 export type QuizOption = { id: string; text: string };
 export type QuizPair = { left: string; right: string };
+export type QuizImage = { src: string; alt: string; slideUrl: string };
 type QuizBase = { id: string; prompt: string; explanation: string };
 export type QuizQuestion = QuizBase & (
-  | { type: 'mcq' | 'tf'; options: QuizOption[]; correct: string }
+  | { type: 'mcq'; options: QuizOption[]; correct: string; image?: QuizImage }
+  | { type: 'tf'; options: QuizOption[]; correct: string }
   | { type: 'matching'; pairs: QuizPair[] }
 );
 export type QuizAnswer = { kind: 'choice'; id: string } | { kind: 'matching'; byLeft: Record<number, string> };
@@ -23,16 +25,27 @@ export function buildQuiz(bank: readonly QuizQuestion[], count = 10, rng: () => 
   const shuffled = shuffle(unique, rng);
   const types = new Set(shuffled.map(question => question.type));
   let selection = shuffled.slice(0, limit);
-  if (limit >= types.size && limit < unique.length) {
-    // Reserve one question of each form, then draw remaining questions at random.
+  if (limit > 0 && limit < unique.length) {
+    // A visual item occupies the MCQ reservation, not an additional slot.
+    // Reserve the other forms whenever the count can fit every type.
+    const required: QuizQuestion[] = [];
     const selectedTypes = new Set<QuizQuestion['type']>();
-    const required = shuffled.filter(question => {
-      if (selectedTypes.has(question.type)) return false;
-      selectedTypes.add(question.type);
-      return true;
-    });
-    const requiredIds = new Set(required.map(question => question.id));
-    selection = shuffle([...required, ...shuffled.filter(question => !requiredIds.has(question.id)).slice(0, limit - required.length)], rng);
+    const visual = shuffled.find(question => question.type === 'mcq' && question.image);
+    if (visual) {
+      required.push(visual);
+      selectedTypes.add(visual.type);
+    }
+    if (limit >= types.size) {
+      for (const question of shuffled) {
+        if (selectedTypes.has(question.type)) continue;
+        selectedTypes.add(question.type);
+        required.push(question);
+      }
+    }
+    if (required.length) {
+      const requiredIds = new Set(required.map(question => question.id));
+      selection = shuffle([...required, ...shuffled.filter(question => !requiredIds.has(question.id)).slice(0, limit - required.length)], rng);
+    }
   }
   return selection.map(question => ({
     question,

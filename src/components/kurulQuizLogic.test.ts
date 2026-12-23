@@ -73,3 +73,38 @@ describe('mixed Kurul practice and wrong-answer repeat', () => {
     expect(buildWrongRetry(buildQuiz([choice,matching],2),[])).toEqual([]);
   });
 });
+
+describe('visual diagnosis selection', () => {
+  const visual: QuizQuestion = {...choice,id:'visual',type:'mcq',image:{src:'/kurul-gorsel/001-field.webp',alt:'H&E kesiti',slideUrl:'https://patolojipratik.github.io/gallery-001/'}};
+  const tf: QuizQuestion = {id:'tf',type:'tf',prompt:'TF',explanation:'Explanation',options:[{id:'d',text:'Doğru'},{id:'y',text:'Yanlış'}],correct:'d'};
+  const bank = [...Array.from({length:15},(_,i)=>({...choice,id:'text-'+i})),tf,matching,visual];
+  it('reserves at least one visual MCQ alongside true/false and matching, without adding a slot', () => {
+    for (const rng of [()=>0,()=>.999,Math.random]) {
+      const round=buildQuiz(bank,10,rng);
+      expect(round).toHaveLength(10);
+      expect(new Set(round.map(q=>q.question.id)).size).toBe(10);
+      expect(round.some(q=>q.question.type==='mcq' && !!q.question.image)).toBe(true);
+      expect(new Set(round.map(q=>q.question.type))).toEqual(new Set(['mcq','tf','matching']));
+    }
+    expect(buildQuiz(bank,1,()=>.999)[0].question.id).toBe('visual');
+    expect(buildQuiz(bank,0,()=>.999)).toEqual([]);
+  });
+  it('reserves a visual from each eligible Kurul within the four-question mixed quota', () => {
+    const banks=Object.fromEntries(MIXED_KURUL_KEYS.map(key=>[key,bank.map(q=>({...q,id:key+'-'+q.id}))]));
+    const mixed=buildMixedQuiz(banks,()=>.999);
+    expect(mixed).toHaveLength(20);
+    expect(new Set(mixed.map(q=>q.question.id)).size).toBe(20);
+    for(const key of MIXED_KURUL_KEYS){
+      const group=mixed.filter(q=>q.question.id.startsWith(key+'-'));
+      expect(group).toHaveLength(4);
+      expect(group.some(q=>q.question.type==='mcq' && !!q.question.image)).toBe(true);
+      expect(new Set(group.map(q=>q.question.type))).toEqual(new Set(['mcq','tf','matching']));
+    }
+  });
+  it('does not introduce a correctly answered visual into a text-only wrong retry', () => {
+    const round=buildQuiz([choice,visual,matching],3,()=>.999);
+    const retry=buildWrongRetry(round,round.map(q=>q.question.id==='visual'),()=>0);
+    expect(new Set(retry.map(q=>q.question.id))).toEqual(new Set(['c','m']));
+    expect(retry.every(q=>q.question.type!=='mcq' || !q.question.image)).toBe(true);
+  });
+});

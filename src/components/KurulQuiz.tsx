@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { BookOpenCheck, ChevronDown, CheckCircle2, XCircle, RotateCcw } from 'lucide-react';
+import { BookOpenCheck, ChevronDown, CheckCircle2, XCircle, RotateCcw, ExternalLink, ZoomIn } from 'lucide-react';
 import type { QuizAnswer, QuizQuestion, QuizRoundQuestion, MixedKurulBanks } from './kurulQuizLogic';
 import { buildQuiz, buildMixedQuiz, buildWrongRetry, canBuildMixedQuiz, MIXED_KURUL_KEYS, MIXED_QUESTIONS_PER_KURUL, isAnswerComplete, isAnswerCorrect } from './kurulQuizLogic';
 import './KurulQuiz.css';
@@ -38,6 +38,8 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
   const { question } = round;
   const [answer, setAnswer] = useState<QuizAnswer>(() => makeInitialAnswer(question));
   const [submitted, setSubmitted] = useState(false);
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+  const questionImage = question.type === 'mcq' ? question.image : undefined;
   const checked = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { focusVisibleHeading(heading.current); }, []);
@@ -55,7 +57,7 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
       ? { kind: 'matching', byLeft: { ...previous.byLeft, [pairIndex]: value } }
       : previous);
   };
-  const currentType = question.type === 'matching' ? 'Eşleştirme' : question.type === 'tf' ? 'Doğru / yanlış' : 'Çoktan seçmeli';
+  const currentType = question.type === 'matching' ? 'Eşleştirme' : question.type === 'tf' ? 'Doğru / yanlış' : questionImage ? 'Görsel tanı' : 'Çoktan seçmeli';
   return <div className="kurul-quiz-active">
     <div className="kurul-quiz-progressline">
       <span>Soru {index + 1} / {total}</span><span>{currentType}</span>
@@ -65,6 +67,13 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
       <span style={{ width: 100 * (index + (submitted ? 1 : 0)) / total + '%' }} />
     </div>
     <h3 ref={heading} tabIndex={-1} className="kurul-quiz-question">{question.prompt}</h3>
+    {questionImage && <figure className="kurul-quiz-figure">
+      {!imageUnavailable ? <a className="kurul-quiz-image-link" href={questionImage.src} target="_blank" rel="noopener noreferrer" aria-label={questionImage.alt + ' – yeni sekmede büyüt'}>
+        <img src={questionImage.src} alt={questionImage.alt} decoding="async" onError={() => setImageUnavailable(true)} />
+        <span className="kurul-quiz-image-zoom"><ZoomIn size={19} aria-hidden="true" /> Büyüt</span>
+      </a> : <div className="kurul-quiz-image-error" role="status">Kesit görüntüsü şu anda yüklenemedi. <a href={questionImage.src} target="_blank" rel="noopener noreferrer">Görseli açmayı deneyin.</a></div>}
+      {!imageUnavailable && <figcaption>Görüntüyü büyütmek için dokunun veya tıklayın.</figcaption>}
+    </figure>}
     {question.type === 'matching' ? <div className="kurul-quiz-pairs">
       <p className="kurul-quiz-hint">Her satır için doğru karşılığı seçin. Her karşılık bir kez kullanılabilir.</p>
       {question.pairs.map((pair, i) => {
@@ -100,6 +109,7 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
           {question.type === 'matching' ? <ul>{question.pairs.map((pair, i) => <li key={i}>{pair.left} → {pair.right}</li>)}</ul> :
             <p><b>Doğru cevap:</b> {question.options.find(option => option.id === question.correct)?.text}</p>}
           <p>{question.explanation}</p>
+          {questionImage && <a className="kurul-quiz-slide-link" href={questionImage.slideUrl} target="_blank" rel="noopener noreferrer">Sanal preparatı aç <ExternalLink size={15} aria-hidden="true" /></a>}
           <button type="button" className="kurul-quiz-primary" onClick={onNext}>{index + 1 === total ? 'Sonucumu gör' : 'Sonraki soru'}</button>
         </div>}
     </div>

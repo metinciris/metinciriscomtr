@@ -484,6 +484,76 @@
         }
       ],
       "explanation": "Adaptasyon, hücrenin çevresel değişikliklere uyumunu gösterir; bir dokuda birden fazla mekanizma eş zamanlı bulunabilir."
+    },
+    {
+      "id": "k2-g01",
+      "type": "mcq",
+      "topic": "Hemodinamik bozukluklar",
+      "prompt": "Hemoroid eksizyonuna ait bu kesitte, geniş damar boşluklarını dolduran yoğun kırmızı-pembe kitleler hangi dolaşım bozukluğunu destekler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Venöz tromboz"
+        },
+        {
+          "id": "b",
+          "text": "Arteriyoler hiyalinizasyon"
+        },
+        {
+          "id": "c",
+          "text": "Lenfanjiektazi"
+        },
+        {
+          "id": "d",
+          "text": "Kapiller hiperemi"
+        },
+        {
+          "id": "e",
+          "text": "Damar dışı hematom"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Damar duvarıyla ilişkili, lümeni dolduran eritrosit ve fibrinden zengin kitleler trombüs ile uyumludur. Trombüs damar içinde oluşur; damar dışı kan birikimi hematomdur.",
+      "image": {
+        "src": "/kurul-gorsel/030-field-a.webp",
+        "alt": "Damar lümenlerini ve çevre bağ dokusunu gösteren H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-030/"
+      }
+    },
+    {
+      "id": "k2-g02",
+      "type": "mcq",
+      "topic": "Hücresel adaptasyon",
+      "prompt": "Çizgili kas kesitinde bazı kas demetlerinin inceldiği, çevrede yağ ve bağ dokusunun belirginleştiği görülüyor. Baskın hücresel adaptasyon hangisidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hipertrofi"
+        },
+        {
+          "id": "b",
+          "text": "Hiperplazi"
+        },
+        {
+          "id": "c",
+          "text": "Atrofi"
+        },
+        {
+          "id": "d",
+          "text": "Metaplazi"
+        },
+        {
+          "id": "e",
+          "text": "Displazi"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Atrofik kas lifleri küçülür; kronik durumlarda interstisyel yağ ve bağ dokusu göreceli olarak artabilir. Görüntü, atrofinin nedenini tek başına göstermez.",
+      "image": {
+        "src": "/kurul-gorsel/034-field-b.webp",
+        "alt": "Çizgili kas demetleri ve çevre bağ dokusunun H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-034/"
+      }
     }
   ],
   "3": [
@@ -963,6 +1033,76 @@
         }
       ],
       "explanation": "Kardiyomiyopatiler farklı morfolojik ve işlevsel örüntüler gösterir. Her tipin birçok nedeni ve klinik varyantı olabilir."
+    },
+    {
+      "id": "k3-g03",
+      "type": "mcq",
+      "topic": "Nazal kavite",
+      "prompt": "Nazal mukozaya ait polipoid lezyonda yüzey epitelinin hemen altındaki açık renkli gevşek stromayı hangi değişiklik en iyi açıklar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Koagülasyon nekrozu"
+        },
+        {
+          "id": "b",
+          "text": "Stromal ödem"
+        },
+        {
+          "id": "c",
+          "text": "Malign epitelyal invazyon"
+        },
+        {
+          "id": "d",
+          "text": "Kalsifikasyon"
+        },
+        {
+          "id": "e",
+          "text": "Sklerozan damar trombozu"
+        }
+      ],
+      "correct": "b",
+      "explanation": "İnflamatuvar nazal polipte yüzey altındaki stroma ödemle gevşek ve soluk görünür. İnverted papillomda temel ipucu stroma içine doğru endofitik epitel şeritleridir.",
+      "image": {
+        "src": "/kurul-gorsel/028-field-a.webp",
+        "alt": "Yüzey epiteli ve altındaki polipoid nazal mukoza; H&E.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-028/"
+      }
+    },
+    {
+      "id": "k3-g04",
+      "type": "mcq",
+      "topic": "Üst solunum yolu mukozası",
+      "prompt": "Uvula mukozasında yüzeyden dışarı uzanan, merkezinde bağ dokusu ve damarlar bulunan çok sayıda epitelyal çıkıntı izleniyor. Hangi benign epitelyal lezyonun mimarisiyle uyumludur?",
+      "options": [
+        {
+          "id": "a",
+          "text": "İnverted papillom"
+        },
+        {
+          "id": "b",
+          "text": "İnflamatuvar nazal polip"
+        },
+        {
+          "id": "c",
+          "text": "İnvaziv skuamöz hücreli karsinom"
+        },
+        {
+          "id": "d",
+          "text": "Skuamöz papillom"
+        },
+        {
+          "id": "e",
+          "text": "Skuamöz kistik inklüzyon"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Skuamöz papillomda olgun skuamöz epitel, ince fibrovasküler eksenleri örterek ekzofitik papiller yapılar oluşturur. Tanı için tüm lezyonda atipi ve invazyon da değerlendirilir.",
+      "image": {
+        "src": "/kurul-gorsel/053-field-a.webp",
+        "alt": "Mukozal yüzeyin dışa doğru uzanan dallı yapılarının H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-053/"
+      }
     }
   ],
   "4": [
@@ -1454,6 +1594,146 @@
         }
       ],
       "explanation": "Bu üç örnekte düşük büyütmede mimariyi, yüksek büyütmede hücre tiplerini ve inflamasyonun yerini değerlendirmek yararlıdır."
+    },
+    {
+      "id": "k4-g05",
+      "type": "mcq",
+      "topic": "Siroz",
+      "prompt": "Karaciğerin bu düşük büyütmeli alanında birbirine bağlanan fibröz bantların çevrelediği yuvarlak hepatosit alanları izleniyor. Bu yaygın mimari değişiklik en çok hangi tanıyı destekler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Basit steatoz"
+        },
+        {
+          "id": "b",
+          "text": "Akut hepatit"
+        },
+        {
+          "id": "c",
+          "text": "Siroz"
+        },
+        {
+          "id": "d",
+          "text": "Hepatik hemanjiyom"
+        },
+        {
+          "id": "e",
+          "text": "Normal lobüler mimari"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Fibröz septaların çevrelediği rejeneratif nodüller, normal karaciğer mimarisinin yeniden şekillenmesini gösterir. Sirozun temel morfolojik bulgusudur; yalnız yağlanma veya tek bir fibröz bant yeterli değildir.",
+      "image": {
+        "src": "/kurul-gorsel/035-field-12-1-2.webp",
+        "alt": "Karaciğerin düşük büyütmede görülen pembe-mor doku alanı; H&E.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-035/"
+      }
+    },
+    {
+      "id": "k4-g06",
+      "type": "mcq",
+      "topic": "Tükürük bezi",
+      "prompt": "Parotis kesitinde kistik boşlukları döşeyen koyu pembe epitel ile bunları çevreleyen yoğun koyu mor küçük hücreli stroma birlikte görülüyor. En uyumlu tanı hangisidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pleomorfik adenom"
+        },
+        {
+          "id": "b",
+          "text": "Mukoepidermoid karsinom"
+        },
+        {
+          "id": "c",
+          "text": "Adenoid kistik karsinom"
+        },
+        {
+          "id": "d",
+          "text": "Warthin tümörü"
+        },
+        {
+          "id": "e",
+          "text": "Onkositom"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Warthin tümörünün klasik örüntüsü papiller-kistik mimari, çift katlı onkositik epitel ve lenfoid stromadır. Kesitte kistik yapılar ve yoğun lenfoid bileşen belirgindir.",
+      "image": {
+        "src": "/kurul-gorsel/017-field-a.webp",
+        "alt": "Parotis lezyonunun kistik yapılar içeren H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-017/"
+      }
+    },
+    {
+      "id": "k4-g07",
+      "type": "mcq",
+      "topic": "Tükürük bezi",
+      "prompt": "Parotis tümöründe bez benzeri epitelyal yapılar ile soluk, değişken kıvamlı miksoid/kondroid stroma bir arada seçiliyor. Bu heterojen görünüm hangi tümörü destekler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pleomorfik adenom"
+        },
+        {
+          "id": "b",
+          "text": "Warthin tümörü"
+        },
+        {
+          "id": "c",
+          "text": "Onkositom"
+        },
+        {
+          "id": "d",
+          "text": "Asinik hücreli karsinom"
+        },
+        {
+          "id": "e",
+          "text": "Tükürük bezi duktal karsinomu"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Pleomorfik adenomda epitel ve miyoepitelyal hücreler değişken miktarda miksoid, kondroid veya hiyalinize matriks oluşturur. Görüntü farklı stromal ve epitelyal alanların komşuluğunu gösteriyor.",
+      "image": {
+        "src": "/kurul-gorsel/075-field-a.webp",
+        "alt": "Tükürük bezi tümöründe açık ve koyu boyanan doku alanlarının H&E kesiti.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-075/"
+      }
+    },
+    {
+      "id": "k4-g08",
+      "type": "mcq",
+      "topic": "Safra kesesi",
+      "prompt": "Safra kesesinin kalınlaşmış duvarında epitel ile döşeli düzgün boşluklar görülüyor. Bu derin epitel yapılarının kronik kolesistit bağlamındaki benign açıklaması hangisidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Safra kanalında hemoraji"
+        },
+        {
+          "id": "b",
+          "text": "Hepatik rejeneratif nodül"
+        },
+        {
+          "id": "c",
+          "text": "Rokitansky–Aschoff sinüsleri"
+        },
+        {
+          "id": "d",
+          "text": "İnvaziv karsinomun zorunlu bulgusu"
+        },
+        {
+          "id": "e",
+          "text": "Pankreatik asiner metaplazi"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Rokitansky–Aschoff sinüsleri mukozanın duvara derin uzantılarıdır. Duvar içindeki epitel, tek başına stromal invazyon kanıtı değildir; bezlerin şekli, düzeni ve stromal yanıt da incelenir.",
+      "image": {
+        "src": "/kurul-gorsel/018-field-a.webp",
+        "alt": "Safra kesesi duvarı ve farklı yönlerde kesilmiş epitel boşluklarının H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-018/"
+      }
     }
   ],
   "5": [
@@ -1958,6 +2238,111 @@
         }
       ],
       "explanation": "Endokrin tümörlerde hücresel köken, hormon üretimi ve morfoloji birbirinden ayrılmadan değerlendirilir."
+    },
+    {
+      "id": "k5-g09",
+      "type": "mcq",
+      "topic": "Tubulointerstisyel hastalıklar",
+      "prompt": "Böbrek kesitinde bazı tübüller genişlemiş, lümenlerinde homojen eozinofilik materyal birikmiş. Tübüllerin tiroid foliküllerine benzediği bu örüntüye ne ad verilir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kresent oluşumu"
+        },
+        {
+          "id": "b",
+          "text": "Sentrilobüler konjesyon"
+        },
+        {
+          "id": "c",
+          "text": "Granüler immün birikim"
+        },
+        {
+          "id": "d",
+          "text": "Nodüler glomerüloskleroz"
+        },
+        {
+          "id": "e",
+          "text": "Tübüler tiroidizasyon"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Tübüler atrofi ve dilatasyonla birlikte eozinofilik silendirler, tübüllere tiroid folikülü benzeri görünüm kazandırır. Kronik piyelonefrit dahil kronik tubulointerstisyel hasarda görülür; tek başına özgül değildir.",
+      "image": {
+        "src": "/kurul-gorsel/019-field-a-detail.webp",
+        "alt": "Böbrek parankiminde tübülleri gösteren H&E detay alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-019/"
+      }
+    },
+    {
+      "id": "k5-g10",
+      "type": "mcq",
+      "topic": "Tiroid patolojisi",
+      "prompt": "Bu tiroid lezyonunda çok sayıda dallanan papiller çıkıntı görüyoruz. Papiller tiroid karsinomu açısından yalnız bu mimariye ek olarak hangi bulgu kümesi özellikle önemlidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Folikül lümeninde yoğun kolloid"
+        },
+        {
+          "id": "b",
+          "text": "Karakteristik çekirdek büyümesi, berraklaşma ve oluklar"
+        },
+        {
+          "id": "c",
+          "text": "Yaygın nötrofil infiltrasyonu"
+        },
+        {
+          "id": "d",
+          "text": "Damar duvarında fibrinoid nekroz"
+        },
+        {
+          "id": "e",
+          "text": "Kalsitonin pozitif stromal amiloid"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Papiller yapıların görülmesi tanı için tek başına yeterli değildir. Çekirdeklerin boyut, şekil ve kromatin özellikleri, oluklar ve psödoinklüzyonlar birlikte değerlendirilir; burada daha büyük papiller mimari gösteriliyor.",
+      "image": {
+        "src": "/kurul-gorsel/044-field-c.webp",
+        "alt": "Tiroidde dallanan epitelyal çıkıntıların H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-044/"
+      }
+    },
+    {
+      "id": "k5-g11",
+      "type": "mcq",
+      "topic": "Tiroid patolojisi",
+      "prompt": "Tiroid kesitindeki farklı büyüklükteki, içleri pembe materyalle dolu foliküller hangi yapısal değişikliği destekler?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Papiller karsinoma özgü çekirdekler"
+        },
+        {
+          "id": "b",
+          "text": "Difüz süpüratif tiroidit"
+        },
+        {
+          "id": "c",
+          "text": "Benign nodüler foliküler değişiklik"
+        },
+        {
+          "id": "d",
+          "text": "Medüller karsinomda amiloid"
+        },
+        {
+          "id": "e",
+          "text": "Anaplastik karsinom"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Değişken boyutta kolloidle dolu foliküller benign nodüler değişiklikte sık görülür. Tek başına folikül büyüklüğü neoplazi ayrımı sağlamaz; bütün mimari ve çekirdekler değerlendirilir.",
+      "image": {
+        "src": "/kurul-gorsel/045-field-a.webp",
+        "alt": "Tiroid foliküllerinin farklı boyutlarını gösteren H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-045/"
+      }
     }
   ],
   "6": [
@@ -2471,6 +2856,111 @@
         }
       ],
       "explanation": "Benzer işlev kayıplarına farklı anatomik ve hücresel mekanizmalar yol açar. Bu farklar tanıyı daha kalıcı hale getirir."
+    },
+    {
+      "id": "k6-g12",
+      "type": "mcq",
+      "topic": "Kemik patolojisi",
+      "prompt": "Kemikteki bu yoğun pembe matrikste küçük osteosit lakünleri ve lameller yapı dikkati çekiyor. Olgun matriks hangi dokuya aittir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hiyalin kıkırdak"
+        },
+        {
+          "id": "b",
+          "text": "Miksoid bağ dokusu"
+        },
+        {
+          "id": "c",
+          "text": "Çizgili kas"
+        },
+        {
+          "id": "d",
+          "text": "Lameller kemik"
+        },
+        {
+          "id": "e",
+          "text": "Lenfoid doku"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Kompakt olgun kemik, düzenli lameller matriks ve osteosit lakünleri içerir. Bu alan osteom örneğindendir; yalnız olgun kemik görülmesi tümörün türünü tek başına belirlemez.",
+      "image": {
+        "src": "/kurul-gorsel/046-field-a.webp",
+        "alt": "Yoğun mineralize matriks içeren kemik H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-046/"
+      }
+    },
+    {
+      "id": "k6-g13",
+      "type": "mcq",
+      "topic": "Yumuşak doku",
+      "prompt": "Yumuşak doku kesitinde ince septalarla ayrılan büyük, boş görünümlü, çekirdekleri periferde bulunan hücreler baskın. Bu örnekte hangi hücre tipi tanınmaktadır?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Matür adiposit"
+        },
+        {
+          "id": "b",
+          "text": "Kondroblast"
+        },
+        {
+          "id": "c",
+          "text": "Osteoklast"
+        },
+        {
+          "id": "d",
+          "text": "Düz kas hücresi"
+        },
+        {
+          "id": "e",
+          "text": "Mast hücresi"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Parafin kesitte yağ çözündüğünden matür adipositler boş vakuol benzeri görünür; çekirdek periferde yassılaşır. Lipom matür yağ hücrelerinden oluşur; ayırıcı tanıda atipi ve klinik yerleşim önemlidir.",
+      "image": {
+        "src": "/kurul-gorsel/047-field-a.webp",
+        "alt": "Yumuşak dokuda açık renkli çokgen hücreleri gösteren H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-047/"
+      }
+    },
+    {
+      "id": "k6-g14",
+      "type": "mcq",
+      "topic": "Kemik tümörleri",
+      "prompt": "Kemik lezyonunda tek çekirdekli stromal hücreler arasına dağılmış büyük, çok çekirdekli hücreleri görüyorsunuz. Bu hücreler hangi hücre grubuna benzer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Osteoblast"
+        },
+        {
+          "id": "b",
+          "text": "Atipik epitel hücresi"
+        },
+        {
+          "id": "c",
+          "text": "Kondrosit"
+        },
+        {
+          "id": "d",
+          "text": "Fibroblast"
+        },
+        {
+          "id": "e",
+          "text": "Osteoklast"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Kemiğin dev hücreli tümöründe çok çekirdekli osteoklast benzeri dev hücreler ve mononükleer stromal hücreler bir aradadır. Neoplastik bileşen stromal hücrelerdir; dev hücre varlığı tek başına tümörü tanımlamaz.",
+      "image": {
+        "src": "/kurul-gorsel/050-field-c.webp",
+        "alt": "Kemik lezyonunda küçük ve büyük hücreleri gösteren H&E alanı.",
+        "slideUrl": "https://patolojipratik.github.io/gallery-050/"
+      }
     }
   ]
 }

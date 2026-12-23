@@ -14,6 +14,7 @@ import {
   FolderOpen,
   Phone,
   Microscope,
+  Ship,
   Calendar,
   Landmark,
   Dna,
@@ -397,16 +398,20 @@ export function Home({ onNavigate }: HomeProps) {
                 onClick={() => onNavigate('makale-takip')}
               />
 
-              {/* Sanal Mikroskop */}
+              {/* Sanal Mikroskop Galerisi */}
               <MetroTile
-                title="Sanal Mikroskop"
+                title="Sanal Mikroskop Galerisi"
                 subtitle={galeriSubtitle}
-                icon={<Microscope size={38} />}
+                icon={<Microscope size={38} aria-hidden="true" />}
                 color="tile-edu-galeri"
                 size="medium"
                 href="/galeri/"
                 onClick={() => onNavigate('galeri')}
-              />
+              >
+                <span className="home-gallery-nautical" aria-hidden="true">
+                  <Ship size={30} />
+                </span>
+              </MetroTile>
 
             </div>
           </div>

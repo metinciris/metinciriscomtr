@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import data from '../data/kurulQuizBank.json';
 import { buildQuiz, isAnswerCorrect } from './kurulQuizLogic';
@@ -16,6 +17,13 @@ describe('Dönem 3 quiz bank integrity', () => {
         ids.add(q.id);
         expect(q.prompt.trim().length).toBeGreaterThan(0);
         expect(q.explanation.trim().length).toBeGreaterThan(0);
+        if (q.type === 'mcq' && q.image) {
+          expect(q.image.src).toMatch(/^\/kurul-gorsel\/\d{3}-[a-z0-9-]+\.webp$/);
+          expect(q.image.alt.trim().length).toBeGreaterThan(0);
+          const galleryId = q.image.src.match(/\/kurul-gorsel\/(\d{3})-/)?.[1];
+          expect(q.image.slideUrl).toBe('https://patolojipratik.github.io/gallery-'+galleryId+'/');
+          expect(existsSync('public'+q.image.src)).toBe(true);
+        }
         if (q.type === 'matching') {
           expect(q.pairs.length).toBeGreaterThanOrEqual(3);
           expect(new Set(q.pairs.map(p => p.left)).size).toBe(q.pairs.length);
@@ -38,6 +46,7 @@ describe('Dönem 3 quiz bank integrity', () => {
         expect(round).toHaveLength(10);
         expect(new Set(round.map(x=>x.question.id)).size).toBe(10);
         expect(new Set(round.map(x=>x.question.type))).toEqual(new Set(['mcq','tf','matching']));
+        if (questions.some(q=>q.type==='mcq' && !!q.image)) expect(round.some(q=>q.question.type==='mcq' && !!q.question.image)).toBe(true);
       }
     }
   });
