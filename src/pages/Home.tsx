@@ -108,8 +108,22 @@ export function Home({ onNavigate }: HomeProps) {
   /* ── Son güncelleme etiketi ── */
   const weatherUpdated = weather.temp !== null ? 'Canlı veri' : 'Yükleniyor…';
 
+  // Mobile has a direct dining tile below the collapsible student resources.
+  // Desktop keeps the original dining tile beside the dental lecture notes.
+  const diningTile = (size: 'medium' | 'wide') => (
+    <MetroTile
+      title="Diş Yemekhanesi"
+      subtitle="Diş personel günlük menüsü"
+      icon={<Utensils size={38} />}
+      color="tile-edu-utility"
+      size={size}
+      href="/ogrenci-yemek/"
+      onClick={() => onNavigate('ogrenci-yemek')}
+    />
+  );
+
   /* Öğrenci kaynakları: mobilden açılır panel, masaüstünde aynı kartlar. */
-  const studentTiles = (
+  const studentTiles = (includeDining: boolean) => (
     <>
               {/* Geniş: Tıp Fakültesi Ders Notları */}
               <MetroTile
@@ -134,16 +148,8 @@ export function Home({ onNavigate }: HomeProps) {
                 rel="noopener noreferrer"
               />
 
-              {/* Diş Personel Yemekhanesi */}
-              <MetroTile
-                title="Diş Yemekhanesi"
-                subtitle="Diş personel günlük menüsü"
-                icon={<Utensils size={38} />}
-                color="tile-edu-utility"
-                size="medium"
-                href="/ogrenci-yemek/"
-                onClick={() => onNavigate('ogrenci-yemek')}
-              />
+              {/* Masaüstünde Diş Hekimliği ders notlarının yanında. */}
+              {includeDining && diningTile('medium')}
 
               {/* Eczacılık */}
               <MetroTile
@@ -355,11 +361,16 @@ export function Home({ onNavigate }: HomeProps) {
               </summary>
               <div className="border-t border-indigo-100 bg-white p-3">
                 <div className="grid grid-cols-2 gap-3">
-                  {studentTiles}
+                  {studentTiles(false)}
                   <HomeSlideQuestion />
                 </div>
               </div>
             </details>
+
+            {/* Mobil: Öğrenci kaynaklarını açmadan doğrudan yemekhaneye ulaşılır. */}
+            <div className="mt-3 lg:hidden">
+              {diningTile('wide')}
+            </div>
           </div>
 
           {/* ══ PATOLOJİ VE EĞİTİM ══ */}
@@ -372,7 +383,7 @@ export function Home({ onNavigate }: HomeProps) {
 
               {/* Öğrenci kartları mobilde yukarıdaki panelde; masaüstünde burada. */}
               <div className="hidden lg:contents">
-                {studentTiles}
+                {studentTiles(true)}
               </div>
 
               {/* Patoloji Radarı */}
