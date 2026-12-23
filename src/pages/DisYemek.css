@@ -170,3 +170,12 @@
 .dental-submit-rating:focus-visible{outline:3px solid #bb8b27;outline-offset:3px}
 .dental-rating-thanks{width:fit-content;max-width:100%;gap:7px;padding:11px 16px;margin:14px auto 1px;background:#eaf2dc;border:1px solid #d0dfae;color:#3f6c3c;border-radius:13px;font-weight:800;line-height:1.35}
 .dental-rating-thanks svg{flex-shrink:0}
+
+/* Weekly community favourite: a small award, separate from the daily rating. */
+.dental-champion{display:flex;align-items:flex-start;gap:13px;margin-top:14px;border:1px solid #e9d49e;border-radius:17px;padding:17px 19px;background:linear-gradient(130deg,#fffaf0,#fffdf7);box-shadow:0 5px 18px #143c2a0a}
+.dental-champion-icon{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#f9e8b6;color:#936a12}
+.dental-champion-body{flex:1;min-width:0}.dental-champion h2{margin:0;color:#644715;font-size:18px;line-height:1.3;font-weight:850}
+.dental-champion-period,.dental-champion-note,.dental-champion-rule{margin:5px 0 0;font-size:12px;color:#78663c;line-height:1.5}
+.dental-champion-result{margin:9px 0 0;display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;color:var(--dental-ink);font-size:15px}
+.dental-champion-result span{display:inline-flex;align-items:center;gap:4px;color:#795918;font-size:13px}.dental-champion-menu{margin:6px 0 0;color:var(--dental-ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:520px){.dental-champion{padding:13px 12px;gap:10px}.dental-champion-icon{flex-basis:34px;height:34px;border-radius:11px}.dental-champion-icon svg{width:20px;height:20px}.dental-champion h2{font-size:16px}}

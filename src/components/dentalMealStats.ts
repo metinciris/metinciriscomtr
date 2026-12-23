@@ -35,3 +35,30 @@ export function calculateDentalVoteStats(days: DentalVoteDay[], today: string) {
     totalAverage: total.count ? total.sum / total.count : null,
   };
 }
+
+export type DentalMenuDay = { date: string; items: string[] };
+
+/** Monday–Sunday, using the caller's Istanbul calendar date (not the browser time zone). */
+export function getDentalWeek(today: string) {
+  const date = new Date(today + 'T12:00:00Z');
+  date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+  const start = date.toISOString().slice(0, 10);
+  date.setUTCDate(date.getUTCDate() + 6);
+  return { start, end: date.toISOString().slice(0, 10) };
+}
+
+export const DENTAL_WEEK_MIN_VOTES = 5;
+
+export function getDentalWeeklyChampion(days: DentalVoteDay[], menus: DentalMenuDay[], today: string) {
+  const { start } = getDentalWeek(today);
+  const menuMap = new Map(menus.filter(menu => menu.items.length > 0).map(menu => [menu.date, menu]));
+  const candidates = days.filter(vote => vote.date >= start && vote.date <= today &&
+    vote.count >= DENTAL_WEEK_MIN_VOTES && menuMap.has(vote.date));
+  // Compare exact averages by cross multiplication; more ratings wins an exact tie,
+  // then the earlier date for a stable result independent of input order.
+  candidates.sort((a, b) => b.sum * a.count - a.sum * b.count ||
+    b.count - a.count || a.date.localeCompare(b.date));
+  const vote = candidates[0];
+  if (!vote) return null;
+  return { menu: menuMap.get(vote.date)!, average: vote.sum / vote.count, count: vote.count };
+}

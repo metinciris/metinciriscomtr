@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { calculateDentalVoteStats, parseDentalVoteSummary } from '../components/dentalMealStats';
+import { calculateDentalVoteStats, parseDentalVoteSummary, getDentalWeek, getDentalWeeklyChampion, DENTAL_WEEK_MIN_VOTES } from '../components/dentalMealStats';
 import type { DentalVoteDay } from '../components/dentalMealStats';
-import { CalendarDays, ExternalLink, Star, Utensils, Coffee, Check, ChevronDown } from 'lucide-react';
+import { CalendarDays, ExternalLink, Star, Utensils, Coffee, Check, ChevronDown, Trophy } from 'lucide-react';
 import { PageContainer } from '../components/PageContainer';
 import './DisYemek.css';
 
@@ -138,6 +138,26 @@ function VoteSummary({ date, days, unavailable }: { date: string; days: DentalVo
       {unavailable && days && <p className="dental-summary-note">Son doğrulanmış reytingler gösteriliyor.</p>}
     </section>
   );
+}
+
+function WeeklyChampion({ date, menus, votes, unavailable }: { date: string; menus: MenuDay[]; votes: DentalVoteDay[] | null; unavailable: boolean }) {
+  const { start, end } = getDentalWeek(date);
+  const champion = votes ? getDentalWeeklyChampion(votes, menus, date) : null;
+  return <section className="dental-champion" aria-labelledby="dental-champion-title" aria-live="polite">
+    <div className="dental-champion-icon"><Trophy size={25} aria-hidden="true" /></div>
+    <div className="dental-champion-body">
+      <h2 id="dental-champion-title">Haftanın lezzet şampiyonu</h2>
+      <p className="dental-champion-period">{dateLabel(start)} – {dateLabel(end)}</p>
+      {champion ? <>
+        <p className="dental-champion-result"><strong>{dateLabel(champion.menu.date)}</strong>
+          <span><Star size={17} fill="currentColor" aria-hidden="true" /> <b>{scoreFormat.format(champion.average)} / 5</b> · {countFormat.format(champion.count)} reyting</span>
+        </p>
+        <p className="dental-champion-menu">{champion.menu.items.join(' · ')}</p>
+        <p className="dental-champion-note">Şu ana kadarki haftalık lider. {unavailable && 'Son doğrulanmış reytingler gösteriliyor.'}</p>
+      </> : <p className="dental-champion-note">{unavailable ? 'Reytingler şu anda alınamıyor.' : votes === null ? 'Reytingler yükleniyor…' : 'Henüz bu haftada en az ' + DENTAL_WEEK_MIN_VOTES + ' reyting alan bir menü yok.'}</p>}
+      <p className="dental-champion-rule">En az {DENTAL_WEEK_MIN_VOTES} reyting · Eşit ortalamada daha çok reyting, yine eşitse ilk tarih.</p>
+    </div>
+  </section>;
 }
 
 function DailyRating({ date, prompt, config, onSent, onClockRefresh }: { date: string; prompt: string; config: VoteConfig | null; onSent: () => void; onClockRefresh: () => void }) {
@@ -380,8 +400,8 @@ export function DisYemek() {
   const isCurrent = data?.month === currentMonth;
   const upcoming = data?.days.filter(d => d.date > today) ?? [];
   const nextMenu = isCurrent ? upcoming[0] : undefined;
-  const past = [...new Map([...archive, ...(data?.days ?? [])].map(day => [day.date, day])).values()]
-    .filter(day => day.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  const knownMenus = [...new Map([...archive, ...(data?.days ?? [])].map(day => [day.date, day])).values()];
+  const past = knownMenus.filter(day => day.date < today).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <PageContainer className="dental-page-container">
       <div className="dental-page">
@@ -410,6 +430,7 @@ export function DisYemek() {
         </section>
         {menu && <DailyRating key={today} date={today} prompt={ratingTitle(now)} config={config} onSent={() => setVoteRefresh(n => n + 1)} onClockRefresh={() => setNow(new Date())} />}
         <VoteSummary date={today} days={voteDays} unavailable={votesUnavailable} />
+        {(data || archive.length > 0) && <WeeklyChampion date={today} menus={knownMenus} votes={voteDays} unavailable={votesUnavailable} />}
         {data && <section className="dental-month" aria-labelledby="dental-month-title">
           <div className="dental-section-head"><div><h2 id="dental-month-title">Sonraki menüler</h2><p className="dental-month-caption">{monthLabel(data.month)}</p></div><CalendarDays size={28} /></div>
           {!isCurrent && <p className="dental-outdated">Son doğrulanmış ay gösteriliyor. Yeni ayın menüsü henüz yayımlanmadı veya aktarılmadı.</p>}
