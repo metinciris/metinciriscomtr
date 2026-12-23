@@ -1,0 +1,2476 @@
+{
+  "2": [
+    {
+      "id": "k2-001",
+      "topic": "Ödem mekanizması",
+      "prompt": "Kalp yetmezliği olan bir hastada ayak bileklerinde iki taraflı gode bırakan ödem gelişmesinin başlıca mekanizması hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kapiller hidrostatik basıncın artması"
+        },
+        {
+          "id": "b",
+          "text": "Plazma onkotik basıncının artması"
+        },
+        {
+          "id": "c",
+          "text": "Lenfatik akımın artması"
+        },
+        {
+          "id": "d",
+          "text": "Endotel geçirgenliğinin azalması"
+        },
+        {
+          "id": "e",
+          "text": "İnterstisyel proteinlerin azalması"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Venöz basınç artışı kapillerden dokuya sıvı geçişini artırır. Kalp yetmezliğinde bu mekanizmaya tuz ve su tutulumu da katkıda bulunabilir."
+    },
+    {
+      "id": "k2-002",
+      "topic": "Ödem mekanizması",
+      "prompt": "Albümin kaybının belirgin olduğu nefrotik sendromda doku ödemine hangi değişiklik doğrudan katkı sağlar?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kapiller kan akımının tamamen durması"
+        },
+        {
+          "id": "b",
+          "text": "Plazma onkotik basıncının azalması"
+        },
+        {
+          "id": "c",
+          "text": "Arteriyol direncinin artması"
+        },
+        {
+          "id": "d",
+          "text": "Plazma onkotik basıncının artması"
+        },
+        {
+          "id": "e",
+          "text": "Lenfatik drenajın hızlanması"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Albümin damar içinde su tutulmasına katkı verir. Albümin kaybı onkotik basıncı azaltır ve ödeme eğilim yaratır; böbrekten sodyum tutulumu da önemlidir."
+    },
+    {
+      "id": "k2-003",
+      "topic": "Hiperemi ve konjesyon",
+      "prompt": "Dokuya arteriyel kan girişinin artmasıyla gelişen aktif süreç hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Konjesyon"
+        },
+        {
+          "id": "b",
+          "text": "Tromboz"
+        },
+        {
+          "id": "c",
+          "text": "Hiperemi"
+        },
+        {
+          "id": "d",
+          "text": "Emboli"
+        },
+        {
+          "id": "e",
+          "text": "Hematom"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Hiperemi arteriyoler genişleme ile kan girişinin artmasıdır. Konjesyon ise venöz kanın uzaklaştırılamaması nedeniyle pasif kan birikimidir."
+    },
+    {
+      "id": "k2-004",
+      "topic": "Tromboz",
+      "prompt": "Uzun süre hareketsiz kalmış bir kişinin derin bacak venlerinde trombüs oluşumunu kolaylaştıran Virchow üçlüsü bileşeni hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hemosiderin birikimi"
+        },
+        {
+          "id": "b",
+          "text": "Damar dışına eritrosit sızması"
+        },
+        {
+          "id": "c",
+          "text": "Lenfatik obstrüksiyon"
+        },
+        {
+          "id": "d",
+          "text": "Venöz staz"
+        },
+        {
+          "id": "e",
+          "text": "Hücre hipertrofisi"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Hareketsizlik venöz dönüşü yavaşlatır. Staz, endotel hasarı ve hiperkoagülabilite ile birlikte Virchow üçlüsünün bir bileşenidir."
+    },
+    {
+      "id": "k2-005",
+      "topic": "Trombüs morfolojisi",
+      "prompt": "Bir damar içi kitlede trombosit/fibrinden zengin soluk tabakalar ile eritrositten zengin koyu tabakaların dönüşümlü izlenmesi neyi destekler?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Postmortem pıhtı"
+        },
+        {
+          "id": "b",
+          "text": "Yağ embolisi"
+        },
+        {
+          "id": "c",
+          "text": "Organize apse"
+        },
+        {
+          "id": "d",
+          "text": "Damar duvarında kalsifikasyon"
+        },
+        {
+          "id": "e",
+          "text": "Kan akımı sırasında oluşmuş trombüs"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Zahn çizgileri, akan kan içinde oluşan trombüsün tabakalı yapısını destekler. Postmortem pıhtı tipik olarak bu yapıyı göstermez."
+    },
+    {
+      "id": "k2-006",
+      "topic": "Emboli",
+      "prompt": "Alt ekstremite derin ven trombüsünden kopan bir parçanın en sık ulaştığı damar yatağı hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Portal ven"
+        },
+        {
+          "id": "b",
+          "text": "Pulmoner arterler"
+        },
+        {
+          "id": "c",
+          "text": "Koroner arterler"
+        },
+        {
+          "id": "d",
+          "text": "Renal arterler"
+        },
+        {
+          "id": "e",
+          "text": "Serebral arterler"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Derin ven trombüsü sağ kalp üzerinden pulmoner arterlere ulaşabilir. Sağdan sola şant yoksa sistemik arterlere geçmesi beklenmez."
+    },
+    {
+      "id": "k2-007",
+      "topic": "İnfarkt",
+      "prompt": "Hangi organlarda damar tıkanıklığına bağlı soluk (beyaz) infarkt görme olasılığı daha yüksektir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Akciğer ve ince bağırsak"
+        },
+        {
+          "id": "b",
+          "text": "Akciğer ve karaciğer"
+        },
+        {
+          "id": "c",
+          "text": "Dalak ve böbrek"
+        },
+        {
+          "id": "d",
+          "text": "Beyin ve akciğer"
+        },
+        {
+          "id": "e",
+          "text": "İnce bağırsak ve testis"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Dalak ve böbrek gibi solid, terminal arteriyel dolaşıma sahip organlarda beyaz infarkt tipiktir. Gevşek dokular, çift kanlanma veya venöz tıkanma hemorajik infarktı kolaylaştırır."
+    },
+    {
+      "id": "k2-008",
+      "topic": "İnfarkt",
+      "prompt": "Akciğerde hemorajik infarkt oluşumunu diğer organlardan farklı kılan özelliklerden biri nedir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Damar ağı bulunmaması"
+        },
+        {
+          "id": "b",
+          "text": "Eritrositlerin fibrin üretememesi"
+        },
+        {
+          "id": "c",
+          "text": "Pulmoner arterlerin doğrudan sol ventriküle açılması"
+        },
+        {
+          "id": "d",
+          "text": "Çift kanlanma ve gevşek doku yapısı"
+        },
+        {
+          "id": "e",
+          "text": "Dokuya kan akımının her zaman tamamen kesilmesi"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Pulmoner ve bronşiyal dolaşım ile gevşek parankim, hasarlı bölgede kan birikmesine elverişlidir. Her pulmoner emboli infarkta yol açmaz."
+    },
+    {
+      "id": "k2-009",
+      "topic": "Atrofi",
+      "prompt": "Bir uzuv uzun süre alçıda kaldıktan sonra kas lifleri küçülüyor. Bu değişiklik için en doğru kavram hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hipertrofi"
+        },
+        {
+          "id": "b",
+          "text": "Hiperplazi"
+        },
+        {
+          "id": "c",
+          "text": "Metaplazi"
+        },
+        {
+          "id": "d",
+          "text": "Displazi"
+        },
+        {
+          "id": "e",
+          "text": "Atrofi"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Kullanılmayan kaslarda hücre hacmi ve işlevsel yapı azalır. Atrofi, iş yükünün azalmasına uyum olarak gelişebilir."
+    },
+    {
+      "id": "k2-010",
+      "topic": "Hipertrofi",
+      "prompt": "Kronik hipertansiyonda sol ventrikül duvarının kalınlaşmasına esas olarak hangi hücresel adaptasyon yol açar?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kardiyomiyosit hipertrofisi"
+        },
+        {
+          "id": "b",
+          "text": "Kardiyomiyosit hiperplazisi"
+        },
+        {
+          "id": "c",
+          "text": "Yağ metaplazisi"
+        },
+        {
+          "id": "d",
+          "text": "Epitel displazisi"
+        },
+        {
+          "id": "e",
+          "text": "İskelet kası atrofisi"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Erişkin kardiyomiyositlerin proliferasyon kapasitesi sınırlıdır; artan iş yüküne esas olarak hücre hacmi artışıyla yanıt verirler."
+    },
+    {
+      "id": "k2-011",
+      "topic": "Hiperplazi",
+      "prompt": "Aşağıdakilerden hangisi hücre sayısında artışın rol aldığı fizyolojik bir örnektir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alçı sonrası kas küçülmesi"
+        },
+        {
+          "id": "b",
+          "text": "Gebelikte meme bez epiteli proliferasyonu"
+        },
+        {
+          "id": "c",
+          "text": "Hipertansiyonda kalp kasının büyümesi"
+        },
+        {
+          "id": "d",
+          "text": "Yaşlılıkta beyin hacminin azalması"
+        },
+        {
+          "id": "e",
+          "text": "İnfarkt alanında kas liflerinin ölümü"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Gebelikte hormonların etkisiyle meme bez epitelinde proliferasyon görülür. Hiperplazi hücre sayısının, hipertrofi hücre boyutunun artmasıdır."
+    },
+    {
+      "id": "k2-012",
+      "topic": "Şok",
+      "prompt": "Ciddi kan kaybı sonrası ortaya çıkan dolaşım yetersizliği en iyi hangi şok tipiyle açıklanır?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kardiyojenik"
+        },
+        {
+          "id": "b",
+          "text": "Septik"
+        },
+        {
+          "id": "c",
+          "text": "Hipovolemik"
+        },
+        {
+          "id": "d",
+          "text": "Anafilaktik"
+        },
+        {
+          "id": "e",
+          "text": "Nörojenik"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Kan kaybı dolaşan hacmi azaltır; doku perfüzyonu yetersiz hale gelebilir. Kardiyojenik şokta temel sorun kalbin pompalama işlevidir."
+    },
+    {
+      "id": "k2-013",
+      "topic": "Hemoraji",
+      "prompt": "Peteşi, ekimoz ve hematom terimleri aynı ölçekte bir kanama biçimini anlatır.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "Peteşi küçük noktasal kanamadır; ekimoz daha geniş deri altı kanamayı, hematom dokuda sınırlı kan birikimini tanımlar."
+    },
+    {
+      "id": "k2-014",
+      "topic": "Tromboz",
+      "prompt": "Trombüs oluşması için damar duvarında mutlaka keskin bir yırtık görülmesi gerekmez.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Endotel işlev bozukluğu, staz veya hiperkoagülabilite belirgin bir damar yırtığı olmaksızın da tromboza eğilim yaratabilir."
+    },
+    {
+      "id": "k2-015",
+      "topic": "Adaptasyon",
+      "prompt": "Atrofi her zaman hücrelerin nekrozla ölmesi demektir.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "Atrofi öncelikle hücre hacmi veya kütlesinde azalmadır; nekroz, geri dönüşümsüz hücre hasarı ve ölümüdür."
+    },
+    {
+      "id": "k2-016",
+      "topic": "Trombüsün sonuçları",
+      "prompt": "Trombüsün zaman içinde gösterebileceği değişiklikleri karşılıklarıyla eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Propagasyon",
+          "right": "Trombüsün büyümesi"
+        },
+        {
+          "left": "Embolizasyon",
+          "right": "Parçanın dolaşımla taşınması"
+        },
+        {
+          "left": "Organizasyon",
+          "right": "Bağ dokusu ile yeniden şekillenme"
+        },
+        {
+          "left": "Rekanalizasyon",
+          "right": "Trombüs içinde yeni akım kanalları oluşması"
+        }
+      ],
+      "explanation": "Trombüs büyüyebilir, parçalanıp emboli oluşturabilir, fibrinolizle eriyebilir veya organize olup rekanalize olabilir."
+    },
+    {
+      "id": "k2-017",
+      "topic": "Ödem ve dolaşım",
+      "prompt": "Bulguyu mekanizması ile eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Venöz konjesyon",
+          "right": "Kan çıkışının engellenmesi"
+        },
+        {
+          "left": "Hiperemi",
+          "right": "Arteriyoler genişleme"
+        },
+        {
+          "left": "Lenfödem",
+          "right": "Lenf drenajının bozulması"
+        },
+        {
+          "left": "Hipoalbüminemide ödem",
+          "right": "Onkotik basıncın azalması"
+        }
+      ],
+      "explanation": "Aynı klinik bulgu olan ödem farklı fiziksel mekanizmalardan kaynaklanabilir. Nedenin anlaşılması için dolaşım ve lenfatik sistem birlikte düşünülür."
+    },
+    {
+      "id": "k2-018",
+      "topic": "Hücre adaptasyonları",
+      "prompt": "Hücresel değişikliği tipik örnekle eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Atrofi",
+          "right": "Kullanılmayan iskelet kasında küçülme"
+        },
+        {
+          "left": "Hipertrofi",
+          "right": "Artan basınç yükünde kardiyomiyosit büyümesi"
+        },
+        {
+          "left": "Hiperplazi",
+          "right": "Hormon etkisiyle bez epitelinde çoğalma"
+        }
+      ],
+      "explanation": "Adaptasyon, hücrenin çevresel değişikliklere uyumunu gösterir; bir dokuda birden fazla mekanizma eş zamanlı bulunabilir."
+    }
+  ],
+  "3": [
+    {
+      "id": "k3-001",
+      "topic": "Nazal kavite",
+      "prompt": "Nazal polip örneğinde ödemli stroma, gevşek bağ dokusu ve inflamasyon izleniyor. En uygun tanı hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "İnflamatuvar nazal polip"
+        },
+        {
+          "id": "b",
+          "text": "Nazofarengeal karsinom"
+        },
+        {
+          "id": "c",
+          "text": "Sinonazal adenokarsinom"
+        },
+        {
+          "id": "d",
+          "text": "İnvaziv skuamöz hücreli karsinom"
+        },
+        {
+          "id": "e",
+          "text": "Olfaktör nöroblastom"
+        }
+      ],
+      "correct": "a",
+      "explanation": "İnflamatuvar polip, ödemli stroma ve değişken inflamatuvar hücrelerle karakterizedir. Tek başına polipoid görünüm malignite anlamına gelmez."
+    },
+    {
+      "id": "k3-002",
+      "topic": "Sinonazal tümörler",
+      "prompt": "Sinonazal mukozada epitelin yüzeyle bağlantısını koruyarak stromaya doğru kalın şeritler ve adacıklar halinde büyümesi hangi lezyonu düşündürür?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "İnflamatuvar polip"
+        },
+        {
+          "id": "b",
+          "text": "İnverted papillom"
+        },
+        {
+          "id": "c",
+          "text": "Nazofarengeal lenfoma"
+        },
+        {
+          "id": "d",
+          "text": "Pleomorfik adenom"
+        },
+        {
+          "id": "e",
+          "text": "Larengeal nodül"
+        }
+      ],
+      "correct": "b",
+      "explanation": "İnverted papillomun ayırt edici mimarisi endofitik epitel büyümesidir. Bu görünüm tek başına destrüktif invazyon değildir."
+    },
+    {
+      "id": "k3-003",
+      "topic": "Nazofarenks",
+      "prompt": "Yoğun lenfoid arka planda sinsityal görünümlü atipik epitelyal hücre adacıkları olan nonkeratinizan nazofarenks karsinomunda hangi viral işaretleyici tanısal olarak yardımcıdır?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "HPV L1 kapsid boyası"
+        },
+        {
+          "id": "b",
+          "text": "CMV immünohistokimyası"
+        },
+        {
+          "id": "c",
+          "text": "EBER in situ hibridizasyonu"
+        },
+        {
+          "id": "d",
+          "text": "Hepatit B yüzey antijeni"
+        },
+        {
+          "id": "e",
+          "text": "HSV tip 2 boyası"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Nonkeratinizan nazofarenks karsinomunun önemli bir bölümü EBV ile ilişkilidir. EBER sinyalinin tümör hücre çekirdeklerinde bulunması önemlidir."
+    },
+    {
+      "id": "k3-004",
+      "topic": "Larenks",
+      "prompt": "Bir larenks lezyonunda malign skuamöz hücrelerin bazal membranı aşarak düzensiz adalar halinde stromaya girmesi hangi özelliği gösterir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hiperplazi"
+        },
+        {
+          "id": "b",
+          "text": "Keratinizasyon"
+        },
+        {
+          "id": "c",
+          "text": "İn situ karsinom"
+        },
+        {
+          "id": "d",
+          "text": "İnvazyon"
+        },
+        {
+          "id": "e",
+          "text": "Yüzey ülserasyonu"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Stromal invazyonu belirleyen bulgu neoplastik epitelin bazal membranı aşması ve infiltratif büyümesidir. Keratin incileri skuamöz diferansiyasyonu gösterir."
+    },
+    {
+      "id": "k3-005",
+      "topic": "İskemik kalp",
+      "prompt": "Koroner arter aterosklerozuna bağlı akut miyokart infarktında sık görülen temel olay hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sol atriyumun doğumsal hipoplazisi"
+        },
+        {
+          "id": "b",
+          "text": "Miyokartta primer yağ birikimi"
+        },
+        {
+          "id": "c",
+          "text": "Mitral kapakta nonenfektif küçük vejetasyonlar"
+        },
+        {
+          "id": "d",
+          "text": "Perikard sıvısının azalması"
+        },
+        {
+          "id": "e",
+          "text": "Aterosklerotik plak komplikasyonu ve tromboz"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Akut koroner sendromların önemli bir kısmı aterosklerotik plağın rüptürü veya erozyonu ve üzerine eklenen trombozla ilişkilidir. Her miyokart infarktı bu mekanizma ile oluşmaz."
+    },
+    {
+      "id": "k3-006",
+      "topic": "Miyokart infarktı",
+      "prompt": "İskemik hasarlı miyokardın histopatolojisinde erken nekroz için tipik bulgu hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Koagülasyon nekrozu"
+        },
+        {
+          "id": "b",
+          "text": "Granülomatöz nekroz"
+        },
+        {
+          "id": "c",
+          "text": "Adipoz doku yağ nekrozu"
+        },
+        {
+          "id": "d",
+          "text": "İskelet kası kalsifikasyonu"
+        },
+        {
+          "id": "e",
+          "text": "Fibrinoid arter duvarı nekrozu"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Miyokart infarktında tipik nekroz koagülasyon nekrozudur. Zamanla nötrofiller, makrofajlar, granülasyon dokusu ve skar gelişebilir."
+    },
+    {
+      "id": "k3-007",
+      "topic": "Miyokart infarktı",
+      "prompt": "Nekrotik miyokardın ilerleyen haftalarda iyileşmesi sonucunda en çok hangi doku oluşur?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rejenere olmuş olgun kardiyomiyosit tabakası"
+        },
+        {
+          "id": "b",
+          "text": "Matur fibröz skar"
+        },
+        {
+          "id": "c",
+          "text": "Hiyalin kıkırdak"
+        },
+        {
+          "id": "d",
+          "text": "İmmatür kemik"
+        },
+        {
+          "id": "e",
+          "text": "Normal kapak epiteli"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Kardiyomiyositlerin yenilenme kapasitesi sınırlıdır. Büyük infarktlar fibrozis ve skar ile iyileşir; skar kasılma işlevine sahip değildir."
+    },
+    {
+      "id": "k3-008",
+      "topic": "Kapak hastalıkları",
+      "prompt": "Mitral kapakta komissür füzyonu, kalınlaşma ve korda tendinealarda kısalama hangi hastalık için tipik bir kronik bulgudur?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Akut viral miyokardit"
+        },
+        {
+          "id": "b",
+          "text": "Kalcifik aort darlığı"
+        },
+        {
+          "id": "c",
+          "text": "Kronik romatizmal kalp hastalığı"
+        },
+        {
+          "id": "d",
+          "text": "Hipertrofik kardiyomiyopati"
+        },
+        {
+          "id": "e",
+          "text": "Dilate kardiyomiyopati"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Romatizmal kapak hastalığında skar ve komissür füzyonu gelişebilir; mitral kapakta daralma veya yetersizlik ortaya çıkabilir."
+    },
+    {
+      "id": "k3-009",
+      "topic": "Endokardit",
+      "prompt": "Kalp kapağında mikroorganizma içeren, fibrin ve inflamatuvar hücrelerden oluşan destrüktif vejetasyonlar hangi hastalığı destekler?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Romatizmal kapak skarı"
+        },
+        {
+          "id": "b",
+          "text": "Nonbakteriyel trombotik endokardit"
+        },
+        {
+          "id": "c",
+          "text": "Kalsifik aort sklerozu"
+        },
+        {
+          "id": "d",
+          "text": "Enfektif endokardit"
+        },
+        {
+          "id": "e",
+          "text": "Miksoma"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Enfektif endokardit, kapakta enfeksiyonla ilişkili vejetasyonlar ve doku destrüksiyonuna yol açabilir. Steril vejetasyonların ayırıcı tanısı farklıdır."
+    },
+    {
+      "id": "k3-010",
+      "topic": "Kapak patolojisi",
+      "prompt": "Yaşlı bir hastanın aort kapağında belirgin nodüler kalsifikasyon ve kapak hareketlerinde kısıtlanma vardır. Hangi hemodinamik sonuç beklenir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mitral kapaktan artmış giriş"
+        },
+        {
+          "id": "b",
+          "text": "Pulmoner venlerin doğrudan tıkanması"
+        },
+        {
+          "id": "c",
+          "text": "Sağ atriyumda primer hacim azalması"
+        },
+        {
+          "id": "d",
+          "text": "Koroner sinüs dilatasyonu"
+        },
+        {
+          "id": "e",
+          "text": "Sol ventrikül çıkım direncinde artış"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Kalsifik aort stenozu sol ventrikülün karşılaştığı basınç yükünü artırır. Buna kompansatuvar konsantrik hipertrofi eşlik edebilir."
+    },
+    {
+      "id": "k3-011",
+      "topic": "Kardiyomiyopatiler",
+      "prompt": "Miyokardda hipertrofi ve düzensiz yönlerde dizilmiş kas lifleri (myocyte disarray) hangi kardiyomiyopatiyi destekler?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hipertrofik kardiyomiyopati"
+        },
+        {
+          "id": "b",
+          "text": "Dilate kardiyomiyopati"
+        },
+        {
+          "id": "c",
+          "text": "Restriktif kardiyomiyopati"
+        },
+        {
+          "id": "d",
+          "text": "Alkol ilişkili kardiyomiyopati"
+        },
+        {
+          "id": "e",
+          "text": "Peripartum kardiyomiyopati"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Hipertrofik kardiyomiyopatide kardiyomiyosit hipertrofisi, disarray ve interstisyel fibrozis görülebilir. Bulgular klinik ve makroskopik özelliklerle birlikte değerlendirilir."
+    },
+    {
+      "id": "k3-012",
+      "topic": "Kardiyomiyopatiler",
+      "prompt": "Kalp boşluklarının genişlemesi ve belirgin sistolik fonksiyon kaybı hangi örüntü ile en uyumludur?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hipertrofik kardiyomiyopati"
+        },
+        {
+          "id": "b",
+          "text": "Dilate kardiyomiyopati"
+        },
+        {
+          "id": "c",
+          "text": "Kronik konstriktif perikardit"
+        },
+        {
+          "id": "d",
+          "text": "Kalsifik aort stenozu"
+        },
+        {
+          "id": "e",
+          "text": "Restriktif kardiyomiyopati"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Dilate kardiyomiyopatide ventrikül dilatasyonu ve kontraktil işlev kaybı ön plandadır. Klinik nedenler çeşitli olabilir."
+    },
+    {
+      "id": "k3-013",
+      "topic": "Larenks",
+      "prompt": "Keratin incisi, tek başına tümörün stromaya invaze olduğunu kanıtlar.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "Keratin incisi skuamöz diferansiyasyon bulgusudur. İnvazyonun kanıtı çevre stromaya infiltratif büyümedir."
+    },
+    {
+      "id": "k3-014",
+      "topic": "Kalp",
+      "prompt": "Kronik infarkt skarının kontraktil kardiyomiyositlerle eşdeğer mekanik işlevi yoktur.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Fibroz skar yapısal bütünlüğe katkıda bulunur ancak normal miyokart gibi kasılmaz."
+    },
+    {
+      "id": "k3-015",
+      "topic": "Kalp kapakları",
+      "prompt": "Kapak üzerinde görülen her vejetasyon enfeksiyondan kaynaklanır.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "Steril trombotik vejetasyonlar da vardır. Enfeksiyon değerlendirmesi klinik, mikrobiyoloji ve morfolojiye dayanır."
+    },
+    {
+      "id": "k3-016",
+      "topic": "Baş-boyun",
+      "prompt": "Histolojik bulguyu en tipik karşılığıyla eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Ödemli inflamatuvar stroma",
+          "right": "Nazal inflamatuvar polip"
+        },
+        {
+          "left": "Endofitik yüzey epitel proliferasyonu",
+          "right": "İnverted papillom"
+        },
+        {
+          "left": "Malign epitelde EBER pozitifliği ve yoğun lenfoid arka plan",
+          "right": "Nonkeratinizan nazofarenks karsinomu"
+        }
+      ],
+      "explanation": "Aynı anatomik bölgede polipoid benign, lokal agresif ve malign epitelyal lezyonlar ayırt edilir."
+    },
+    {
+      "id": "k3-017",
+      "topic": "Kalp kapakları",
+      "prompt": "Kapak bulgusunu hastalıkla eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Komissür füzyonu ve kısalmış korda",
+          "right": "Kronik romatizmal mitral hastalık"
+        },
+        {
+          "left": "Yaşlıda hareketi kısıtlayan nodüler kalsifikasyon",
+          "right": "Kalsifik aort stenozu"
+        },
+        {
+          "left": "Mikroorganizma içeren destrüktif vejetasyon",
+          "right": "Enfektif endokardit"
+        }
+      ],
+      "explanation": "Kapak morfolojisi etiyoloji ve klinik mekanizmayı birlikte düşündürür; farklı süreçler aynı kapakta bir arada bulunabilir."
+    },
+    {
+      "id": "k3-018",
+      "topic": "Kardiyomiyopati",
+      "prompt": "Kardiyomiyopati tipini baskın işlevsel örüntüsüyle eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Dilate",
+          "right": "Boşluk genişlemesi ve sistolik işlev kaybı"
+        },
+        {
+          "left": "Hipertrofik",
+          "right": "Miyokard kalınlaşması ve bazen çıkım yolu obstrüksiyonu"
+        },
+        {
+          "left": "Restriktif",
+          "right": "Ventrikül uyumunun azalması ve dolum güçlüğü"
+        }
+      ],
+      "explanation": "Kardiyomiyopatiler farklı morfolojik ve işlevsel örüntüler gösterir. Her tipin birçok nedeni ve klinik varyantı olabilir."
+    }
+  ],
+  "4": [
+    {
+      "id": "k4-001",
+      "topic": "Karaciğer yağlanması",
+      "prompt": "Hepatositte büyük bir vakuolün sitoplazmayı doldurup çekirdeği kenara itmesi hangi değişikliği düşündürür?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Makroveziküler steatoz"
+        },
+        {
+          "id": "b",
+          "text": "Glikojen depolanması"
+        },
+        {
+          "id": "c",
+          "text": "Hemosideroz"
+        },
+        {
+          "id": "d",
+          "text": "Apoptoz"
+        },
+        {
+          "id": "e",
+          "text": "Kolestaz"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Makroveziküler steatozda büyük yağ damlası çekirdeği periferde bırakabilir. Rutin parafin kesitte yağ çözündüğü için boş vakuol görünümü oluşur."
+    },
+    {
+      "id": "k4-002",
+      "topic": "Siroz",
+      "prompt": "Karaciğerin düşük büyütmeli kesitinde fibröz septalarla çevrili rejeneratif nodüller ve yaygın mimari bozulma görülüyor. En uygun tanı nedir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Akut hepatit"
+        },
+        {
+          "id": "b",
+          "text": "Siroz"
+        },
+        {
+          "id": "c",
+          "text": "Basit steatoz"
+        },
+        {
+          "id": "d",
+          "text": "Fokal yağlanma"
+        },
+        {
+          "id": "e",
+          "text": "Normal karaciğer"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Siroz, yaygın fibrozis ve rejeneratif nodüllerle normal lobüler mimarinin bozulmasıdır. Yalnız yağlanma veya yalnız tek bir fibrotik bant sirozu tanımlamaz."
+    },
+    {
+      "id": "k4-003",
+      "topic": "Hepatit",
+      "prompt": "Kronik hepatitte portal inflamasyonun komşu parankime geçerek sınırdaki hepatositlerle ilişkili hasar oluşturmasına ne ad verilir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Santral ven trombozu"
+        },
+        {
+          "id": "b",
+          "text": "Piyojenik karaciğer apsesi"
+        },
+        {
+          "id": "c",
+          "text": "İnterfaz hepatiti"
+        },
+        {
+          "id": "d",
+          "text": "Safra taşına bağlı kolik"
+        },
+        {
+          "id": "e",
+          "text": "Makronodüler rejenerasyon"
+        }
+      ],
+      "correct": "c",
+      "explanation": "İnterfaz hepatiti portal alan ile lobüler parankim ara yüzünde inflamasyon ve hepatosit hasarıdır. Viral ve otoimmün hepatit dahil çeşitli durumlarda görülebilir."
+    },
+    {
+      "id": "k4-004",
+      "topic": "Vasküler karaciğer",
+      "prompt": "Uzun süreli sağ kalp yetmezliği olan bir hastanın karaciğerinde sentrilobüler sinüzoid genişlemesi ve kan birikimi var. En uygun açıklama hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Primer hepatosellüler karsinom"
+        },
+        {
+          "id": "b",
+          "text": "Primer biliyer kolanjit"
+        },
+        {
+          "id": "c",
+          "text": "Viral hepatitte steatoz"
+        },
+        {
+          "id": "d",
+          "text": "Kronik pasif venöz konjesyon"
+        },
+        {
+          "id": "e",
+          "text": "Pankreatik duktal adenokarsinom"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Sağ kalp yetmezliğinde hepatik venöz basınç artabilir. Sentrilobüler konjesyon ve kronik durumda fibrozis, muskat görünümüne katkıda bulunur."
+    },
+    {
+      "id": "k4-005",
+      "topic": "Karaciğer tümörleri",
+      "prompt": "Atipik hepatosit benzeri hücrelerden oluşan kalın trabeküller, yer yer safra üretimi ve normal retikülin mimarisinde kayıp hangi tümörü destekler?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kolanjiyokarsinom"
+        },
+        {
+          "id": "b",
+          "text": "Metastatik skuamöz hücreli karsinom"
+        },
+        {
+          "id": "c",
+          "text": "Hepatik hemanjiyom"
+        },
+        {
+          "id": "d",
+          "text": "Fokal nodüler hiperplazi"
+        },
+        {
+          "id": "e",
+          "text": "Hepatosellüler karsinom"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Hepatosellüler diferansiyasyon, trabeküler mimari ve safra üretimi HCC lehine bulgulardır. Retikülin değerlendirmesi diğer morfolojik ve klinik bulgularla birlikte yorumlanır."
+    },
+    {
+      "id": "k4-006",
+      "topic": "Karaciğer tümörleri",
+      "prompt": "Karaciğerde belirgin desmoplastik stroma içinde atipik glandlardan oluşan, intrahepatik safra yolu diferansiyasyonu gösteren primer epitelyal tümör hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "İntrahepatik kolanjiyokarsinom"
+        },
+        {
+          "id": "b",
+          "text": "Hepatosellüler karsinom"
+        },
+        {
+          "id": "c",
+          "text": "Hepatosellüler adenom"
+        },
+        {
+          "id": "d",
+          "text": "Hemanjiom"
+        },
+        {
+          "id": "e",
+          "text": "Rejeneratif nodül"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kolanjiyokarsinom safra yolu epitelinden diferansiye glandüler malign tümördür. Desmoplazi ve glandüler mimari destekleyicidir; metastatik adenokarsinom ayırıcı tanıda önemlidir."
+    },
+    {
+      "id": "k4-007",
+      "topic": "Safra kesesi",
+      "prompt": "Safra taşı bulunan hastanın safra kesesi duvarında yoğun nötrofil infiltrasyonu ve ödem izleniyor. Hangi tanı uyumludur?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kronik gastrit"
+        },
+        {
+          "id": "b",
+          "text": "Akut kolesistit"
+        },
+        {
+          "id": "c",
+          "text": "Kronik pankreatit"
+        },
+        {
+          "id": "d",
+          "text": "Primer sklerozan kolanjit"
+        },
+        {
+          "id": "e",
+          "text": "Portal hipertansiyon"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Akut kolesistitte duvar inflamasyonu, ödem ve nötrofil infiltrasyonu görülür; çoğu olgu sistik kanal obstrüksiyonu ile ilişkilidir."
+    },
+    {
+      "id": "k4-008",
+      "topic": "Safra kesesi",
+      "prompt": "Safra kesesi mukozasında Rokitansky–Aschoff sinüsleriyle birlikte kronik inflamasyon ve fibrozis izleniyor. En uygun yorum hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mutlaka invaziv adenokarsinom"
+        },
+        {
+          "id": "b",
+          "text": "Akut pankreatik yağ nekrozu"
+        },
+        {
+          "id": "c",
+          "text": "Kronik kolesistit ile uyumlu değişiklikler"
+        },
+        {
+          "id": "d",
+          "text": "Karaciğer sirozu"
+        },
+        {
+          "id": "e",
+          "text": "Safra yolu metastazı"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Bu sinüsler mukozanın duvara invajinasyonudur. Derin epitel yapıları tek başına malign stromal invazyon olarak değerlendirilmez."
+    },
+    {
+      "id": "k4-009",
+      "topic": "Pankreas",
+      "prompt": "Pankreas çevresi yağ dokusunda beyaz tebeşirimsi alanlar ve mikroskobik yağ nekrozu hangi süreçle en iyi açıklanır?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kronik hepatit"
+        },
+        {
+          "id": "b",
+          "text": "Gastrik ülser"
+        },
+        {
+          "id": "c",
+          "text": "Safra kesesinde kolesterol polipi"
+        },
+        {
+          "id": "d",
+          "text": "Akut pankreatit"
+        },
+        {
+          "id": "e",
+          "text": "Tükrük bezi kisti"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Pankreatik lipazların yağ dokusuna etkisiyle yağ nekrozu ve kalsiyum sabunları gelişebilir. Bu, akut pankreatitin klasik bulgularındandır."
+    },
+    {
+      "id": "k4-010",
+      "topic": "Pankreas",
+      "prompt": "Pankreasta düzensiz infiltratif malign glandlar ve belirgin desmoplastik stroma, en tipik olarak hangi tümöre aittir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pankreatik nöroendokrin tümör"
+        },
+        {
+          "id": "b",
+          "text": "Seröz kistadenom"
+        },
+        {
+          "id": "c",
+          "text": "Solid psödopapiller neoplazi"
+        },
+        {
+          "id": "d",
+          "text": "Asiner hücreli karsinom"
+        },
+        {
+          "id": "e",
+          "text": "Pankreatik duktal adenokarsinom"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Duktal adenokarsinom, invaziv atipik glandlar ve desmoplastik reaksiyon ile karakterizedir. Perinöral invazyon da sık destekleyici bir bulgudur."
+    },
+    {
+      "id": "k4-011",
+      "topic": "Gastrit",
+      "prompt": "Mide biyopsisinde lamina propriada lenfosit ve plazma hücrelerine ek olarak foveolar epitel içinde nötrofiller görülüyor. En doğru inflamasyon tanımı hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kronik aktif gastrit"
+        },
+        {
+          "id": "b",
+          "text": "Yalnız inaktif kronik gastrit"
+        },
+        {
+          "id": "c",
+          "text": "Fizyolojik hiperemi"
+        },
+        {
+          "id": "d",
+          "text": "Akut hepatit"
+        },
+        {
+          "id": "e",
+          "text": "Primer gastrik lenfoma"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kronik inflamatuvar infiltrata nötrofillerin eklenmesi aktiviteyi gösterir. H. pylori ilişkisi klinik ve uygun testlerle değerlendirilir."
+    },
+    {
+      "id": "k4-012",
+      "topic": "Tükrük bezi",
+      "prompt": "Tükrük bezinde epitelyal ve miyoepitelyal yapılarla karışan kondromiksoid stroma en çok hangi tümörde beklenir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Warthin tümörü"
+        },
+        {
+          "id": "b",
+          "text": "Pleomorfik adenom"
+        },
+        {
+          "id": "c",
+          "text": "Asinik hücreli karsinom"
+        },
+        {
+          "id": "d",
+          "text": "Mukoepidermoid karsinom"
+        },
+        {
+          "id": "e",
+          "text": "Adenoid kistik karsinom"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Pleomorfik adenom epitelyal/miyoepitelyal bileşenleri ve değişken miksoid, kondroid veya hiyalinize stroma ile tanınır."
+    },
+    {
+      "id": "k4-013",
+      "topic": "Tükrük bezi",
+      "prompt": "Parotis bezinde çift sıralı onkositik epitelle döşeli papiller-kistik yapılar ve lenfoid stroma hangi tümörü düşündürür?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pleomorfik adenom"
+        },
+        {
+          "id": "b",
+          "text": "Mukoepidermoid karsinom"
+        },
+        {
+          "id": "c",
+          "text": "Warthin tümörü"
+        },
+        {
+          "id": "d",
+          "text": "Onkositom"
+        },
+        {
+          "id": "e",
+          "text": "Adenoid kistik karsinom"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Warthin tümörünün karakteristik birleşimi onkositik epitel, papiller-kistik mimari ve lenfoid stromadır."
+    },
+    {
+      "id": "k4-014",
+      "topic": "Siroz",
+      "prompt": "Siroz tanımı yalnızca karaciğer parankiminde yağ birikimine dayanır.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "Sirozun temeli yaygın fibrozis ve rejeneratif nodüllerle mimari bozulmadır. Steatoz eşlik edebilir ama tek başına siroz değildir."
+    },
+    {
+      "id": "k4-015",
+      "topic": "Pankreatit",
+      "prompt": "Kronik pankreatitte asiner atrofi, fibrozis ve duktal değişiklikler gelişebilir.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Tekrarlayan veya kronik hasarla ekzokrin parankim kaybı ve fibrozis gelişir; ilerleyen hastalık fonksiyon kaybına yol açabilir."
+    },
+    {
+      "id": "k4-016",
+      "topic": "Karaciğer",
+      "prompt": "Morfolojik bulguyu hangi süreçle ilişkilendirirsiniz?",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Büyük yağ vakuolü ve perifere itilmiş çekirdek",
+          "right": "Makroveziküler steatoz"
+        },
+        {
+          "left": "Fibröz septalar ve rejeneratif nodüller",
+          "right": "Siroz"
+        },
+        {
+          "left": "Sentrilobüler kan birikimi",
+          "right": "Pasif venöz konjesyon"
+        }
+      ],
+      "explanation": "Karaciğerin mimarisi, dejeneratif değişiklik ve dolaşım bozukluklarını ayırt etmekte temel ipucudur."
+    },
+    {
+      "id": "k4-017",
+      "topic": "Pankreas ve safra kesesi",
+      "prompt": "Morfolojik bulguyu ilgili lezyonla eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Pankreas çevresinde yağ nekrozu",
+          "right": "Akut pankreatit"
+        },
+        {
+          "left": "Pankreasta desmoplastik infiltratif glandlar",
+          "right": "Duktal adenokarsinom"
+        },
+        {
+          "left": "Safra kesesi duvarında nötrofil ve ödem",
+          "right": "Akut kolesistit"
+        }
+      ],
+      "explanation": "İnflamasyon, nekroz ve neoplastik invazyon farklı süreçlerdir. Anatomik yer ve baskın morfoloji tanıyı yönlendirir."
+    },
+    {
+      "id": "k4-018",
+      "topic": "Pratik preparatlar",
+      "prompt": "Klasik bulguyu olası tanıyla eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Kondromiksoid stroma",
+          "right": "Pleomorfik adenom"
+        },
+        {
+          "left": "Onkositik papiller kistik yapılar ve lenfoid stroma",
+          "right": "Warthin tümörü"
+        },
+        {
+          "left": "Mide mukozasında kronik inflamasyon ve epitel içi nötrofil",
+          "right": "Kronik aktif gastrit"
+        }
+      ],
+      "explanation": "Bu üç örnekte düşük büyütmede mimariyi, yüksek büyütmede hücre tiplerini ve inflamasyonun yerini değerlendirmek yararlıdır."
+    }
+  ],
+  "5": [
+    {
+      "id": "k5-001",
+      "topic": "Glomerüler hastalıklar",
+      "prompt": "Belirgin proteinüri, hipoalbüminemi ve yaygın ödem ile karakterize klinik tablo hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nefrotik sendrom"
+        },
+        {
+          "id": "b",
+          "text": "Nefritik sendrom"
+        },
+        {
+          "id": "c",
+          "text": "Akut piyelonefrit"
+        },
+        {
+          "id": "d",
+          "text": "Renal kolik"
+        },
+        {
+          "id": "e",
+          "text": "İzole hematüri"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Nefrotik sendromun temelinde glomerüler filtrasyon bariyerinden protein kaybı vardır; buna hipoalbüminemi, ödem ve sıklıkla hiperlipidemi eşlik eder."
+    },
+    {
+      "id": "k5-002",
+      "topic": "Glomerüler hastalıklar",
+      "prompt": "Hematüri, eritrosit silendirleri, hipertansiyon ve böbrek fonksiyonlarında azalma birlikteliği hangi örüntüyü düşündürür?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "İzole renal glikozüri"
+        },
+        {
+          "id": "b",
+          "text": "Nefritik sendrom"
+        },
+        {
+          "id": "c",
+          "text": "Prerenal su kaybı"
+        },
+        {
+          "id": "d",
+          "text": "Alt üriner sistem enfeksiyonu"
+        },
+        {
+          "id": "e",
+          "text": "Basit böbrek kisti"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Nefritik örüntü glomerül inflamasyonu ve hasarına bağlı hematüri, filtrasyon azalması ve sıvı tutulumu ile ilişkilidir. Eritrosit silendirleri glomerüler kaynağı destekler."
+    },
+    {
+      "id": "k5-003",
+      "topic": "Glomerüler hastalıklar",
+      "prompt": "Enfeksiyon sonrası glomerülonefritte immünfloresan incelemede hangi boyanma örüntüsü tipiktir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bazal membran boyunca kesintisiz lineer"
+        },
+        {
+          "id": "b",
+          "text": "Yalnız tübüllerde nükleer"
+        },
+        {
+          "id": "c",
+          "text": "Kapiller duvar ve/veya mezangiumda granüler"
+        },
+        {
+          "id": "d",
+          "text": "Sadece arter elastik laminasında"
+        },
+        {
+          "id": "e",
+          "text": "Tüm örnekte tamamen özgül olmayan difüz sitoplazmik"
+        }
+      ],
+      "correct": "c",
+      "explanation": "İmmün kompleks birikimleri genellikle granüler sinyal oluşturur. Postenfeksiyöz hastalıkta subepitelyal hörgüçler elektron mikroskopisinde görülebilir."
+    },
+    {
+      "id": "k5-004",
+      "topic": "Glomerüler hastalıklar",
+      "prompt": "Nefrotik sendromlu çocukta ışık mikroskopisinde belirgin glomerüler değişiklik yok, elektron mikroskopisinde podosit ayaksı çıkıntılarında silinme var. En uygun tanı hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membranoproliferatif glomerülonefrit"
+        },
+        {
+          "id": "b",
+          "text": "Akut piyelonefrit"
+        },
+        {
+          "id": "c",
+          "text": "Antiglomerüler bazal membran hastalığı"
+        },
+        {
+          "id": "d",
+          "text": "Minimal değişiklik hastalığı"
+        },
+        {
+          "id": "e",
+          "text": "Polikistik böbrek hastalığı"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Minimal değişiklik hastalığında podosit hasarı elektron mikroskobuyla görülür. Işık mikroskopisinde glomerüller çoğu zaman belirgin yapısal değişiklik göstermeyebilir."
+    },
+    {
+      "id": "k5-005",
+      "topic": "Glomerüler hastalıklar",
+      "prompt": "Bowman boşluğunda pariyetal epitel proliferasyonu ve inflamatuvar hücrelerle yarımay oluşumu en çok hangi klinik örüntü ile ilişkilidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nefrotik sendromda yalnız yağüri"
+        },
+        {
+          "id": "b",
+          "text": "İzole hafif glikozüri"
+        },
+        {
+          "id": "c",
+          "text": "Basit renal kist"
+        },
+        {
+          "id": "d",
+          "text": "Alt üriner sistem obstrüksiyonu"
+        },
+        {
+          "id": "e",
+          "text": "Hızlı ilerleyen glomerülonefrit"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Kresent (yarımay) ağır glomerüler kapiller hasarın morfolojik göstergelerinden biridir; hızlı böbrek fonksiyon kaybıyla ilişkilendirilebilir. Nedeni farklı immün mekanizmalar olabilir."
+    },
+    {
+      "id": "k5-006",
+      "topic": "Tubulointerstisyel hastalık",
+      "prompt": "Böbrek parankiminde tübül lümenleri ve interstisyumda yoğun nötrofiller, yer yer mikroapse odakları izleniyor. En uygun tanı nedir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Akut piyelonefrit"
+        },
+        {
+          "id": "b",
+          "text": "Membranöz nefropati"
+        },
+        {
+          "id": "c",
+          "text": "Minimal değişiklik hastalığı"
+        },
+        {
+          "id": "d",
+          "text": "Diyabetik glomerüloskleroz"
+        },
+        {
+          "id": "e",
+          "text": "Renal onkositom"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Akut piyelonefrit bakteriyel enfeksiyonla ilişkili süpüratif tubulointerstisyel inflamasyon örüntüsüdür. Nötrofil silendirleri eşlik edebilir."
+    },
+    {
+      "id": "k5-007",
+      "topic": "Tubulointerstisyel hastalık",
+      "prompt": "Şiddetli iskemi sonrası tübül epitelinde yassılaşma, fırçamsı kenar kaybı ve döküntüler hangi süreci destekler?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Glomerüler kresent oluşumu"
+        },
+        {
+          "id": "b",
+          "text": "Akut tübüler hasar"
+        },
+        {
+          "id": "c",
+          "text": "Piyelonefritte yalnız lenfoid folikül oluşumu"
+        },
+        {
+          "id": "d",
+          "text": "Nodüler glomerüloskleroz"
+        },
+        {
+          "id": "e",
+          "text": "Glomerüler amyloidoz"
+        }
+      ],
+      "correct": "b",
+      "explanation": "İskemik veya toksik akut tübüler hasar tübül epitelinin yapısal bütünlüğünü bozar. Her olguda yaygın görünür nekroz olmak zorunda değildir."
+    },
+    {
+      "id": "k5-008",
+      "topic": "Tiroid",
+      "prompt": "Tiroid foliküllerinin arasında yoğun lenfoid infiltrasyon ve germinal merkezler, foliküler hücrelerde onkositik değişim görülüyor. Hangi hastalık tipiktir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graves hastalığı"
+        },
+        {
+          "id": "b",
+          "text": "Papiller tiroid karsinomu"
+        },
+        {
+          "id": "c",
+          "text": "Hashimoto tiroiditi"
+        },
+        {
+          "id": "d",
+          "text": "Toksik adenom"
+        },
+        {
+          "id": "e",
+          "text": "Medüller karsinom"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Hashimoto tiroiditinde otoimmün inflamasyon, folikül hasarı ve onkositik metaplazi sık görülür."
+    },
+    {
+      "id": "k5-009",
+      "topic": "Tiroid",
+      "prompt": "Papiller tiroid karsinomu açısından en karakteristik morfolojik ipucu hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hemosiderin yüklü makrofaj"
+        },
+        {
+          "id": "b",
+          "text": "Yalnız foliküler lümenlerin genişlemesi"
+        },
+        {
+          "id": "c",
+          "text": "İzole kapsül kalınlaşması"
+        },
+        {
+          "id": "d",
+          "text": "Çekirdeklerde berraklaşma, oluk ve intranükleer sitoplazmik psödoinklüzyonlar"
+        },
+        {
+          "id": "e",
+          "text": "Follikül içinde nötrofil birikimi"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Papiller tiroid karsinomunda karakteristik çekirdek bulguları önemlidir. Tek bir bulgunun görülmesi tek başına tanı koydurmaz; tümör mimarisi ve diğer ölçütler değerlendirilir."
+    },
+    {
+      "id": "k5-010",
+      "topic": "Tiroid",
+      "prompt": "Kapsüllü folliküler tiroid neoplazmında folliküler karsinomu adenomdan ayıran temel histolojik değişiklik hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kolloid bulunması"
+        },
+        {
+          "id": "b",
+          "text": "Folliküllerin küçük olması"
+        },
+        {
+          "id": "c",
+          "text": "Hücrelerin tek tabakalı olması"
+        },
+        {
+          "id": "d",
+          "text": "Kapsülün kalınlığı"
+        },
+        {
+          "id": "e",
+          "text": "Kapsül ve/veya damar invazyonu"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Folliküler tiroid karsinomunda kapsüler ve/veya vasküler invazyon belirleyicidir. Bu nedenle yalnız sitolojiyle folliküler adenom-karsinom ayrımı kesin yapılamaz."
+    },
+    {
+      "id": "k5-011",
+      "topic": "Tiroid",
+      "prompt": "Nöroendokrin diferansiyasyon gösteren ve kalsitonin üretimi ile ilişkili tiroid karsinomu hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Medüller tiroid karsinomu"
+        },
+        {
+          "id": "b",
+          "text": "Papiller tiroid karsinomu"
+        },
+        {
+          "id": "c",
+          "text": "Folliküler tiroid karsinomu"
+        },
+        {
+          "id": "d",
+          "text": "Anaplastik tiroid karsinomu"
+        },
+        {
+          "id": "e",
+          "text": "Tiroidin skuamöz diferansiyasyonlu tümörü"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Medüller karsinom parafolliküler C hücrelerinden köken alır ve kalsitonin ekspresyonu tipiktir. Stromada amiloid görülebilir."
+    },
+    {
+      "id": "k5-012",
+      "topic": "Paratiroid",
+      "prompt": "Primer hiperparatiroidizmin sık görülen tek glandlı neoplastik nedeni hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paratiroid kisti"
+        },
+        {
+          "id": "b",
+          "text": "Paratiroid adenomu"
+        },
+        {
+          "id": "c",
+          "text": "Tiroid folliküler adenomu"
+        },
+        {
+          "id": "d",
+          "text": "Sürrenal kortikal adenom"
+        },
+        {
+          "id": "e",
+          "text": "Hipofiz adenomu"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Paratiroid adenomu primer hiperparatiroidizmin sık nedenidir. Çok glandlı hiperplazi ve daha nadir paratiroid karsinomu ayırıcı tanıdadır."
+    },
+    {
+      "id": "k5-013",
+      "topic": "Hipofiz",
+      "prompt": "Hipofiz ön lobunun hormon üreten hücrelerinden gelişen ve klinikte hiperprolaktinemiye yol açabilen tümör en çok hangi hücre farklılaşmasını gösterir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kortikotrof"
+        },
+        {
+          "id": "b",
+          "text": "Gonadotrof"
+        },
+        {
+          "id": "c",
+          "text": "Laktotrof"
+        },
+        {
+          "id": "d",
+          "text": "Somatotrof"
+        },
+        {
+          "id": "e",
+          "text": "Tirotrof"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Laktotrof hipofiz tümörleri prolaktin üretebilir. Hiperprolaktineminin ilaçlar veya hipofiz sapı etkisi gibi tümör dışı nedenleri de vardır."
+    },
+    {
+      "id": "k5-014",
+      "topic": "Sürrenal",
+      "prompt": "Katekolamin üretimiyle ilişkili, adrenal medullada kromaffin hücrelerden gelişen tümör hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aldosteron üreten kortikal adenom"
+        },
+        {
+          "id": "b",
+          "text": "Kortikal karsinom"
+        },
+        {
+          "id": "c",
+          "text": "Adrenal miyelolipom"
+        },
+        {
+          "id": "d",
+          "text": "Feokromositom"
+        },
+        {
+          "id": "e",
+          "text": "Adrenal endotel tümörü"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Feokromositom adrenal medullanın kromaffin hücreli nöroendokrin tümörüdür; adrenal korteks kökenli lezyonlardan farklıdır."
+    },
+    {
+      "id": "k5-015",
+      "topic": "Tiroid",
+      "prompt": "Graves hastalığında follikül epitelinde hiperplazi ve kolloid kenarında tırtıklı rezorpsiyon alanları görülebilir.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "d",
+      "explanation": "TSH reseptörü uyarımı follikül epitelinin aktivitesini artırabilir. Histolojik bulgular klinik ve laboratuvar verisiyle birlikte değerlendirilir."
+    },
+    {
+      "id": "k5-016",
+      "topic": "Endokrin pankreas",
+      "prompt": "İnsülin üreten hücreler pankreasın ekzokrin asiner hücreleridir.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "İnsülini endokrin pankreasın Langerhans adacıklarındaki beta hücreleri üretir. Asiner hücreler sindirim enzimlerini salgılar."
+    },
+    {
+      "id": "k5-017",
+      "topic": "Glomerüler hastalıklar",
+      "prompt": "Bulguyu klasik örnekle eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Elektron mikroskobunda podosit ayaksı çıkıntı silinmesi, ışık mikroskobunda belirgin değişiklik olmaması",
+          "right": "Minimal değişiklik hastalığı"
+        },
+        {
+          "left": "Granüler immün kompleks birikimi ve subepitelyal hörgüçler",
+          "right": "Postenfeksiyöz glomerülonefrit"
+        },
+        {
+          "left": "Bowman boşluğunda kresent",
+          "right": "Kresentik glomerülonefrit"
+        }
+      ],
+      "explanation": "Glomerüler patolojide ışık mikroskopisi, immünfloresan ve elektron mikroskopisi birbirini tamamlar."
+    },
+    {
+      "id": "k5-018",
+      "topic": "Endokrin hücreler",
+      "prompt": "Hücreyi tipik ürünle eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Tiroid C hücresi",
+          "right": "Kalsitonin"
+        },
+        {
+          "left": "Paratiroid esas hücresi",
+          "right": "Parathormon"
+        },
+        {
+          "left": "Pankreas beta hücresi",
+          "right": "İnsülin"
+        },
+        {
+          "left": "Adrenal medulla kromaffin hücresi",
+          "right": "Katekolaminler"
+        }
+      ],
+      "explanation": "Endokrin tümörlerde hücresel köken, hormon üretimi ve morfoloji birbirinden ayrılmadan değerlendirilir."
+    }
+  ],
+  "6": [
+    {
+      "id": "k6-001",
+      "topic": "SSS vasküler patolojisi",
+      "prompt": "Serebral arter tıkanıklığı sonrası gelişen beyin infarktının en karakteristik nekroz tipi hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Likefaksiyon (sıvılaşma) nekrozu"
+        },
+        {
+          "id": "b",
+          "text": "Koagülasyon nekrozu"
+        },
+        {
+          "id": "c",
+          "text": "Fibrinoid nekroz"
+        },
+        {
+          "id": "d",
+          "text": "Yağ nekrozu"
+        },
+        {
+          "id": "e",
+          "text": "Kazeifikasyon nekrozu"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Beyindeki iskemik nekroz, çoğu solid organdan farklı olarak likefaksiyon nekrozu ile ilerler. Hasarlı doku zaman içinde uzaklaştırılıp kistik boşluk gelişebilir."
+    },
+    {
+      "id": "k6-002",
+      "topic": "SSS vasküler patolojisi",
+      "prompt": "Sakküler intrakraniyal anevrizma rüptüründe tipik olarak hangi kompartımana kanama gelişir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Subdural kompartıman"
+        },
+        {
+          "id": "b",
+          "text": "Subaraknoid mesafe"
+        },
+        {
+          "id": "c",
+          "text": "Epidural kompartıman"
+        },
+        {
+          "id": "d",
+          "text": "Oksipital kemik diploesi"
+        },
+        {
+          "id": "e",
+          "text": "Medulla spinalis santral kanalı"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Sakküler anevrizma rüptürü subaraknoid kanamaya yol açabilir. Anevrizmalar sıklıkla Willis poligonu arterlerinin dallanma noktalarında bulunur."
+    },
+    {
+      "id": "k6-003",
+      "topic": "SSS vasküler patolojisi",
+      "prompt": "Kronik hipertansiyona bağlı küçük penetran arter hasarı en klasik olarak hangi lezyonla ilişkilidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hipofiz adenomu"
+        },
+        {
+          "id": "b",
+          "text": "Meningiom"
+        },
+        {
+          "id": "c",
+          "text": "Derin beyin parankiminde kanama"
+        },
+        {
+          "id": "d",
+          "text": "Subdural hematomda köprü ven yırtılması"
+        },
+        {
+          "id": "e",
+          "text": "Epidural hematomda kafa travması"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Hipertansif küçük damar hastalığı bazal gangliyonlar, talamus, pons ve serebellum gibi bölgelerde derin intraserebral kanamayla ilişkili olabilir."
+    },
+    {
+      "id": "k6-004",
+      "topic": "SSS vasküler patolojisi",
+      "prompt": "Beyin arteriyovenöz malformasyonunda temel yapısal anomali hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Normal kapiller ağın genişlemesi"
+        },
+        {
+          "id": "b",
+          "text": "Lenfatik damarların artması"
+        },
+        {
+          "id": "c",
+          "text": "Beyin ventriküllerinin gelişmemesi"
+        },
+        {
+          "id": "d",
+          "text": "Arter ve venler arasında normal kapiller yatak olmaksızın bağlantı"
+        },
+        {
+          "id": "e",
+          "text": "Arter içi yağ embolisi"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Arteriyovenöz malformasyonda anormal damar bağlantıları yüksek akımlı şant oluşturabilir; kanama riski yapısal özelliklerle ilişkilidir."
+    },
+    {
+      "id": "k6-005",
+      "topic": "Kemik hücreleri",
+      "prompt": "Kemik matriksinin rezorpsiyonundan sorumlu, çok çekirdekli hematopoetik kökenli hücre hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Osteoblast"
+        },
+        {
+          "id": "b",
+          "text": "Osteosit"
+        },
+        {
+          "id": "c",
+          "text": "Kondroblast"
+        },
+        {
+          "id": "d",
+          "text": "Fibroblast"
+        },
+        {
+          "id": "e",
+          "text": "Osteoklast"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Osteoklastlar monosit-makrofaj serisinden köken alır ve kemik rezorpsiyonu yapar. Osteoblastlar ise osteoid üretir."
+    },
+    {
+      "id": "k6-006",
+      "topic": "Kemik hastalıkları",
+      "prompt": "Osteoporozda en temel yapısal değişiklik hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Normal mineralizasyonlu kemik miktarında azalma ve mikro mimari bozulma"
+        },
+        {
+          "id": "b",
+          "text": "Mineralize olmamış osteoidin zorunlu olarak artması"
+        },
+        {
+          "id": "c",
+          "text": "Kemikte malign osteoid oluşması"
+        },
+        {
+          "id": "d",
+          "text": "Hyalin kıkırdak adalarının artması"
+        },
+        {
+          "id": "e",
+          "text": "Kemik iliğinde süpüratif inflamasyon"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Osteoporozda kemik kütlesi ve yapısal dayanıklılık azalır. Osteomalazide temel sorun osteoid mineralizasyonunun yetersizliğidir."
+    },
+    {
+      "id": "k6-007",
+      "topic": "Kemik onarımı",
+      "prompt": "Kırık sonrası hematom ve inflamasyonun ardından mekanik stabiliteyi sağlamaya başlayan geçici dokusal yapı hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Olgun eklem kıkırdağı"
+        },
+        {
+          "id": "b",
+          "text": "Kallus"
+        },
+        {
+          "id": "c",
+          "text": "Epifiz plağı"
+        },
+        {
+          "id": "d",
+          "text": "Kemik iliği hematomu olmayan osteonekroz"
+        },
+        {
+          "id": "e",
+          "text": "Havers kanalı"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Kırık iyileşmesinde yumuşak ve ardından sert kallus gelişebilir. Daha sonra kemiğin yeniden şekillenmesi ile organizasyon ve dayanıklılık artar."
+    },
+    {
+      "id": "k6-008",
+      "topic": "Kemik enfeksiyonları",
+      "prompt": "Kronik osteomiyelitte çevresinden ayrılmış, ölü kemik parçasına ne ad verilir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Osteoid"
+        },
+        {
+          "id": "b",
+          "text": "Kallus"
+        },
+        {
+          "id": "c",
+          "text": "Sekestr"
+        },
+        {
+          "id": "d",
+          "text": "Epifiz"
+        },
+        {
+          "id": "e",
+          "text": "Osteofit"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Sekestr devital ölü kemik parçasıdır. Kronik enfeksiyonda çevresinde reaktif yeni kemik oluşumu (involukrum) bulunabilir."
+    },
+    {
+      "id": "k6-009",
+      "topic": "Osteonekroz",
+      "prompt": "Femur başında iskemik osteonekrozda histolojik olarak hangi bulgu destekleyicidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tüm trabeküllerde canlı osteoblast proliferasyonu"
+        },
+        {
+          "id": "b",
+          "text": "Yalnız sinovyal lenfoid foliküller"
+        },
+        {
+          "id": "c",
+          "text": "Hyalin kıkırdakta neoplastik glandlar"
+        },
+        {
+          "id": "d",
+          "text": "Boş osteosit lakünleri ve kemik iliği nekrozu"
+        },
+        {
+          "id": "e",
+          "text": "Duktal yapıların stromaya infiltrasyonu"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Kanlanma bozulması osteosit ve kemik iliği hücrelerinin ölümüne yol açabilir. Boş lakünler ve medüller nekroz morfolojik destek sağlar."
+    },
+    {
+      "id": "k6-010",
+      "topic": "Kemik tümörleri",
+      "prompt": "Malign mezenkimal tümör hücreleri tarafından doğrudan osteoid üretimi hangi tümör için temel tanısal bulgudur?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kondrosarkom"
+        },
+        {
+          "id": "b",
+          "text": "Ewing sarkomu"
+        },
+        {
+          "id": "c",
+          "text": "Kemiğin dev hücreli tümörü"
+        },
+        {
+          "id": "d",
+          "text": "Enkondrom"
+        },
+        {
+          "id": "e",
+          "text": "Osteosarkom"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Osteosarkomda neoplastik hücreler malign osteoid veya kemik matriksi üretir. Reaktif kemik oluşumu ile tümör osteoidi ayrımı önemlidir."
+    },
+    {
+      "id": "k6-011",
+      "topic": "Kemik tümörleri",
+      "prompt": "İskelet gelişimini tamamlamış genç yetişkinde epifiz bölgesinde osteoklast benzeri çok çekirdekli dev hücreler ile mononükleer stromal hücrelerden oluşan lezyon hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kemiğin dev hücreli tümörü"
+        },
+        {
+          "id": "b",
+          "text": "Osteoid osteom"
+        },
+        {
+          "id": "c",
+          "text": "Kondromiksoid fibrom"
+        },
+        {
+          "id": "d",
+          "text": "Ewing sarkomu"
+        },
+        {
+          "id": "e",
+          "text": "Osteokondrom"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Kemiğin dev hücreli tümörü tipik olarak genç erişkinde eklem yakınında gelişir. Dev hücreler reaktif bileşen, mononükleer stromal hücreler neoplastik bileşendir."
+    },
+    {
+      "id": "k6-012",
+      "topic": "Eklem patolojisi",
+      "prompt": "Romatoid artritte eklem kıkırdağını ve komşu kemiği aşındırabilen proliferatif inflamatuvar sinovyal dokuya ne ad verilir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kondron"
+        },
+        {
+          "id": "b",
+          "text": "Pannus"
+        },
+        {
+          "id": "c",
+          "text": "Kallus"
+        },
+        {
+          "id": "d",
+          "text": "Osteoid"
+        },
+        {
+          "id": "e",
+          "text": "Sekestr"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Pannus, kronik inflamasyon ve sinovyal proliferasyonla oluşan, kıkırdak ve kemik hasarına katkı veren dokudur."
+    },
+    {
+      "id": "k6-013",
+      "topic": "Yumuşak doku",
+      "prompt": "Olgun, belirgin atipi göstermeyen adipositlerden oluşan iyi sınırlı subkutan kitle en çok hangi tanıyı destekler?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pleomorfik sarkom"
+        },
+        {
+          "id": "b",
+          "text": "Sinovyal sarkom"
+        },
+        {
+          "id": "c",
+          "text": "Lipom"
+        },
+        {
+          "id": "d",
+          "text": "Leiomyosarkom"
+        },
+        {
+          "id": "e",
+          "text": "Rabdomyosarkom"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Lipom olgun yağ dokusundan oluşan benign bir tümördür. Atipik stromal hücreler, yerleşim ve diğer morfolojik özellikler atipik lipomatöz tümör ayırıcı tanısında önemlidir."
+    },
+    {
+      "id": "k6-014",
+      "topic": "Göz patolojisi",
+      "prompt": "Kataraktın temel anatomik değişikliği hangisidir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retinanın pigment epitelinden ayrılması"
+        },
+        {
+          "id": "b",
+          "text": "Optik sinir başında çukurlaşma"
+        },
+        {
+          "id": "c",
+          "text": "Korneada akut pürülan ülser"
+        },
+        {
+          "id": "d",
+          "text": "Lensin saydamlığının kaybı"
+        },
+        {
+          "id": "e",
+          "text": "Vitreus içinde yeni damarların oluşması"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Katarakt lens opasifikasyonudur. Bu durum glokom ve retina dekolmanından anatomik ve patofizyolojik olarak farklıdır."
+    },
+    {
+      "id": "k6-015",
+      "topic": "Göz patolojisi",
+      "prompt": "Glokomun görme kaybına yol açan temel yapısal özelliği nedir?",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lens liflerinde yalnız opasifikasyon"
+        },
+        {
+          "id": "b",
+          "text": "Konjonktival goblet hücre artışı"
+        },
+        {
+          "id": "c",
+          "text": "Retinanın pigment epitelinden ayrılması"
+        },
+        {
+          "id": "d",
+          "text": "İris stromasında yalnız pigment birikimi"
+        },
+        {
+          "id": "e",
+          "text": "Retinal gangliyon hücreleri ve optik sinir liflerinde progresif kayıp"
+        }
+      ],
+      "correct": "e",
+      "explanation": "Glokom optik nöropatidir; optik sinir başında karakteristik değişiklikler ve görme alanı kaybı gelişebilir. Yüksek göz içi basıncı önemli bir risk faktörüdür, zorunlu bir koşul değildir."
+    },
+    {
+      "id": "k6-016",
+      "topic": "Göz patolojisi",
+      "prompt": "Proliferatif diyabetik retinopatide retinal neovaskülarizasyon gelişebilir.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Retinal iskemi anjiyojenik sinyalleri artırabilir. Yeni damarlar kanama ve traksiyonel komplikasyonlara katkıda bulunabilir."
+    },
+    {
+      "id": "k6-017",
+      "topic": "Kemik tümörleri",
+      "prompt": "Kemik tümörünün matriksinde herhangi bir kemik parçası görülmesi tek başına osteosarkom tanısı koydurur.",
+      "type": "tf",
+      "options": [
+        {
+          "id": "d",
+          "text": "Doğru"
+        },
+        {
+          "id": "y",
+          "text": "Yanlış"
+        }
+      ],
+      "correct": "y",
+      "explanation": "Malign osteoidin doğrudan neoplastik hücrelerce üretildiğinin gösterilmesi gerekir. Reaktif veya hapsolmuş normal kemik tanı koydurmaz."
+    },
+    {
+      "id": "k6-018",
+      "topic": "Kemik ve göz",
+      "prompt": "Lezyonu en karakteristik temel değişikliği ile eşleştirin.",
+      "type": "matching",
+      "pairs": [
+        {
+          "left": "Osteomalazi",
+          "right": "Osteoid mineralizasyonunda yetersizlik"
+        },
+        {
+          "left": "Osteoporoz",
+          "right": "Kemik kütlesinde azalma"
+        },
+        {
+          "left": "Katarakt",
+          "right": "Lens opasifikasyonu"
+        },
+        {
+          "left": "Glokom",
+          "right": "Optik sinir liflerinin progresif kaybı"
+        }
+      ],
+      "explanation": "Benzer işlev kayıplarına farklı anatomik ve hücresel mekanizmalar yol açar. Bu farklar tanıyı daha kalıcı hale getirir."
+    }
+  ]
+}

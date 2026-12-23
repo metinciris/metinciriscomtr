@@ -1,12 +1,18 @@
 import React from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { Download, ExternalLink } from 'lucide-react';
+import { KurulQuiz } from '../components/KurulQuiz';
+import type { QuizQuestion } from '../components/kurulQuizLogic';
+import quizBankData from '../data/kurulQuizBank.json';
+
+const quizBank = quizBankData as unknown as Record<string, QuizQuestion[]>;
 
 export function Donem3() {
   const kurulData = [
     {
       emoji: '🧩',
       title: 'Kurul 2',
+      quizKey: '2',
       lessons: [
         {
           name: 'Hemodinamik bozuklukların patolojisi (1 ve 2)',
@@ -33,6 +39,7 @@ export function Donem3() {
     {
       emoji: '🫀',
       title: 'Kurul 3',
+      quizKey: '3',
       lessons: [
         {
           name: 'Nazal Kavite, Paranazal Sinüsler, Nazofarenks ve Larenks Patolojisi',
@@ -52,6 +59,7 @@ export function Donem3() {
     {
       emoji: '🧫',
       title: 'Kurul 4',
+      quizKey: '4',
       lessons: [
         {
           name: 'Karaciğerin Yapısal Bozuklukları, Kistik Hastalıkları / Hepatitlerin Patolojisi / Karaciğer Tümörlerinin Patolojisi / Siroz Patolojisi / Karaciğerin Bakteriyel, Parazitik ve Damarsal Hastalıkları / Safra Kesesi ve Karaciğer Dışı Safra Yolları Patolojisi / Ekzokrin Pankreas Hastalıkları Patolojisi / Pankreas Tümörleri Patolojisi',
@@ -71,6 +79,7 @@ export function Donem3() {
     {
       emoji: '🧠',
       title: 'Kurul 5',
+      quizKey: '5',
       lessons: [
         {
           name: 'Glomerüler Hastalıkların Patolojisi / Tubulus ve İnterstisyel Böbrek Hastalıklarının Patolojisi',
@@ -96,6 +105,7 @@ export function Donem3() {
     {
       emoji: '🦴',
       title: 'Kurul 6',
+      quizKey: '6',
       lessons: [
         {
           name: 'SSS\'nin Vasküler Hastalıklarının Patolojisi',
@@ -218,6 +228,7 @@ export function Donem3() {
                   </div>
                 </div>
               ))}
+              <KurulQuiz title={kurul.title} bank={quizBank[kurul.quizKey] ?? []} />
             </div>
           </div>
         ))}
