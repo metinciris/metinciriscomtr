@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T09:10:08.130139+00:00",
+  "generated_at": "2026-12-23T08:55:15.936549+00:00",
   "entries": {
     "156c7b1175ac86fca9950722": {
       "title": "Meme Kanserinde Tedavi Eşiklerine Yakın Patolojik Tümör Boyutu Bildiriminin Klinik Etkisi.",
@@ -82,15 +82,6 @@
       "engine": "ema-lightning",
       "file": "64f318ab9bf963ffc1444d6b.mp3",
       "generated_at": "2026-12-06T10:34:14.329939+00:00"
-    },
-    "a84188ed1ed56a3f62a0789a": {
-      "title": "Tamamlayıcı Tedaviden Triyaj'a: Erişkin Tip Diffüz Gliomalarda DSÖ CNS5 İş Akışlarını Geliştirmek İçin qPCR ile Tespit Edilebilir Bir Metilasyon Paneli.",
-      "journal": "Modern Pathology",
-      "pmid": "43119208",
-      "fingerprint": "561b84a66023409d2fb1457bdeac6c29e02162fdbb88ef213bd1b99b608c2bc9",
-      "engine": "ema-lightning",
-      "file": "a84188ed1ed56a3f62a0789a.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
     "bcd81587840471be138d124e": {
       "title": "Lokal olarak ilerlemiş rektal kanserde neoadjuvant tedavi yanıtını tahmin etmek için moleküler, uzamsal ve yapay zeka destekli teknolojiler.",
@@ -614,6 +605,15 @@
       "file": "5f64bb5d3152857c0e9c6dff.mp3",
       "generated_at": "2026-12-12T17:01:11.155101+00:00"
     },
+    "95372c4262d24c94c3a40d06": {
+      "title": "Safra kesesinin histolojik değerlendirmesi ile ilişkili safra kanalı patolojisinin izole safra taşı hastalığından ayırt edilmesi: Retrospektif kesitsel bir çalışma.",
+      "journal": "Human Pathology",
+      "pmid": "43205852",
+      "fingerprint": "e2b34ec25161b370bc3ded433bc56a15f97a08484b62c4e29694d4a5d9d9b757",
+      "engine": "ema-lightning",
+      "file": "95372c4262d24c94c3a40d06.mp3",
+      "generated_at": "2026-12-22T09:10:08.130139+00:00"
+    },
     "8e4f856bda02f7f369ceeb86": {
       "title": "Mesane kanserinin histolojik alt tiplerinin (varyantlarının) güncel sınıflandırması: Son gelişmeler ve tanısal zorluklar.",
       "journal": "Human Pathology",
@@ -938,33 +938,6 @@
       "file": "ca29f38f524681148d157f7c.mp3",
       "generated_at": "2026-11-20T10:11:41.073410+00:00"
     },
-    "87192ace98cdf36675858750": {
-      "title": "İleri evre yüksek dereceli seröz over kanserinde merkezi olmayan homolog rekombinasyon eksikliği (HRD) testi: Fas'tan gerçek dünya uygulaması ve moleküler profilleme.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43161670",
-      "fingerprint": "0cb6a7bbbc82ecb04324dfc0babeca312934d5a0e180760827f2ecacd45ce585",
-      "engine": "ema-lightning",
-      "file": "87192ace98cdf36675858750.mp3",
-      "generated_at": "2026-12-11T18:23:29.007015+00:00"
-    },
-    "15eda6e0242c3a4bd26c6311": {
-      "title": "Castleman hastalığı ile ilişkili ve paraneoplastik pemfigus ile komplike olmuş foliküler dendritik hücre sarkomu: altı vakanın retrospektif analizi.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43188247",
-      "fingerprint": "6e1aabf7b545b1cc2c6d5f0e5f750c96b6abe43566603bcde87ef5a939dbc5bc",
-      "engine": "ema-lightning",
-      "file": "15eda6e0242c3a4bd26c6311.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "b3b762f819c2dc6300a828bf": {
-      "title": "At nalı böbreklerdeki maligniteler: güncel bir inceleme.",
-      "journal": "Diagnostic Pathology",
-      "pmid": "43145490",
-      "fingerprint": "88e2b6a63125548177f5a3d51baf924525876044b346a290192354166f17ee9e",
-      "engine": "ema-lightning",
-      "file": "b3b762f819c2dc6300a828bf.mp3",
-      "generated_at": "2026-12-08T13:26:36.768353+00:00"
-    },
     "3d25e49c640c333c61dfd691": {
       "title": "Skuamöz astarlı kist ile ilişkili meme metaplastik skuamöz hücreli karsinomu: Potansiyel olarak ayrı bir klinikopatolojik alt grup.",
       "journal": "Annals of Diagnostic Pathology",
@@ -1055,32 +1028,59 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "e3eb6d9f58ef7d0d8d4fcc56": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: homolog rekombinasyon eksikliğinin ve moleküler heterojenliğin yüksek sıklığı.",
+    "db17779262ab2f419049b9a8": {
+      "title": "Rahim gövdesinin pilomatriks benzeri yüksek dereceli endometrioid karsinomunun sitolojik özellikleri: dört olgu serisi ve literatür taraması.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43224496",
+      "fingerprint": "1aaeeb51e89113e7cd1d01cf94e665f9c3c6174d0f8b4a945618d1ca328e28a9",
+      "engine": "ema-lightning",
+      "file": "db17779262ab2f419049b9a8.mp3",
+      "generated_at": "2026-12-23T08:55:15.936549+00:00"
+    },
+    "b26f120da55f34187c90eb08": {
+      "title": "Bethesda II benign tiroid sitolojisi olan ve cerrahi olarak tedavi edilen hastalarda ameliyat sonrası malignite ile ilişkili faktörler.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43224490",
+      "fingerprint": "733907f157892e0e810da1ccb59f5308ead51cf720120cb1d1a73e800e23debe",
+      "engine": "ema-lightning",
+      "file": "b26f120da55f34187c90eb08.mp3",
+      "generated_at": "2026-12-23T08:55:15.936549+00:00"
+    },
+    "b070bdf57b324b033ecda446": {
+      "title": "Deri Melanositik Tümörlerinde İntergenik ve Protein Kodlayan Partner MAP3K8 Yeniden Düzenlemelerinin Klinikopatolojik ve Genomik Karşılaştırması.",
+      "journal": "Modern Pathology",
+      "pmid": "43223255",
+      "fingerprint": "8bf6c7afae422df257a3d437497a1f8630be465f45e25cf71d81848e53f4bea5",
+      "engine": "ema-lightning",
+      "file": "b070bdf57b324b033ecda446.mp3",
+      "generated_at": "2026-12-23T08:55:15.936549+00:00"
+    },
+    "0df220742a1fb3934ed7633f": {
+      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: yüksek oranda homolog rekombinasyon eksikliği ve moleküler heterojenite.",
       "journal": "Histopathology",
       "pmid": "42697596",
-      "fingerprint": "ec563d879c935a4493b05d9cec5edd072ab134bba432327f690a97dca428d243",
+      "fingerprint": "3708558ee7db68cb43b9c089e6cdc525468e0ca331d5c440db1d3014987bd304",
       "engine": "ema-lightning",
-      "file": "e3eb6d9f58ef7d0d8d4fcc56.mp3",
-      "generated_at": "2026-12-22T09:10:08.130139+00:00"
+      "file": "0df220742a1fb3934ed7633f.mp3",
+      "generated_at": "2026-12-23T08:55:15.936549+00:00"
     },
-    "be3cc8141d250c6f0a40a00d": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
+    "428657271eb2fdd98b3a65a4": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
       "journal": "Archives of Pathology & Laboratory Medicine",
       "pmid": "43042959",
-      "fingerprint": "0d781a65b1a5acfb418bce14ffbd9d7f3b776a94cd7bcb13eb2f46bb14d62dee",
+      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
       "engine": "ema-lightning",
-      "file": "be3cc8141d250c6f0a40a00d.mp3",
-      "generated_at": "2026-12-22T09:10:08.130139+00:00"
+      "file": "428657271eb2fdd98b3a65a4.mp3",
+      "generated_at": "2026-12-23T08:55:15.936549+00:00"
     },
-    "95372c4262d24c94c3a40d06": {
-      "title": "Safra kesesinin histolojik değerlendirmesi ile ilişkili safra kanalı patolojisinin izole safra taşı hastalığından ayırt edilmesi: Retrospektif kesitsel bir çalışma.",
-      "journal": "Human Pathology",
-      "pmid": "43205852",
-      "fingerprint": "e2b34ec25161b370bc3ded433bc56a15f97a08484b62c4e29694d4a5d9d9b757",
+    "321771e6d93a5d5ac4c95403": {
+      "title": "Primer over karsinoidi: 7 vakanın klinikopatolojik analizi.",
+      "journal": "Diagnostic Pathology",
+      "pmid": "43224509",
+      "fingerprint": "660561d62d891bf0caa7e047df1af07933258f830580a6b9670efccc70c40823",
       "engine": "ema-lightning",
-      "file": "95372c4262d24c94c3a40d06.mp3",
-      "generated_at": "2026-12-22T09:10:08.130139+00:00"
+      "file": "321771e6d93a5d5ac4c95403.mp3",
+      "generated_at": "2026-12-23T08:55:15.936549+00:00"
     }
   }
 }
