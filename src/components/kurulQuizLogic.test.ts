@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQuiz, isAnswerComplete, isAnswerCorrect, shuffle } from './kurulQuizLogic';
+import { buildQuiz, buildMixedQuiz, buildWrongRetry, canBuildMixedQuiz, isAnswerComplete, isAnswerCorrect, shuffle, MIXED_KURUL_KEYS } from './kurulQuizLogic';
 import type { QuizQuestion } from './kurulQuizLogic';
 
 const choice: QuizQuestion = { id: 'c', type: 'mcq', prompt: 'Test', explanation: 'Explanation', options: [{id:'a',text:'A'},{id:'b',text:'B'},{id:'c',text:'C'},{id:'d',text:'D'},{id:'e',text:'E'}], correct:'b' };
@@ -35,5 +35,41 @@ describe('Kurul self assessment logic', () => {
     expect(isAnswerComplete(matching,{kind:'matching',byLeft:{0:'Two',1:'One',2:'Three'}})).toBe(true);
     expect(isAnswerCorrect(matching,{kind:'matching',byLeft:{0:'Two',1:'One',2:'Three'}})).toBe(false);
     expect(isAnswerCorrect(matching,{kind:'matching',byLeft:{0:'One',1:'Two',2:'Three'}})).toBe(true);
+  });
+});
+
+describe('mixed Kurul practice and wrong-answer repeat', () => {
+  const mixedBank = Object.fromEntries(MIXED_KURUL_KEYS.map(k => [k, Array.from({length:8}, (_,i)=>({...choice,id:k+'-'+i}))]));
+  it('draws exactly 4 questions from each of the five Kurul banks and globally shuffles', () => {
+    const original = JSON.stringify(mixedBank);
+    const round = buildMixedQuiz(mixedBank, () => 0);
+    const counts = MIXED_KURUL_KEYS.map(k=>round.filter(q=>q.question.id.startsWith(k+'-')).length);
+    expect(round.length).toBe(20);
+    expect(new Set(round.map(q=>q.question.id)).size).toBe(20);
+    expect(counts).toEqual([4,4,4,4,4]);
+    expect(round[0].question.id.startsWith('2-')).toBe(true);
+    expect(round[3].question.id.startsWith('3-')).toBe(true);
+    expect(JSON.stringify(mixedBank)).toBe(original);
+  });
+  it('refuses an unbalanced or ambiguous bank rather than silently serving an incorrect total', () => {
+    expect(canBuildMixedQuiz({...mixedBank,'6':mixedBank['6'].slice(0,3)})).toBe(false);
+    expect(buildMixedQuiz({...mixedBank,'6':mixedBank['6'].slice(0,3)})).toEqual([]);
+    expect(canBuildMixedQuiz({...mixedBank,'5':mixedBank['2']})).toBe(false);
+  });
+  it('retries only previous wrong answers, regenerates option orders, and supports successive smaller retries', () => {
+    const round = buildQuiz([choice, matching, {...choice,id:'other'}],3,()=>0);
+    const wrong = buildWrongRetry(round,[false,true,false],()=>.9999);
+    const expected = [round[0].question.id,round[2].question.id].sort();
+    expect(wrong.map(q=>q.question.id).sort()).toEqual(expected);
+    expect(wrong.length).toBe(2);
+    const oldChoice = round.find(x=>x.question.type==='mcq' && expected.includes(x.question.id))!;
+    const newChoice = wrong.find(x=>x.question.id===oldChoice.question.id)!;
+    expect(newChoice.choices.map(x=>x.id)).not.toEqual(oldChoice.choices.map(x=>x.id));
+    const chain = buildWrongRetry(wrong,[true,false],()=>0);
+    expect(chain.map(q=>q.question.id)).toEqual([wrong[1].question.id]);
+    expect(buildWrongRetry(chain,[true])).toEqual([]);
+  });
+  it('does not treat an unanswered question as a wrong result', () => {
+    expect(buildWrongRetry(buildQuiz([choice,matching],2),[])).toEqual([]);
   });
 });

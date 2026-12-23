@@ -232,6 +232,7 @@ export function Donem3() {
             </div>
           </div>
         ))}
+        <KurulQuiz title="Bütün kurullardan karma tekrar" mixedBanks={quizBank} />
       </div>
 
       {/* Alt Bilgilendirme */}

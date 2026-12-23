@@ -57,3 +57,32 @@ export function isAnswerCorrect(question: QuizQuestion, answer: QuizAnswer): boo
     ? answer.kind === 'matching' && question.pairs.every((pair, index) => answer.byLeft[index] === pair.right)
     : answer.kind === 'choice' && answer.id === question.correct;
 }
+
+export const MIXED_KURUL_KEYS = ['2', '3', '4', '5', '6'] as const;
+export const MIXED_QUESTIONS_PER_KURUL = 4;
+export type MixedKurulBanks = Readonly<Record<string, readonly QuizQuestion[] | undefined>>;
+
+export function canBuildMixedQuiz(banks: MixedKurulBanks): boolean {
+  const allIds = new Set<string>();
+  for (const key of MIXED_KURUL_KEYS) {
+    const ids = new Set((banks[key] ?? []).map(question => question.id));
+    if (ids.size < MIXED_QUESTIONS_PER_KURUL) return false;
+    for (const id of ids) {
+      // Individual banks can contain duplicate rows, but an ID must identify
+      // just one Kurul to guarantee exactly four unique questions per group.
+      if (allIds.has(id)) return false;
+      allIds.add(id);
+    }
+  }
+  return true;
+}
+
+export function buildMixedQuiz(banks: MixedKurulBanks, rng: () => number = Math.random): QuizRoundQuestion[] {
+  if (!canBuildMixedQuiz(banks)) return [];
+  return shuffle(MIXED_KURUL_KEYS.flatMap(k => buildQuiz(banks[k] ?? [], MIXED_QUESTIONS_PER_KURUL, rng)), rng);
+}
+
+export function buildWrongRetry(round: readonly QuizRoundQuestion[], results: readonly boolean[], rng: () => number = Math.random): QuizRoundQuestion[] {
+  const wrong = round.filter((_, index) => results[index] === false).map(item => item.question);
+  return buildQuiz(wrong, wrong.length, rng);
+}

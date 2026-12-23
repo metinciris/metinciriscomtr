@@ -47,3 +47,8 @@
 .kurul-quiz-finish .kurul-quiz-total{font-size:23px;color:#234741;font-weight:700}.kurul-quiz-total strong{font-size:31px;color:#176a58}
 @media(max-width:480px){.kurul-quiz-summary{gap:8px;padding:12px}.kurul-quiz-icon{width:34px;height:34px;flex-basis:34px}.kurul-quiz-icon svg{width:20px;height:20px}.kurul-quiz-summary-copy strong{font-size:14px}.kurul-quiz-badge{font-size:11px;padding:4px 7px}.kurul-quiz-pair{grid-template-columns:1fr;gap:6px}.kurul-quiz-option{padding:9px 10px;gap:8px}.kurul-quiz-primary{width:100%}}
 @media(prefers-reduced-motion:reduce){.kurul-quiz-chevron,.kurul-quiz-track>span{transition:none}}
+
+.kurul-quiz-finish-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:13px}
+.kurul-quiz-secondary{background:#fff;border:1px solid #176a58;color:#176a58}
+.kurul-quiz-secondary:not(:disabled):hover{background:#e7f4ee;color:#105646}
+.kurul-quiz-retry-label{margin:12px 0 0;color:#6d5424;font-size:12px;font-weight:750}
