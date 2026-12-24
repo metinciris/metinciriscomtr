@@ -1097,6 +1097,38 @@
       "fingerprint": "451cd3569d44f0dea735d1dc73bb48aa58c9d30e1427f5fe90d24b7896a5af98",
       "file": "be3cc8141d250c6f0a40a00d.mp3",
       "generated_at": "2026-11-24T09:30:25.321921+00:00"
+    },
+    "f1702aa57f81a45de54838f9": {
+      "title": "\"Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Karşı Kıyaslanması\" başlıklı makaleye yanıt.",
+      "journal": "Modern Pathology",
+      "pmid": "43227799",
+      "fingerprint": "1cbef20f2755c5afbf3775e870c7437cef0d89615fe2bcfb434caac65b9f245e",
+      "file": "f1702aa57f81a45de54838f9.mp3",
+      "generated_at": "2026-12-24T05:54:51.293647+00:00"
+    },
+    "5bb99741a5346276ac0eda3a": {
+      "title": "Kasılma stresi aracılığıyla oluşan ErbB2-ERK-YAP ekseni, mesane kanserinde epitel-mezenkimal geçişi ve metastazı destekler: terapötik çıkarımlar.",
+      "journal": "The Journal of Pathology",
+      "pmid": "43229578",
+      "fingerprint": "28a20eafa43f40632018177ba947f097b787c072214fc50526c45176aa63fe38",
+      "file": "5bb99741a5346276ac0eda3a.mp3",
+      "generated_at": "2026-12-24T05:54:51.293647+00:00"
+    },
+    "1fed8b43605e758759e3d1b1": {
+      "title": "Serum protein elektroforezi ve immünofiksasyonda terapötik monoklonal antikor girişiminin yönetimi: mevcut yaklaşımlar, gelişmekte olan teknolojiler ve gelecekteki zorluklar.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43229647",
+      "fingerprint": "3e7e73f9dde328d46af6f42684c237770f299cd3a8d02d53da2f553ba7a2ca8b",
+      "file": "1fed8b43605e758759e3d1b1.mp3",
+      "generated_at": "2026-12-24T05:54:51.293647+00:00"
+    },
+    "57c51d91288850a02e62ad3b": {
+      "title": "WHO 6. baskı sınıflandırması ışığında geleneksel kolorektal adenomların yeniden değerlendirilmesi: Geleneksel tırtıklı adenomlar sandığımız kadar nadir mi?",
+      "journal": "Human Pathology",
+      "pmid": "43198798",
+      "fingerprint": "772a631a014f5fd4f618a638a79e07ac0fc994d94917e7521eb488e95a667728",
+      "file": "57c51d91288850a02e62ad3b.mp3",
+      "generated_at": "2026-12-24T05:54:51.293647+00:00"
     }
   }
 }
