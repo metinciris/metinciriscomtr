@@ -1081,6 +1081,22 @@
       "engine": "ema-lightning",
       "file": "0df220742a1fb3934ed7633f.mp3",
       "generated_at": "2026-12-25T09:12:57.491018+00:00"
+    },
+    "5838401f79c2fdcc42c379e8": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+      "journal": "The Journal of Pathology",
+      "pmid": "42773405",
+      "fingerprint": "824d402f2cbee238556f803adfd63b151f0eacbb0fbcc1cbc0bdc993036e350d",
+      "file": "5838401f79c2fdcc42c379e8.mp3",
+      "generated_at": "2026-12-25T09:30:31.221915+00:00"
+    },
+    "e3eb6d9f58ef7d0d8d4fcc56": {
+      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: homolog rekombinasyon eksikliğinin ve moleküler heterojenliğin yüksek sıklığı.",
+      "journal": "Histopathology",
+      "pmid": "42697596",
+      "fingerprint": "d60e022d35162ce897e37761d19bda53d4ef25e67d4c0bc549e221c9c48634d1",
+      "file": "e3eb6d9f58ef7d0d8d4fcc56.mp3",
+      "generated_at": "2026-12-25T09:30:31.221915+00:00"
     }
   }
 }
