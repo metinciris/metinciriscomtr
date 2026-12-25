@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { BookOpenCheck, ChevronDown, CheckCircle2, XCircle, RotateCcw, ExternalLink, ZoomIn } from 'lucide-react';
 import type { QuizAnswer, QuizQuestion, QuizRoundQuestion, MixedKurulBanks } from './kurulQuizLogic';
 import { buildQuiz, buildMixedQuiz, buildWrongRetry, canBuildMixedQuiz, MIXED_KURUL_KEYS, MIXED_QUESTIONS_PER_KURUL, isAnswerComplete, isAnswerCorrect } from './kurulQuizLogic';
+import { getKurulQuizReading } from './kurulQuizReadings';
 import './KurulQuiz.css';
 
 function focusVisibleHeading(element: HTMLHeadingElement | null) {
@@ -45,6 +46,7 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
   useEffect(() => { focusVisibleHeading(heading.current); }, []);
   const complete = isAnswerComplete(question, answer);
   const correct = submitted && isAnswerCorrect(question, answer);
+  const reading = correct ? getKurulQuizReading(question.id) : undefined;
   const submit = () => {
     if (!complete || checked.current) return;
     checked.current = true;
@@ -110,6 +112,7 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
             <p><b>Doğru cevap:</b> {question.options.find(option => option.id === question.correct)?.text}</p>}
           <p>{question.explanation}</p>
           {questionImage && <a className="kurul-quiz-slide-link" href={questionImage.slideUrl} target="_blank" rel="noopener noreferrer">Sanal preparatı aç <ExternalLink size={15} aria-hidden="true" /></a>}
+          {reading && <a className="kurul-quiz-slide-link" href={reading.path} target="_blank" rel="noopener noreferrer">Blogda devamı: {reading.title} <ExternalLink size={15} aria-hidden="true" /></a>}
           <button type="button" className="kurul-quiz-primary" onClick={onNext}>{index + 1 === total ? 'Sonucumu gör' : 'Sonraki soru'}</button>
         </div>}
     </div>
