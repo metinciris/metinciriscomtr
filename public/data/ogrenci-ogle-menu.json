@@ -1,13 +1,7 @@
 {
-  "date": "25.12.2026",
-  "items": [
-    "KÖYLÜ ÇORBASI",
-    "TERBİYELİ KÖFTE",
-    "MEYANE PİLAVI",
-    "ÇİKOLATALI PUDİNG",
-    "KÖYLÜ ÇORBASI"
-  ],
-  "kcal": "1200",
+  "date": "26.12.2026",
+  "items": [],
+  "kcal": null,
   "source": "https://w3.sdu.edu.tr/aylik-yemek-listesi?dosya=yemekler_ogle&tur=2",
-  "updatedAt": "2026-12-25T14:57:30.784Z"
+  "updatedAt": "2026-12-26T11:13:21.797Z"
 }
