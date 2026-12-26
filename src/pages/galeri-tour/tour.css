@@ -102,3 +102,8 @@
 .sea-three-canvas{touch-action:pan-y;cursor:grab}.sea-three-canvas.is-dragging{cursor:grabbing}
 .chart{background-image:radial-gradient(circle at 16% 22%,#80542212 0 1px,transparent 2px),radial-gradient(circle at 72% 73%,#865b2320 0 1px,transparent 2px),linear-gradient(115deg,#f3deb0,#fff0c8 50%,#e9c88d);background-size:13px 17px,29px 23px,100% 100%}
 @media(max-width:690px){.sea-scene,.hero.playing .sea-scene{aspect-ratio:1.8}.scene-caption{top:auto;bottom:5px;left:5px}}
+/* Same 3D models rendered as stills while the graphics engine loads, or in
+   WebGL-disabled browsers. The adventure and its checkpoints never change. */
+.sea-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:0;opacity:1;transition:opacity .25s;background:linear-gradient(#70bcad,#31a69f)}
+.sea-scene.has-three .sea-still{opacity:0}
+@media(prefers-reduced-motion:reduce){.sea-still{transition:none}}

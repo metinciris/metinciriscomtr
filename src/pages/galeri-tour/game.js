@@ -11,6 +11,7 @@ export function mountGalleryTour(root) {
  const title = root.getElementById('hero-title'), kicker = root.getElementById('hero-kicker');
  const intro = root.getElementById('hero-intro'), reset = root.getElementById('reset');
  const map = root.getElementById('route-map'), sea = root.querySelector('.sea-scene');
+ const still=sea?.querySelector('.sea-still');
  let scene3d = null, disposed = false;
  const fresh = () => ({i:-1, mode:'intro', solved:false, tries:[], hint:false});
  let state = fresh(), sailing = false, persisted = true, timer;
@@ -35,7 +36,11 @@ export function mountGalleryTour(root) {
    return '<p class="tour-reading"><a href="'+safe(article.path)+'" target="_blank" rel="noopener noreferrer">Blogda devamı: '+safe(article.title)+'</a></p>';
  };
  function displayScene(sailingNow = false, dock = false) {
-   scene3d?.update({mode:sailingNow&&!dock?'case':state.mode,stage:Math.max(0,portFor(state.i)),sailing:sailingNow,dock});
+   const stage=Math.max(0,portFor(state.i)),phase=sailingNow&&!dock?'case':state.mode;
+   const art=phase==='treasure'?'korsan-hazine':dock||phase==='port'?'korsan-ada-'+(stage+1):phase==='intro'?'korsan-liman':'korsan-deniz';
+   const src='/galeri-turu/'+art+'.webp';
+   if(still&&still.getAttribute('src')!==src)still.setAttribute('src',src);
+   scene3d?.update({mode:phase,stage,sailing:sailingNow,dock});
  }
  function renderChart(badgeCount, finished) {
    const marks=ports.slice(0,badgeCount).map(p=>'<span class="chart-island" title="'+safe(p.name)+'"><span aria-hidden="true">✦</span> '+safe(p.name)+'</span>').join('');
@@ -129,7 +134,7 @@ export function mountGalleryTour(root) {
    state = fresh(); save(); render(true);
  });
  render();
- // Lazy load only on /galeri/. The illustrated backdrop stays if 3D is
+ // Lazy load only on /galeri/. The still render of the same 3D scene stays if WebGL is
  // unavailable; it is not a second game, and all controls remain identical.
  if (sea) import('./sea3d.js').then(({mountSea3D})=>{
    if(disposed)return;
