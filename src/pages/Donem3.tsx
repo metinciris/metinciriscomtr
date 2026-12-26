@@ -2,12 +2,15 @@ import React from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { Download, ExternalLink } from 'lucide-react';
 import { KurulQuiz } from '../components/KurulQuiz';
+import { useWrongNotebook } from '../components/kurulWrongNotebook';
 import type { QuizQuestion } from '../components/kurulQuizLogic';
 import quizBankData from '../data/kurulQuizBank.json';
 
 const quizBank = quizBankData as unknown as Record<string, QuizQuestion[]>;
+const allQuestions = Object.values(quizBank).flat();
 
 export function Donem3() {
+  const notebook = useWrongNotebook(allQuestions);
   const kurulData = [
     {
       emoji: '🧩',
@@ -164,6 +167,10 @@ export function Donem3() {
         </div>
       </div>
 
+      <div className="mb-8" id="yanlislarim-defteri">
+        <KurulQuiz title="Yanlışlarım Defteri" bank={notebook.bank} notebook={{ persistent: notebook.persistent, clear: notebook.clear }} onQuestionResult={notebook.record} />
+      </div>
+
       {/* Kurullar */}
       <div className="space-y-8">
         {kurulData.map((kurul, kurulIndex) => (
@@ -228,11 +235,11 @@ export function Donem3() {
                   </div>
                 </div>
               ))}
-              <KurulQuiz title={kurul.title} bank={quizBank[kurul.quizKey] ?? []} />
+              <KurulQuiz title={kurul.title} bank={quizBank[kurul.quizKey] ?? []} onQuestionResult={notebook.record} />
             </div>
           </div>
         ))}
-        <KurulQuiz title="Bütün kurullardan karma tekrar" mixedBanks={quizBank} />
+        <KurulQuiz title="Bütün kurullardan karma tekrar" mixedBanks={quizBank} onQuestionResult={notebook.record} />
       </div>
 
       {/* Alt Bilgilendirme */}

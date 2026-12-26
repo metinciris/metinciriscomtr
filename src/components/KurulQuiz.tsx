@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { BookOpenCheck, ChevronDown, CheckCircle2, XCircle, RotateCcw, ExternalLink, ZoomIn } from 'lucide-react';
+import { BookOpenCheck, ChevronDown, CheckCircle2, XCircle, RotateCcw, ExternalLink, ZoomIn, NotebookPen } from 'lucide-react';
 import type { QuizAnswer, QuizQuestion, QuizRoundQuestion, MixedKurulBanks } from './kurulQuizLogic';
 import { buildQuiz, buildMixedQuiz, buildWrongRetry, canBuildMixedQuiz, MIXED_KURUL_KEYS, MIXED_QUESTIONS_PER_KURUL, isAnswerComplete, isAnswerCorrect } from './kurulQuizLogic';
 import { getKurulQuizReading } from './kurulQuizReadings';
@@ -21,18 +21,20 @@ type Session = {
   index: number;
   correct: number;
   results: boolean[];
-  mode: 'normal' | 'wrong';
+  mode: 'normal' | 'wrong' | 'notebook';
 };
 
 function makeInitialAnswer(question: QuizQuestion): QuizAnswer {
   return question.type === 'matching' ? { kind: 'matching', byLeft: {} } : { kind: 'choice', id: '' };
 }
 
-function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
+function ActiveQuestion({ round, index, total, score, notebookActive, notebookEnabled, onResult, onNext }: {
   round: QuizRoundQuestion;
   index: number;
   total: number;
   score: number;
+  notebookActive?: boolean;
+  notebookEnabled?: boolean;
   onResult: (correct: boolean) => void;
   onNext: () => void;
 }) {
@@ -111,6 +113,8 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
           {question.type === 'matching' ? <ul>{question.pairs.map((pair, i) => <li key={i}>{pair.left} → {pair.right}</li>)}</ul> :
             <p><b>Doğru cevap:</b> {question.options.find(option => option.id === question.correct)?.text}</p>}
           <p>{question.explanation}</p>
+          {notebookEnabled && !correct && <p className="kurul-quiz-notebook-note">Yanlışlarım Defteri’nde tekrar edilecek.</p>}
+          {correct && notebookActive && <p className="kurul-quiz-notebook-note">Bu soru defterden çıkarıldı.</p>}
           {questionImage && <a className="kurul-quiz-slide-link" href={questionImage.slideUrl} target="_blank" rel="noopener noreferrer">Sanal preparatı aç <ExternalLink size={15} aria-hidden="true" /></a>}
           {reading && <a className="kurul-quiz-slide-link" href={reading.path} target="_blank" rel="noopener noreferrer">Blogda devamı: {reading.title} <ExternalLink size={15} aria-hidden="true" /></a>}
           <button type="button" className="kurul-quiz-primary" onClick={onNext}>{index + 1 === total ? 'Sonucumu gör' : 'Sonraki soru'}</button>
@@ -119,9 +123,14 @@ function ActiveQuestion({ round, index, total, score, onResult, onNext }: {
   </div>;
 }
 
-export function KurulQuiz({ title, bank = [], mixedBanks }: { title: string; bank?: readonly QuizQuestion[]; mixedBanks?: MixedKurulBanks }) {
+type NotebookOptions = { persistent: boolean; clear: () => void };
+export function KurulQuiz({ title, bank = [], mixedBanks, notebook, onQuestionResult }: {
+  title: string; bank?: readonly QuizQuestion[]; mixedBanks?: MixedKurulBanks;
+  notebook?: NotebookOptions; onQuestionResult?: (questionId: string, correct: boolean) => void;
+}) {
   const [session, setSession] = useState<Session | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [confirmClear, setConfirmClear] = useState(false);
   const panelId = useId();
   const scoreRef = useRef<HTMLHeadingElement>(null);
   const finished = session !== null && session.index === session.questions.length;
@@ -131,50 +140,73 @@ export function KurulQuiz({ title, bank = [], mixedBanks }: { title: string; ban
     setAttempt(value => value + 1);
     setSession({ questions, index: 0, correct: 0, results: [], mode });
   };
-  const start = () => begin(mixedBanks ? buildMixedQuiz(mixedBanks) : buildQuiz(bank, 10), 'normal');
+  const start = () => begin(mixedBanks ? buildMixedQuiz(mixedBanks) : buildQuiz(bank, 10), notebook ? 'notebook' : 'normal');
   const retryWrong = () => {
     if (session && finished) begin(buildWrongRetry(session.questions, session.results), 'wrong');
   };
   const restart = () => {
+    if (notebook) { setSession(null); return; }
     if (session?.mode === 'wrong') {
       begin(buildQuiz(session.questions.map(item => item.question), session.questions.length), 'wrong');
     } else start();
   };
-  const record = (correct: boolean) => setSession(previous => {
-    if (!previous || previous.results.length !== previous.index) return previous;
-    return { ...previous, correct: previous.correct + Number(correct), results: [...previous.results, correct] };
-  });
+  const record = (correct: boolean) => {
+    if (session && session.results.length === session.index) {
+      const question = session.questions[session.index]?.question;
+      if (question) onQuestionResult?.(question.id, correct);
+    }
+    setSession(previous => {
+      if (!previous || previous.results.length !== previous.index) return previous;
+      return { ...previous, correct: previous.correct + Number(correct), results: [...previous.results, correct] };
+    });
+  };
   const next = () => setSession(previous => {
     if (!previous || previous.results.length !== previous.index + 1 || previous.index >= previous.questions.length) return previous;
     return { ...previous, index: previous.index + 1 };
   });
   const totalAvailable = mixedBanks ? (canBuildMixedQuiz(mixedBanks) ? MIXED_KURUL_KEYS.length * MIXED_QUESTIONS_PER_KURUL : 0) : new Set(bank.map(question => question.id)).size;
   const testLength = mixedBanks ? totalAvailable : Math.min(10, totalAvailable);
-  return <details className="kurul-quiz">
+  return <details className={"kurul-quiz" + (notebook ? " kurul-quiz-notebook" : "")}>
     <summary aria-controls={panelId} className="kurul-quiz-summary">
-      <span className="kurul-quiz-icon"><BookOpenCheck size={24} aria-hidden="true" /></span>
-      <span className="kurul-quiz-summary-copy"><strong>{mixedBanks ? title : 'Kendini Değerlendir'}</strong><span>{mixedBanks ? 'Kurul 2–6 · Her kuruldan 4 soru' : title + ' · Etkileşimli mini test'}</span></span>
-      <span className="kurul-quiz-badge">{testLength} soru</span>
+      <span className="kurul-quiz-icon">{notebook ? <NotebookPen size={24} aria-hidden="true" /> : <BookOpenCheck size={24} aria-hidden="true" />}</span>
+      <span className="kurul-quiz-summary-copy"><strong>{mixedBanks || notebook ? title : 'Kendini Değerlendir'}</strong><span>{notebook ? 'Tüm kurullar · Kişisel tekrar' : mixedBanks ? 'Kurul 2–6 · Her kuruldan 4 soru' : title + ' · Etkileşimli mini test'}</span></span>
+      <span className="kurul-quiz-badge">{notebook ? totalAvailable + ' kayıt' : testLength + ' soru'}</span>
       <ChevronDown className="kurul-quiz-chevron" size={20} aria-hidden="true" />
     </summary>
     <div id={panelId} className="kurul-quiz-body">
-      {!session ? <div className="kurul-quiz-intro">
+      {notebook && <div className="kurul-quiz-notebook-banner">
+        <strong aria-live="polite">{totalAvailable} tekrar bekleyen soru</strong>
+        <p>{notebook.persistent ? 'Yalnızca bu tarayıcıda saklanır; üyelik gerekmez. Doğru yanıtlanan soru defterden çıkar.' : 'Tarayıcı depolaması kullanılamıyor. Defter yalnızca bu sayfa açıkken saklanır.'}</p>
+      </div>}
+      {!session ? notebook ? <div className="kurul-quiz-intro">
+        <h3>{totalAvailable ? 'Eksiklerini pekiştir' : 'Defterin şu an boş'}</h3>
+        <p>{totalAvailable ? `Defterinden ${testLength} soru ile tekrar yapabilirsin.` : 'Kurul veya karma testlerinde yanlış cevapladığın sorular burada otomatik toplanır.'}</p>
+        {totalAvailable > 0 && <>
+          <button className="kurul-quiz-primary" type="button" onClick={() => { setConfirmClear(false); start(); }}>Defterden çözmeye başla</button>
+          {!confirmClear ? <button className="kurul-quiz-reset kurul-quiz-notebook-clear" type="button" onClick={() => setConfirmClear(true)}>Defteri temizle</button> : <div className="kurul-quiz-notebook-confirm">
+            <p>Bu tarayıcıdaki tüm kayıtlı yanlış sorular silinsin mi?</p>
+            <button className="kurul-quiz-primary kurul-quiz-secondary" type="button" onClick={() => { notebook.clear(); setConfirmClear(false); }}>Evet, temizle</button>
+            <button className="kurul-quiz-reset" type="button" onClick={() => setConfirmClear(false)}>Vazgeç</button>
+          </div>}
+        </>}
+      </div> : <div className="kurul-quiz-intro">
         <h3>{mixedBanks ? title : title + ' kendini değerlendirme'}</h3>
-        <p>{mixedBanks ? (totalAvailable ? 'Kurul 2–6’nın her birinden rastgele 4 olmak üzere 20 farklı soru karışık sırada sunulur.' : 'Karma test için her kuruldan en az 4 farklı soru gerekiyor.') : totalAvailable >= 10 ? 'Soru bankasından rastgele seçilen 10 soruyla bilginizi sınayın.' : totalAvailable ? 'Mevcut ' + totalAvailable + ' soruyla bilginizi sınayın.' : 'Bu kurulun soru bankası henüz hazırlanıyor.'} Her cevaptan sonra açıklamayı görebilirsiniz. Bunlar öğrenme amaçlı sorulardır, resmi sınav soruları değildir. Sonuçlar yalnızca bu ekranda kalır.</p>
+        <p>{mixedBanks ? (totalAvailable ? 'Kurul 2–6’nın her birinden rastgele 4 olmak üzere 20 farklı soru karışık sırada sunulur.' : 'Karma test için her kuruldan en az 4 farklı soru gerekiyor.') : totalAvailable >= 10 ? 'Soru bankasından rastgele seçilen 10 soruyla bilginizi sınayın.' : totalAvailable ? 'Mevcut ' + totalAvailable + ' soruyla bilginizi sınayın.' : 'Bu kurulun soru bankası henüz hazırlanıyor.'} Her cevaptan sonra açıklamayı görebilirsiniz. Bunlar öğrenme amaçlı sorulardır, resmi sınav soruları değildir. Puanlar yalnızca bu ekranda kalır; yanlış sorular bu tarayıcıdaki defterine eklenir.</p>
         {totalAvailable > 0 && <button className="kurul-quiz-primary" type="button" onClick={start}>Değerlendirmeye başla</button>}
       </div> : finished ? <div className="kurul-quiz-finish">
         <span className="kurul-quiz-finish-icon"><CheckCircle2 size={34} aria-hidden="true" /></span>
-        <h3 ref={scoreRef} tabIndex={-1}>{session.mode === 'wrong' ? 'Yanlış soruların tekrarı tamamlandı' : 'Değerlendirme tamamlandı'}</h3>
+        <h3 ref={scoreRef} tabIndex={-1}>{notebook ? 'Defter turu tamamlandı' : session.mode === 'wrong' ? 'Yanlış soruların tekrarı tamamlandı' : 'Değerlendirme tamamlandı'}</h3>
         <p className="kurul-quiz-total"><strong>{session.correct}</strong> / {session.questions.length} doğru</p>
         <p>{Math.round(100 * session.correct / session.questions.length)}% başarı · {session.questions.length-session.correct} yanlış</p>
         <div className="kurul-quiz-finish-actions">
           {session.correct < session.questions.length && <button className="kurul-quiz-primary" type="button" onClick={retryWrong}><RotateCcw size={18} aria-hidden="true" /> Yanlışlarımı tekrar çöz ({session.questions.length - session.correct} soru)</button>}
-          <button className="kurul-quiz-primary kurul-quiz-secondary" type="button" onClick={start}><RotateCcw size={18} aria-hidden="true" /> Yeni sorularla tekrar dene</button>
+          {(!notebook || totalAvailable > 0) && <button className="kurul-quiz-primary kurul-quiz-secondary" type="button" onClick={start}><RotateCcw size={18} aria-hidden="true" /> {notebook ? 'Kalan soruları çöz' : 'Yeni sorularla tekrar dene'}</button>}
+          {notebook && <button className="kurul-quiz-reset" type="button" onClick={() => setSession(null)}>Deftere dön</button>}
         </div>
       </div> : <>
-        <ActiveQuestion key={attempt + ':' + session.index} round={session.questions[session.index]} index={session.index} total={session.questions.length} score={session.correct} onResult={record} onNext={next} />
+        <ActiveQuestion key={attempt + ':' + session.index} round={session.questions[session.index]} index={session.index} total={session.questions.length} score={session.correct} notebookActive={!!notebook} notebookEnabled={!!onQuestionResult} onResult={record} onNext={next} />
         {session.mode === 'wrong' && <p className="kurul-quiz-retry-label">Yanlış soruların tekrarı</p>}
-        <button type="button" className="kurul-quiz-reset" onClick={restart}><RotateCcw size={15} aria-hidden="true" /> Baştan başla</button>
+        <button type="button" className="kurul-quiz-reset" onClick={restart}><RotateCcw size={15} aria-hidden="true" /> {notebook ? "Deftere dön" : "Baştan başla"}</button>
       </>}
     </div>
   </details>;

@@ -65,3 +65,15 @@
 .kurul-quiz-image-error a{text-decoration:underline}
 .kurul-quiz-slide-link{display:flex;width:fit-content;min-height:44px;align-items:center;gap:7px;color:inherit;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin:0 0 7px}
 @media(max-width:480px){.kurul-quiz-image-zoom{right:6px;bottom:6px;padding:6px 8px}.kurul-quiz-image-link img{max-height:340px}}
+
+/* Personal practice notebook: no server, account, or score storage. */
+.kurul-quiz-notebook{border-color:#e5d6a9;background:#fffaf0}
+.kurul-quiz-notebook .kurul-quiz-icon,.kurul-quiz-notebook .kurul-quiz-badge{background:#f3e8c5;color:#73551b}
+.kurul-quiz-notebook .kurul-quiz-summary-copy>span{color:#765b29}
+.kurul-quiz-notebook-banner{background:#fff8e7;border:1px solid #eddcaf;padding:12px 14px;border-radius:10px;margin-bottom:16px;color:#674e21}
+.kurul-quiz-notebook-banner p{font-size:13px;line-height:1.5;margin:6px 0 0;color:#6c5831}
+.kurul-quiz-notebook-note{font-weight:750}
+.kurul-quiz-notebook-clear{margin-left:12px}
+.kurul-quiz-notebook-confirm{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kurul-quiz-notebook-confirm p{flex-basis:100%;margin:0}
+@media(max-width:480px){.kurul-quiz-notebook-clear{margin-left:0}.kurul-quiz-notebook-confirm .kurul-quiz-reset{margin-top:0}}
