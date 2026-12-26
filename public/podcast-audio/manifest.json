@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-25T09:12:57.491018+00:00",
+  "generated_at": "2026-12-26T08:48:46.591523+00:00",
   "entries": {
     "f1702aa57f81a45de54838f9": {
       "title": "\"Akciğer Adenokarsinomunun Alt Tiplendirilmesi ve Derecelendirilmesinde Yapay Zeka Modelinin Doğru Karşılaştırıcıya Karşı Kıyaslanması\" başlıklı makaleye yanıt.",
@@ -56,42 +56,6 @@
       "file": "b829bc549215460c51ac6f1f.mp3",
       "generated_at": "2026-12-18T08:29:57.943099+00:00"
     },
-    "318625f42b27e54539bb6f26": {
-      "title": "İğsi Hücreli Lipomların ve Atipik İğsi Hücreli/Pleomorfik Lipomatöz Tümörlerin DNA Metilasyon Profillemesi ve Kopya Sayısı Analizi.",
-      "journal": "Modern Pathology",
-      "pmid": "43186727",
-      "fingerprint": "78aea709fd545afab70861bd4718ccd37840c4f00330ffb9f6865ed9587b59aa",
-      "engine": "ema-lightning",
-      "file": "318625f42b27e54539bb6f26.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "55e9f20a16ae44709c86d55d": {
-      "title": "SWI/SNF eksikliği olan dediferansiye endometriyal karsinomda epitel kimliğinin kaybının temelinde, izin verici, hipometile bir duruma geçiş yatmaktadır.",
-      "journal": "Modern Pathology",
-      "pmid": "43186726",
-      "fingerprint": "564812fec19a618ebe85aaba7b53242fa0f1663a2c172d55f4df4168e6006496",
-      "engine": "ema-lightning",
-      "file": "55e9f20a16ae44709c86d55d.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "9383a4cfd7adfaffca305de3": {
-      "title": "Tedavi Görmemiş Pankreas Duktal Adenokarsinomunun Derin Öğrenme Tabanlı Tüm Slayt Görüntü Segmentasyonu ile Genomik Profillendirilmesi.",
-      "journal": "Modern Pathology",
-      "pmid": "43186725",
-      "fingerprint": "d001d4756ca48d253915e68e4eddfae20f10fa98a0a95cd952d129fbf462ec86",
-      "engine": "ema-lightning",
-      "file": "9383a4cfd7adfaffca305de3.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "ffeae8b9755e3975722a14d0": {
-      "title": "Akut Miyeloid Lösemi (AML) ve Karma Fenotipli Akut Lösemi (MPAL) Sınıflandırmasında Blast Hücre Soyunun ve Farklılaşma Durumunun Kritik Rolü.",
-      "journal": "Modern Pathology",
-      "pmid": "43186624",
-      "fingerprint": "bb0dbdf6cfb01a973affb74f66fc6f008b3a3c33747ae8cf62a5f41d6e5f6f34",
-      "engine": "ema-lightning",
-      "file": "ffeae8b9755e3975722a14d0.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
     "bcd81587840471be138d124e": {
       "title": "Lokal olarak ilerlemiş rektal kanserde neoadjuvant tedavi yanıtını tahmin etmek için moleküler, uzamsal ve yapay zeka destekli teknolojiler.",
       "journal": "The Journal of Pathology",
@@ -136,6 +100,15 @@
       "engine": "ema-lightning",
       "file": "be30be811f39f4a3d0a34613.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
+    },
+    "5838401f79c2fdcc42c379e8": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+      "journal": "The Journal of Pathology",
+      "pmid": "42773405",
+      "fingerprint": "8958375c49773e7cfd49e71f2138a2d4162786449b3335cc69927449ba0c7fe8",
+      "engine": "ema-lightning",
+      "file": "5838401f79c2fdcc42c379e8.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
     },
     "af466d8be2e76c6a2c6b4ce9": {
       "title": "Kanserde laktat ve laktilasyon: metabolik düzenleme, immün modülasyon ve tedavi fırsatları.",
@@ -326,6 +299,15 @@
       "file": "2c8e097a1a2fb4b23f48858c.mp3",
       "generated_at": "2026-12-17T08:36:59.169982+00:00"
     },
+    "e3eb6d9f58ef7d0d8d4fcc56": {
+      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: homolog rekombinasyon eksikliğinin ve moleküler heterojenliğin yüksek sıklığı.",
+      "journal": "Histopathology",
+      "pmid": "42697596",
+      "fingerprint": "ec563d879c935a4493b05d9cec5edd072ab134bba432327f690a97dca428d243",
+      "engine": "ema-lightning",
+      "file": "e3eb6d9f58ef7d0d8d4fcc56.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
+    },
     "7bb4df030716df9bf67fe8b2": {
       "title": "Pankreas nöroendokrin tümörlerinde biyomarker olarak immünohistokimya yöntemiyle MET ekspresyonunun incelenmesi.",
       "journal": "Histopathology",
@@ -424,15 +406,6 @@
       "engine": "ema-lightning",
       "file": "84a93ca8da5bb515012c26ef.mp3",
       "generated_at": "2026-11-18T10:21:22.506935+00:00"
-    },
-    "428657271eb2fdd98b3a65a4": {
-      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasında Karşılaştırmalı Sonuçlar.",
-      "journal": "Archives of Pathology & Laboratory Medicine",
-      "pmid": "43042959",
-      "fingerprint": "a2b953d385c206154138c8c7c2750e0a6b40dad21be05a8ed4d0572d1deb6111",
-      "engine": "ema-lightning",
-      "file": "428657271eb2fdd98b3a65a4.mp3",
-      "generated_at": "2026-12-23T08:55:15.936549+00:00"
     },
     "19e236999c784fb92fa3e93f": {
       "title": "İmmünoterapi ile tedavi edilen küçük hücreli olmayan akciğer kanserinde (NSCLC) tüm transkriptom RNA sekanslamasının klinik açıdan bilgilendirici bir göstergesi olarak PD-L1.",
@@ -785,15 +758,6 @@
       "file": "bc7ece553cbaf3dab8a8471e.mp3",
       "generated_at": "2026-12-22T09:10:08.130139+00:00"
     },
-    "8b467bd11ba54cec8be0e985": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
-      "engine": "ema-lightning",
-      "file": "8b467bd11ba54cec8be0e985.mp3",
-      "generated_at": "2026-12-24T09:00:15.971917+00:00"
-    },
     "3b0eee0e32fff9f7161c3f5e": {
       "title": "Ailevi meme kanseri: kalıtsal nedenler, patolojik ilişkiler ve genetik test kılavuzları.",
       "journal": "Pathology",
@@ -1064,39 +1028,59 @@
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
     },
-    "c743a8fdef004b4575b9c86c": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "e7be02f50a4a9f521e8e622ef022dc95c9367c23be658345b2fdb7f2e1c794a0",
+    "6dde4ec7f4966bf8a4c49328": {
+      "title": "CD5-Negatif/CD10+ Mantle Hücreli Lenfoma: 13 Vakanın Klinikopatolojik İncelenmesi.",
+      "journal": "Modern Pathology",
+      "pmid": "43240668",
+      "fingerprint": "667912709a7439d64df8e4ac16447584e1a3834f64a0dcb4a92834274f9f634b",
       "engine": "ema-lightning",
-      "file": "c743a8fdef004b4575b9c86c.mp3",
-      "generated_at": "2026-12-25T09:12:57.491018+00:00"
+      "file": "6dde4ec7f4966bf8a4c49328.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
     },
-    "0df220742a1fb3934ed7633f": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: yüksek oranda homolog rekombinasyon eksikliği ve moleküler heterojenite.",
-      "journal": "Histopathology",
-      "pmid": "42697596",
-      "fingerprint": "3708558ee7db68cb43b9c089e6cdc525468e0ca331d5c440db1d3014987bd304",
+    "9cb076b39076df3bcafdbbf5": {
+      "title": "Periüretral fibroblastik odakların, iyi huylu prostat hiperplazisinin öncüleri olması muhtemeldir.",
+      "journal": "Modern Pathology",
+      "pmid": "43240667",
+      "fingerprint": "7aa540be3c38d3ddb09763e995efa5028782b2c7ae64397d141a68a233a340a0",
       "engine": "ema-lightning",
-      "file": "0df220742a1fb3934ed7633f.mp3",
-      "generated_at": "2026-12-25T09:12:57.491018+00:00"
+      "file": "9cb076b39076df3bcafdbbf5.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
     },
-    "5838401f79c2fdcc42c379e8": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "824d402f2cbee238556f803adfd63b151f0eacbb0fbcc1cbc0bdc993036e350d",
-      "file": "5838401f79c2fdcc42c379e8.mp3",
-      "generated_at": "2026-12-25T09:30:31.221915+00:00"
+    "5a037d36b51f61685a893211": {
+      "title": "Mide kanserinde MSI, EBV, HER2 ve Claudin18.2 durumunu tahmin etmek için yorumlanabilir bir derin öğrenme çerçevesi: çok merkezli bir kohort çalışması.",
+      "journal": "Modern Pathology",
+      "pmid": "43240666",
+      "fingerprint": "874fe2eecd7cd3f5f44f570f9ebf7dbc956c5c408a27e3a91c65cf649b9408d9",
+      "engine": "ema-lightning",
+      "file": "5a037d36b51f61685a893211.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
     },
-    "e3eb6d9f58ef7d0d8d4fcc56": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: homolog rekombinasyon eksikliğinin ve moleküler heterojenliğin yüksek sıklığı.",
-      "journal": "Histopathology",
-      "pmid": "42697596",
-      "fingerprint": "d60e022d35162ce897e37761d19bda53d4ef25e67d4c0bc549e221c9c48634d1",
-      "file": "e3eb6d9f58ef7d0d8d4fcc56.mp3",
-      "generated_at": "2026-12-25T09:30:31.221915+00:00"
+    "377bf14c87bb5b2802960a50": {
+      "title": "SETD2 İnaktivasyonuna Sahip Melanositik Neoplazmların Belirgin Bir Alt Kümesinin Morfolojik ve Moleküler Özellikleri.",
+      "journal": "Modern Pathology",
+      "pmid": "43240665",
+      "fingerprint": "3ab3d454f8cac0c78987774beb3677db56e7e2d9d9d967ce54666b46f8e5b41a",
+      "engine": "ema-lightning",
+      "file": "377bf14c87bb5b2802960a50.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
+    },
+    "be3cc8141d250c6f0a40a00d": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
+      "journal": "Archives of Pathology & Laboratory Medicine",
+      "pmid": "43042959",
+      "fingerprint": "0d781a65b1a5acfb418bce14ffbd9d7f3b776a94cd7bcb13eb2f46bb14d62dee",
+      "engine": "ema-lightning",
+      "file": "be3cc8141d250c6f0a40a00d.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
+    },
+    "764cce4da1fd69fa4e5d35f0": {
+      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43044320",
+      "fingerprint": "5812c42a861e736ac9e6ef8f29b7d3177aa175372eb39c4ef5c2469e1fc90f0f",
+      "engine": "ema-lightning",
+      "file": "764cce4da1fd69fa4e5d35f0.mp3",
+      "generated_at": "2026-12-26T08:48:46.591523+00:00"
     }
   }
 }
