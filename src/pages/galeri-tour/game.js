@@ -10,6 +10,8 @@ export function mountGalleryTour(root) {
  const panel = root.getElementById('panel'), hero = root.getElementById('hero');
  const title = root.getElementById('hero-title'), kicker = root.getElementById('hero-kicker');
  const intro = root.getElementById('hero-intro'), reset = root.getElementById('reset');
+ const map = root.getElementById('route-map'), sea = root.querySelector('.sea-scene');
+ let scene3d = null, disposed = false;
  const fresh = () => ({i:-1, mode:'intro', solved:false, tries:[], hint:false});
  let state = fresh(), sailing = false, persisted = true, timer;
  try {
@@ -32,6 +34,13 @@ export function mountGalleryTour(root) {
    if (!article || !/^\/blog\/[a-z0-9-]+\/$/.test(article.path)) return '';
    return '<p class="tour-reading"><a href="'+safe(article.path)+'" target="_blank" rel="noopener noreferrer">Blogda devamı: '+safe(article.title)+'</a></p>';
  };
+ function displayScene(sailingNow = false, dock = false) {
+   scene3d?.update({mode:sailingNow&&!dock?'case':state.mode,stage:Math.max(0,portFor(state.i)),sailing:sailingNow,dock});
+ }
+ function renderChart(badgeCount, finished) {
+   const marks=ports.slice(0,badgeCount).map(p=>'<span class="chart-island" title="'+safe(p.name)+'"><span aria-hidden="true">✦</span> '+safe(p.name)+'</span>').join('');
+   map.innerHTML='<span class="chart-start">⚓ Liman</span>'+marks+(finished?'<span class="chart-found">✶ Hazine!</span>':badgeCount===ports.length?'<span class="chart-found" aria-label="Hazine sandığı açılmayı bekliyor">Sandık</span>':'<span class="chart-unknown" aria-label="Henüz keşfedilmemiş ada">?</span>');
+ }
  function focusPanel() { panel.focus({preventScroll:true}); panel.scrollIntoView({block:'nearest',behavior:'instant'}); }
  function render(focus = false) {
    const c = state.mode === 'case' ? cases[state.i] : null;
@@ -40,13 +49,15 @@ export function mountGalleryTour(root) {
    const badgeCount = finished ? ports.length : port ? portFor(state.i)+1 : Math.max(0,portFor(state.i));
    const log = badgeCount ? '<div class="log" aria-label="Kazanılan oyun rozetleri">'+ports.slice(0,badgeCount).map(x => '<span>'+safe(x.rank)+'</span>').join('')+'</div>' : '';
    reset.hidden = state.mode === 'intro';
-   panel.className = 'card'+(port||finished?' milestone':'');
+   renderChart(badgeCount,finished);
+   displayScene();
+   panel.className = 'card'+(port||finished?' milestone':'')+(c?' journal':'');
    hero.className = 'hero'+(c || port || finished ? ' playing' : '')+(finished ? ' finished prof' : port ? ' docked '+(port.icon==='prof'?'prof':'special tide-'+portFor(state.i)%3) : c ? ' tide-'+portFor(state.i)%3 : '');
    kicker.textContent = finished ? 'Profesör Adası · Hazine bulundu' : port ? 'Gizli rota · Beceri durağı' : c ? 'Gizli rota · Deniz etabı' : 'Sanal vaka turu · Gizli rota';
    title.textContent = finished ? 'Patoloji Bilgi Hazinesi' : port ? port.name : c ? 'Gemi Laboratuvarı' : 'Patoloji Bilgi Hazinesi';
    intro.textContent = finished ? 'Sandık açıldı. İçinde rotanın en değerli tanı ipuçları var.' : port ? 'Kıyıya ulaştın. Bu etapta kazandığın beceri şimdi kaptan defterinde.' : c ? 'Gemi denizde. Mikroskop başında sıradaki vaka hazır.' : 'Gemi laboratuvarında vakaları çöz. Bir beceriyi tamamladığında ufukta yeni bir ada görünecek.';
    if (state.mode === 'intro') {
-     panel.innerHTML = '<div class="tag">Kaptanın daveti</div><h2>Hikâye başlıyor</h2>'+
+     panel.innerHTML = '<div class="tag">Kaptanın daveti · Seyir defteri</div><h2>Hikâye başlıyor</h2>'+
        '<div class="captain-welcome"><div class="captain-porthole"><img src="/galeri-turu/kaptan-metin-ciris.webp" alt="Metin Çiriş’in çizgi film kaptanı olarak portresi" width="112" height="112" decoding="async"></div>'+
        '<div><p class="captain-label">Kaptan Metin Çiriş</p><blockquote>Hoş geldin! Ben Metin Çiriş, bu yolculuğun kaptanı. Mikroskobun hazırsa güverteye çık. İlk vakamız gemide seni bekliyor.</blockquote></div></div>'+
        '<p class="muted">Süre sınırı yok. Vaka hikâyeleri kurgudur; kesitler öğrenci arşivindendir.</p>'+
@@ -63,7 +74,7 @@ export function mountGalleryTour(root) {
        '<div class="case-grid"><div><figure class="slide"><img src="'+c.img+'" alt="'+safe(c.organ)+' vakasının kesit önizlemesi"><figcaption>Öğrenci arşivi · '+safe(c.field ? 'Seçilmiş mikroskop alanı' : 'Küçük büyütme önizlemesi; ince ayrıntılar için sanal slayt')+'</figcaption><a href="'+slug(c)+'" target="_blank" rel="noopener noreferrer">Sanal mikroskopta incele</a></figure>'+
        '<details class="hint" '+(state.hint?'open':'')+'><summary>Mikroskop ipucuna bak</summary><p>'+safe(c.hint)+'</p></details></div>'+
        '<div><fieldset class="choices"><legend>'+safe(c.question)+'</legend>'+c.options.map((o, i) => '<button class="option'+(state.solved&&i===c.correct?' correct':state.tries.includes(i)?' wrong':'')+'" type="button" data-choice="'+i+'" '+(state.solved||state.tries.includes(i)?'aria-disabled="true"':'')+'><span aria-hidden="true">'+(state.solved&&i===c.correct?'✓':'ABC'[i])+'</span>'+safe(o)+(state.tries.includes(i)&&i!==c.correct?' <small>(yeniden düşün)</small>':'')+'</button>').join('')+'</fieldset>'+
-       '<div class="feedback'+(wrong?' try':'')+'" role="status" tabindex="-1" '+(!wrong&&!state.solved?'hidden':'')+'>'+
+       '<div class="feedback'+(wrong?' try':state.solved?' solved-book':'')+'" role="status" tabindex="-1" '+(!wrong&&!state.solved?'hidden':'')+'>'+
        (state.solved?'<strong>İpucu bulundu · '+safe(c.diagnosis)+'</strong><p>'+safe(c.answer)+'</p>'+readingLink(c):wrong?'<strong>Bu seçenek değil.</strong><p>'+safe(c.hint)+'</p>':'')+
        '</div><div class="row sail-row">'+(state.solved?'<button type="button" class="button" data-act="advance">'+(atPort(state.i)?'Adaya yanaş':'Sıradaki vakaya geç')+' <span aria-hidden="true">➜</span></button>':'')+'</div></div></div>';
      const hint = panel.querySelector('details.hint');
@@ -82,6 +93,7 @@ export function mountGalleryTour(root) {
    if (sailing) return;
    sailing = true;
    hero.classList.add('sailing');
+   displayScene(true,dock);
    if (dock) {
      hero.classList.add('to-island');
      hero.classList.add(portFor(state.i)===ports.length-1?'prof':'special');
@@ -117,5 +129,12 @@ export function mountGalleryTour(root) {
    state = fresh(); save(); render(true);
  });
  render();
- return () => window.clearTimeout(timer);
+ // Lazy load only on /galeri/. The illustrated backdrop stays if 3D is
+ // unavailable; it is not a second game, and all controls remain identical.
+ if (sea) import('./sea3d.js').then(({mountSea3D})=>{
+   if(disposed)return;
+   scene3d=mountSea3D(sea);
+   displayScene(sailing,hero.classList.contains('to-island'));
+ }).catch(()=>{/* Unsupported graphics must not interrupt the tour. */});
+ return () => {disposed=true;window.clearTimeout(timer);scene3d?.dispose();};
 }

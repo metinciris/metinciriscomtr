@@ -27,7 +27,8 @@
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
     "sonner": "^2.0.3",
-    "tailwind-merge": "*"
+    "tailwind-merge": "*",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
