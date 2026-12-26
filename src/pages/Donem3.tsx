@@ -5,12 +5,16 @@ import { KurulQuiz } from '../components/KurulQuiz';
 import { useWrongNotebook } from '../components/kurulWrongNotebook';
 import type { QuizQuestion } from '../components/kurulQuizLogic';
 import quizBankData from '../data/kurulQuizBank.json';
+import visualPracticeBankData from '../data/visualPracticeBank.json';
 
 const quizBank = quizBankData as unknown as Record<string, QuizQuestion[]>;
 const allQuestions = Object.values(quizBank).flat();
+const visualPracticeBank = visualPracticeBankData as unknown as QuizQuestion[];
+const practiceQuestions = [...allQuestions.filter(q => q.type === "mcq" && q.image), ...visualPracticeBank];
+const notebookQuestions = [...allQuestions, ...visualPracticeBank];
 
 export function Donem3() {
-  const notebook = useWrongNotebook(allQuestions);
+  const notebook = useWrongNotebook(notebookQuestions);
   const kurulData = [
     {
       emoji: '🧩',
@@ -169,6 +173,10 @@ export function Donem3() {
 
       <div className="mb-8" id="yanlislarim-defteri">
         <KurulQuiz title="Yanlışlarım Defteri" bank={notebook.bank} notebook={{ persistent: notebook.persistent, clear: notebook.clear }} onQuestionResult={notebook.record} />
+      </div>
+
+      <div className="mb-8" id="sanal-pratik-sinavi">
+        <KurulQuiz title="Sanal Pratik Sınavı" bank={practiceQuestions} visualOnly onQuestionResult={notebook.record} />
       </div>
 
       {/* Kurullar */}

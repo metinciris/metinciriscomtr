@@ -9,6 +9,12 @@ const galleryByQuestion: Partial<Record<string, keyof typeof galleryReadings>> =
   'k4-g08': '018',
   'k5-g10': '044',
   'k6-g14': '050',
+  'pratik-d01': '020',
+  'pratik-d02': '063',
+  'pratik-d07': '033',
+  'pratik-d09': '054',
+  'pratik-d11': '051',
+  'pratik-d12': '013',
 };
 
 export function getKurulQuizReading(questionId: string) {

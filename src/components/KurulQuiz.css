@@ -77,3 +77,9 @@
 .kurul-quiz-notebook-confirm{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .kurul-quiz-notebook-confirm p{flex-basis:100%;margin:0}
 @media(max-width:480px){.kurul-quiz-notebook-clear{margin-left:0}.kurul-quiz-notebook-confirm .kurul-quiz-reset{margin-top:0}}
+
+/* Dedicated visual practice uses the existing accessible quiz flow. */
+.kurul-quiz-visual-practice{border-color:#c4dff1;background:#f0f8fd}
+.kurul-quiz-visual-practice .kurul-quiz-icon,.kurul-quiz-visual-practice .kurul-quiz-badge{background:#dceefb;color:#205e83}
+.kurul-quiz-visual-practice .kurul-quiz-summary-copy>span{color:#42677d}
+.kurul-quiz-feedback .kurul-quiz-source-label{font-size:12px;opacity:.9}

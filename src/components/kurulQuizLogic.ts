@@ -1,6 +1,6 @@
 export type QuizOption = { id: string; text: string };
 export type QuizPair = { left: string; right: string };
-export type QuizImage = { src: string; alt: string; slideUrl: string };
+export type QuizImage = { src: string; alt: string; slideUrl?: string; sourceLabel?: string };
 type QuizBase = { id: string; prompt: string; explanation: string };
 export type QuizQuestion = QuizBase & (
   | { type: 'mcq'; options: QuizOption[]; correct: string; image?: QuizImage }
@@ -98,4 +98,16 @@ export function buildMixedQuiz(banks: MixedKurulBanks, rng: () => number = Math.
 export function buildWrongRetry(round: readonly QuizRoundQuestion[], results: readonly boolean[], rng: () => number = Math.random): QuizRoundQuestion[] {
   const wrong = round.filter((_, index) => results[index] === false).map(item => item.question);
   return buildQuiz(wrong, wrong.length, rng);
+}
+
+// Dedicated practice: only questions that actually contain a microscopy image.
+export function buildVisualPractice(bank: readonly QuizQuestion[], previousFirst?: string, rng: () => number = Math.random): QuizRoundQuestion[] {
+  const visuals = bank.filter(q => q.type === 'mcq' && !!q.image?.src);
+  const round = buildQuiz(visuals, 10, rng);
+  // On consecutive new attempts, start with a different case even if a
+  // random draw happens to place the previous first image at the front.
+  if (round.length > 1 && round[0].question.id === previousFirst) {
+    [round[0], round[1]] = [round[1], round[0]];
+  }
+  return round;
 }

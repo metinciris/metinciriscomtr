@@ -1,0 +1,410 @@
+[
+  {
+    "id": "pratik-d01",
+    "type": "mcq",
+    "prompt": "Akciğer parankiminin bu alanında alveol boşluklarının bir kısmını dolduran yoğun inflamatuvar eksüda görülüyor. En uygun süreç hangisidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Akut pnömoni"
+      },
+      {
+        "id": "b",
+        "text": "Amfizem"
+      },
+      {
+        "id": "c",
+        "text": "Normal akciğer"
+      },
+      {
+        "id": "d",
+        "text": "Pulmoner ödem (inflamasyon olmadan)"
+      },
+      {
+        "id": "e",
+        "text": "Pnömotoraks"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Alveollerin inflamatuvar hücreler ve eksüda ile dolması pnömonide beklenen bir bulgudur. Bu kesitten etkenin türü belirlenemez.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-01.webp",
+      "alt": "Akciğer parankiminden bir mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d02",
+    "type": "mcq",
+    "prompt": "Temporal arter kesitinde damar duvarı kalınlaşmış, lümen belirgin daralmış ve duvarda yoğun inflamatuvar değişiklik izleniyor. Bu örnek en çok hangi süreci gösterir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Damar duvarı inflamasyonu (arterit)"
+      },
+      {
+        "id": "b",
+        "text": "Alveoler ödem"
+      },
+      {
+        "id": "c",
+        "text": "Kapiller hemanjiom"
+      },
+      {
+        "id": "d",
+        "text": "Venöz staz"
+      },
+      {
+        "id": "e",
+        "text": "Normal arter yapısı"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Temporal arterit, damar duvarındaki inflamasyon ve intimal kalınlaşma ile lümeni daraltabilir. Dev hücrelerin varlığı ve klinik bağlam ayrıca değerlendirilir; bu düşük büyütme alanı dev hücreleri tek başına göstermez.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-02.webp",
+      "alt": "Bir arterin enine mikroskop kesiti.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d03",
+    "type": "mcq",
+    "prompt": "Deri kesitinde çok sayıda, içlerinde eritrosit bulunan ve endotel ile döşeli damar boşlukları görülüyor. Bu benign damar lezyonu için en uyumlu seçenek hangisidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hemanjiom"
+      },
+      {
+        "id": "b",
+        "text": "Lipom"
+      },
+      {
+        "id": "c",
+        "text": "Skuamöz papillom"
+      },
+      {
+        "id": "d",
+        "text": "Epidermoid kist"
+      },
+      {
+        "id": "e",
+        "text": "Fibrom"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Kan içeren, endotel ile döşeli vasküler boşlukların çoğalması hemanjiomun temel morfolojik özelliğidir. Kesit tek başına bütün vasküler lezyonların ayırıcı tanısını tamamlamaz.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-03.webp",
+      "alt": "Deri ve dermal dokunun mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d04",
+    "type": "mcq",
+    "prompt": "Mide mukozasının bezleri arasındaki lamina propriada yoğun inflamatuvar hücreler izleniyor. Bu örneğin baskın patolojik değişikliği hangisidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gastrit"
+      },
+      {
+        "id": "b",
+        "text": "Mide adenokarsinomu"
+      },
+      {
+        "id": "c",
+        "text": "Normal mide mukozası"
+      },
+      {
+        "id": "d",
+        "text": "Skuamöz metaplazi"
+      },
+      {
+        "id": "e",
+        "text": "Amiloid birikimi"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Gastritte lamina propria inflamatuvar hücrelerle genişleyebilir; kronik inflamasyon ve nötrofillerin epitel/bezlerdeki varlığı aktivitenin değerlendirilmesinde önemlidir. Helicobacter pylori durumu bu alandan tek başına belirlenemez.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-04.webp",
+      "alt": "Mide mukozası ve bezlerin mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d05",
+    "type": "mcq",
+    "prompt": "Bu kistik lezyonda kalın, eozinofilik lameller membran ve içindeki paraziter yapılar görülüyor. Hangi tanı en uyumludur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ekinokok kisti (kist hidatik)"
+      },
+      {
+        "id": "b",
+        "text": "Basit kist"
+      },
+      {
+        "id": "c",
+        "text": "Epidermoid kist"
+      },
+      {
+        "id": "d",
+        "text": "Amip apsesi"
+      },
+      {
+        "id": "e",
+        "text": "Kistik teratom"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Ekinokok kistinde lameller kütiküler membran ve germinatif tabaka ile ilişkili protoskoleksler/kız veziküller tanıya yardımcı olur. Bu eğitim alanı kist içindeki paraziter yapıları örnekler.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-05.webp",
+      "alt": "Kistik bir lezyonun mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d06",
+    "type": "mcq",
+    "prompt": "Appendiks duvarı ve çevresindeki yumuşak dokuda yaygın, yoğun akut inflamatuvar infiltrasyon izleniyor. Hangi tanı bu görünüme en uygundur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Akut apandisit"
+      },
+      {
+        "id": "b",
+        "text": "Appendiksin normal histolojisi"
+      },
+      {
+        "id": "c",
+        "text": "Kronik atrofik gastrit"
+      },
+      {
+        "id": "d",
+        "text": "Benign prostat hiperplazisi"
+      },
+      {
+        "id": "e",
+        "text": "Karaciğer steatozu"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Akut apandisitte nötrofilik duvar infiltrasyonu, özellikle muskularis propriaya uzanım, temel bulgudur. Seröz reaksiyon ve çevre dokudaki inflamasyon eşlik edebilir; tüm duvar katmanları birlikte değerlendirilir.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-06.webp",
+      "alt": "Appendiks duvarı ve komşu doku alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d07",
+    "type": "mcq",
+    "prompt": "Karaciğer kesitinde hepatositlerin bir kısmının sitoplazmasında iri, optik olarak boş yuvarlak vakuoller izleniyor. En uygun değişiklik hangisidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Makroveziküler steatoz"
+      },
+      {
+        "id": "b",
+        "text": "Hemosiderin birikimi"
+      },
+      {
+        "id": "c",
+        "text": "Amiloidoz"
+      },
+      {
+        "id": "d",
+        "text": "Siroz"
+      },
+      {
+        "id": "e",
+        "text": "Safra pigmenti birikimi"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Rutin parafin işlemi sırasında lipid çözündüğü için yağ içeren hepatositler boş vakuoller halinde görünür. İri damlacıklar makroveziküler steatozu destekler; bu görüntü tek başına steatohepatit veya fibrozis evresini belirlemez.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-07.webp",
+      "alt": "Karaciğer parankiminden mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d08",
+    "type": "mcq",
+    "prompt": "Tiroid kesitinde yaygın lenfoid infiltrasyon ve çok sayıda germinal merkezli lenfoid folikül görülüyor. En uyumlu patolojik süreç hangisidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hashimoto tiroiditi"
+      },
+      {
+        "id": "b",
+        "text": "Kolloidal guatr (inflamasyonsuz)"
+      },
+      {
+        "id": "c",
+        "text": "Foliküler adenom"
+      },
+      {
+        "id": "d",
+        "text": "Normal tiroid"
+      },
+      {
+        "id": "e",
+        "text": "Subakut granülomatöz tiroidit"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Hashimoto tiroiditinde tiroid parankiminde yoğun lenfosit infiltrasyonu, germinal merkezler ve foliküler hasar görülür. Onkositik değişiklikler eşlik edebilir; klinik ve diğer bulgularla birlikte değerlendirilir.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-08.webp",
+      "alt": "Tiroid kesitinin düşük büyütmeli alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d09",
+    "type": "mcq",
+    "prompt": "Böbrek tümörünün bu alanında şeffaf sitoplazmalı hücrelerden oluşan yuvalar ve ince damar ağı görülüyor. En uyumlu tanı hangisidir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Şeffaf hücreli renal hücreli karsinom"
+      },
+      {
+        "id": "b",
+        "text": "Papiller renal hücreli karsinom"
+      },
+      {
+        "id": "c",
+        "text": "Ürotelyal karsinom"
+      },
+      {
+        "id": "d",
+        "text": "Nefroblastom"
+      },
+      {
+        "id": "e",
+        "text": "Onkositom"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Şeffaf sitoplazmalı tümör hücrelerinin yuvalanması ve ince dallanan damar ağı, şeffaf hücreli renal hücreli karsinomun karakteristik görünümüdür. Uygun olgularda diğer morfolojik ve immünohistokimyasal bulgularla doğrulanır.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-09.webp",
+      "alt": "Böbrek tümöründen mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d10",
+    "type": "mcq",
+    "prompt": "Kemik lezyonunda homojen, camsı bir matriks ve lakünler içinde yuvarlak hücreler görülüyor. Bu matriks hangi dokuya aittir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hiyalin kıkırdak"
+      },
+      {
+        "id": "b",
+        "text": "Lameller kemik"
+      },
+      {
+        "id": "c",
+        "text": "Düz kas"
+      },
+      {
+        "id": "d",
+        "text": "Yağ dokusu"
+      },
+      {
+        "id": "e",
+        "text": "Fibröz bağ dokusu"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Kondrositlerin lakünler içinde yer aldığı hiyalin matriks kıkırdak dokusunu gösterir. Enkondrom örneğindeki bu alan, tek başına benign ve malign kıkırdak tümörü ayrımı için yeterli değildir.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-10.webp",
+      "alt": "Kemik lezyonunun matriks ağırlıklı mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d11",
+    "type": "mcq",
+    "prompt": "Deride bazaloid hücrelerden oluşan yuvalar, çevresinde stromal ayrılmalar ve periferde palizatlanma izleniyor. Hangi lezyon en uyumludur?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bazal hücreli karsinom"
+      },
+      {
+        "id": "b",
+        "text": "Malign melanom"
+      },
+      {
+        "id": "c",
+        "text": "Lipom"
+      },
+      {
+        "id": "d",
+        "text": "Akut dermatit"
+      },
+      {
+        "id": "e",
+        "text": "Hemanjiom"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Bazaloid tümör adalarında periferik palizatlanma ve stromal retraksiyon yarıkları bazal hücreli karsinom için karakteristik morfolojik ipuçlarıdır. Benzer bazaloid lezyonlar bağlam içinde ayırt edilir.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-11.webp",
+      "alt": "Deri lezyonunun mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  },
+  {
+    "id": "pratik-d12",
+    "type": "mcq",
+    "prompt": "Bu meningeal lezyonda konsantrik tabakalı koyu mor kalsifiye yapılar görülüyor. Bunlara ne ad verilir?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Psammom cisimcikleri"
+      },
+      {
+        "id": "b",
+        "text": "Hyalin membranlar"
+      },
+      {
+        "id": "c",
+        "text": "Mallory–Denk cisimcikleri"
+      },
+      {
+        "id": "d",
+        "text": "Auer çubukları"
+      },
+      {
+        "id": "e",
+        "text": "Russell cisimcikleri"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Psammom cisimcikleri konsantrik lamelli kalsifik yapılardır. Meningiomda girdaplarla birlikte bulunabilir; başka tümörlerde de görülebildiklerinden tek başına özgül değildirler.",
+    "image": {
+      "src": "/pratik-gorsel/pratik-12.webp",
+      "alt": "Meningeal lezyondan mikroskop alanı.",
+      "sourceLabel": "SDÜ Tıbbi Patoloji pratik ders arşivi"
+    }
+  }
+]
