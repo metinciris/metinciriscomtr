@@ -128,6 +128,38 @@ function createShip() {
   line(ship,rope,[[-.57,4.43,0],[-2.25,.83,-.73]],.8);line(ship,rope,[[-.57,4.43,0],[-2.25,.83,.73]],.8);
   line(ship,rope,[[1.05,3.5,0],[3.1,1.1,0]],.8);
   line(ship,rope,[[-.57,4.4,0],[1.05,3.5,0]],.8);
+  // Each island contributes a visible, cumulative piece of ship equipment.
+  const upgrades=Array.from({length:5},()=>{const g=new THREE.Group();g.visible=false;ship.add(g);return g;});
+  const [navigation,repair,microscope,extraSail,knowledge]=upgrades;
+  // 1. A brass compass on a pedestal and a real spyglass on the bow rail.
+  cylinder(navigation,dark,.17,.21,.28,1.64,.89,.50,10);
+  cylinder(navigation,gold,.20,.20,.10,1.64,1.08,.50,14);
+  const dial=cylinder(navigation,cream,.16,.16,.045,1.64,1.148,.50,14);
+  dial.rotation.y=.2;beam(navigation,burgundy,[1.52,1.176,.50],[1.76,1.176,.50],.018);
+  beam(navigation,gold,[1.45,1.13,.82],[2.08,1.5,.82],.09,9);
+  beam(navigation,glass,[2.01,1.46,.82],[2.14,1.53,.82],.115,9);
+  // 2. Bright teal repair chest beside the captain's cabin.
+  box(repair,mat(0x237e78),.56,.42,.43,-1.35,.96,.73);
+  box(repair,gold,.61,.07,.48,-1.35,1.2,.73);
+  box(repair,dark,.065,.42,.045,-1.55,.96,.96);box(repair,dark,.065,.42,.045,-1.15,.96,.96);
+  box(repair,cream,.22,.07,.045,-1.35,.98,.96);box(repair,cream,.07,.22,.045,-1.35,.98,.963);
+  // 3. A microscope on a raised lab bench in the stern.
+  box(microscope,wood,.73,.095,.53,-1.62,1.42,.13);
+  box(microscope,gold,.47,.07,.34,-1.60,1.51,.14);
+  beam(microscope,cream,[-1.76,1.54,.14],[-1.85,1.92,.14],.072,8);
+  beam(microscope,cream,[-1.85,1.92,.14],[-1.54,2.04,.14],.075,8);
+  beam(microscope,glass,[-1.52,1.84,.14],[-1.64,2.18,.14],.095,12);
+  beam(microscope,gold,[-1.64,2.18,.14],[-1.68,2.28,.14],.10,12);
+  box(microscope,glass,.36,.055,.29,-1.52,1.73,.14);
+  // 4. An extra crimson discovery sail, rather than an invisible score bonus.
+  const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.Float32BufferAttribute([1.73,2.62,-.04,1.76,1.25,-.04,3.06,1.25,-.04],3));
+  tri.computeVertexNormals();addMesh(extraSail,tri,mat(0xc76b42,{side:THREE.DoubleSide}));
+  line(extraSail,0xffe1a1,[[1.73,2.62,-.03],[1.76,1.25,-.03],[3.06,1.25,-.03],[1.73,2.62,-.03]]);
+  beam(extraSail,wood,[1.75,1.17,0],[1.73,2.68,0],.038,8);
+  // 5. The golden knowledge chest boards the ship only after the treasure opens.
+  chest(knowledge,-.95,.76,.68);
+  ship.userData.upgrades=upgrades;
+  ship.userData.flagGeometry=flagGeo;
   return ship;
 }
 function palm(parent,x,y,z,scale=1,angle=0) {
@@ -256,7 +288,7 @@ export function mountSea3D(container) {
   renderer.setClearColor(0x9bdad5);renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.domElement.className='sea-three-canvas';renderer.domElement.setAttribute('aria-hidden','true');container.appendChild(renderer.domElement);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let state={mode:'intro',stage:0,sailing:false,dock:false},visible=true,contextLost=false,disposed=false,frame=0,last=0,w=0,h=0;
+  let state={mode:'intro',stage:0,earned:0,sailing:false,dock:false},visible=true,contextLost=false,disposed=false,frame=0,last=0,w=0,h=0;
   let currentX=ship.position.x,currentZ=ship.position.z;
   const tides=[0x299fa5,0x399eb5,0x349e98,0x278eaa,0x229e99];
   function resize(){
@@ -276,10 +308,14 @@ export function mountSea3D(container) {
     const z=docking ? .57 : .6;
     const rate=motion.matches||instant?1:.105;
     currentX+=(x-currentX)*rate;currentZ+=(z-currentZ)*rate;
-    ship.position.set(currentX,.06+Math.sin(t*2.1)*.075,currentZ);
-    ship.rotation.z=Math.sin(t*1.5)*.025;ship.rotation.x=Math.sin(t*2.0)*.02;
+    ship.position.set(currentX,.06+Math.sin(t*2.1)*.13,currentZ);
+    ship.rotation.z=Math.sin(t*1.5)*.042;ship.rotation.x=Math.sin(t*2.0)*.033;
     ship.rotation.y=docking?-.22:-.10+Math.sin(t*.7)*.018;
     wake.position.set(currentX,.01,currentZ);wake.rotation.y=ship.rotation.y;wake.visible=!docking;
+    ship.userData.upgrades.forEach((o,i)=>{o.visible=i<state.earned;});
+    const flagGeo=ship.userData.flagGeometry,flagPos=flagGeo.attributes.position;
+    for(let i=0;i<flagPos.count;i++)flagPos.setZ(i,.13*Math.sin((flagPos.getX(i)+.5)*8-t*2.9));
+    flagPos.needsUpdate=true;flagGeo.computeVertexNormals();
     island.visible=docking||state.mode==='intro';
     island.scale.setScalar(docking?1: .63);
     island.position.set(docking?3.25:4.35,-.04,docking?-1.5:-3.3);

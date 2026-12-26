@@ -107,3 +107,7 @@
 .sea-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:0;opacity:1;transition:opacity .25s;background:linear-gradient(#70bcad,#31a69f)}
 .sea-scene.has-three .sea-still{opacity:0}
 @media(prefers-reduced-motion:reduce){.sea-still{transition:none}}
+.ship-reward{display:flex;align-items:center;gap:10px;margin:12px 0;padding:11px 13px;border:1px solid #ab773b;border-radius:9px;background:linear-gradient(135deg,#f2d392,#fff0c5 55%,#efd09b);box-shadow:0 3px 0 #a87c4355;color:#64431d}
+.ship-reward>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid #945d2e;border-radius:50%;background:linear-gradient(#ffda83,#e2aa4d);font-size:1.35rem;color:#7c4e1b;box-shadow:0 2px 0 #9d7134}
+.ship-reward p{font-size:.87rem;line-height:1.4;color:#5b492c;margin:.2rem 0 0}
+.ship-reward strong{font-family:Georgia,serif;font-size:1.07rem}

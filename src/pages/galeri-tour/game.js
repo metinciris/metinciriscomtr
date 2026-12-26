@@ -1,5 +1,6 @@
 import tour from './cases.json';
 import readings from './readings.json';
+import {SHIP_REWARDS,earnedShipRewards} from './shipRewards.js';
 
 export function mountGalleryTour(root) {
  const {cases, ports} = tour;
@@ -36,11 +37,11 @@ export function mountGalleryTour(root) {
    return '<p class="tour-reading"><a href="'+safe(article.path)+'" target="_blank" rel="noopener noreferrer">Blogda devamı: '+safe(article.title)+'</a></p>';
  };
  function displayScene(sailingNow = false, dock = false) {
-   const stage=Math.max(0,portFor(state.i)),phase=sailingNow&&!dock?'case':state.mode;
-   const art=phase==='treasure'?'korsan-hazine':dock||phase==='port'?'korsan-ada-'+(stage+1):phase==='intro'?'korsan-liman':'korsan-deniz';
+   const stage=Math.max(0,portFor(state.i)),phase=sailingNow&&!dock?'case':state.mode,earned=earnedShipRewards(state);
+   const art=phase==='treasure'?'korsan-hazine':dock||phase==='port'?'korsan-ada-'+(stage+1):phase==='intro'?'korsan-liman':earned?'korsan-deniz-'+earned:'korsan-deniz';
    const src='/galeri-turu/'+art+'.webp';
    if(still&&still.getAttribute('src')!==src)still.setAttribute('src',src);
-   scene3d?.update({mode:phase,stage,sailing:sailingNow,dock});
+   scene3d?.update({mode:phase,stage,earned,sailing:sailingNow,dock});
  }
  function renderChart(badgeCount, finished) {
    const marks=ports.slice(0,badgeCount).map(p=>'<span class="chart-island" title="'+safe(p.name)+'"><span aria-hidden="true">✦</span> '+safe(p.name)+'</span>').join('');
@@ -69,9 +70,12 @@ export function mountGalleryTour(root) {
        '<div class="row start-row"><button type="button" class="button gold" data-act="start">Güverteye çık <span aria-hidden="true">➜</span></button></div>';
    } else if (port) {
      const last = port.icon === 'prof';
-     panel.innerHTML = '<div class="flag tag">Patoloji seviyesi yükseldi</div><p class="ranksaved">'+(persisted?'Adaya varıldı · İlerleme kaydedildi':'Adaya varıldı · Tarayıcı kayda izin vermedi')+'</p><h2>'+safe(port.name)+'</h2><div class="ribbon"><span aria-hidden="true">✦</span> '+safe(port.rank)+'</div><p class="story">'+safe(port.lesson)+'</p><div class="feedback"><strong>Bu etabın püf noktası</strong><p>'+safe(port.clue)+'</p></div>'+log+'<div class="row start-row"><button type="button" class="button gold" data-act="'+(last?'open':'depart')+'">'+(last?'Hazine sandığını aç':'Yeni etaba yelken aç')+' <span aria-hidden="true">➜</span></button></div>';
+     const reward=SHIP_REWARDS[portFor(state.i)];
+     const rewardMarkup=last?'<div class="ship-reward"><span aria-hidden="true">✦</span><div><strong>Bilgi sandığı seni bekliyor</strong><p>Sandığı açınca geminin son donanımı da tamamlanacak.</p></div></div>':
+       '<div class="ship-reward"><span aria-hidden="true">'+safe(reward.icon)+'</span><div><strong>Gemiye eklendi: '+safe(reward.name)+'</strong><p>'+safe(reward.detail)+'</p></div></div>';
+     panel.innerHTML = '<div class="flag tag">Patoloji seviyesi yükseldi</div><p class="ranksaved">'+(persisted?'Adaya varıldı · İlerleme kaydedildi':'Adaya varıldı · Tarayıcı kayda izin vermedi')+'</p><h2>'+safe(port.name)+'</h2><div class="ribbon"><span aria-hidden="true">✦</span> '+safe(port.rank)+'</div><p class="story">'+safe(port.lesson)+'</p><div class="feedback"><strong>Bu etabın püf noktası</strong><p>'+safe(port.clue)+'</p></div>'+rewardMarkup+log+'<div class="row start-row"><button type="button" class="button gold" data-act="'+(last?'open':'depart')+'">'+(last?'Hazine sandığını aç':'Yeni etaba yelken aç')+' <span aria-hidden="true">➜</span></button></div>';
    } else if (finished) {
-     panel.innerHTML = '<div class="treasure-head"><svg class="chest" viewBox="0 0 100 79" aria-hidden="true"><path d="M28 28 17 10m69 18 10-17M53 9v12" fill="none" stroke="#c2762b" stroke-width="4" stroke-linecap="round"/><path d="m14 40 11-14h56l10 15v26H14z" fill="#a35030" stroke="#543425" stroke-width="3"/><path d="M14 41h77v8H14zm13-15h8l-5 15v26h-7V41zm45 0h8l7 15v26h-8V41z" fill="#f4b64d"/><rect x="46" y="45" width="14" height="13" rx="3" fill="#ffd76c" stroke="#734629" stroke-width="2"/><path d="m53 48 0 6" stroke="#734629" stroke-width="2"/></svg><div><div class="tag">Kaptanın sandığı</div><h2>Hazine bulundu!</h2><p>Patoloji Bilgi Hazinesi artık açık.</p></div></div>'+log+'<p class="story"><strong>Kaptanın notu:</strong> Önce dokunun mimarisi, sonra hücre ayrıntısı. Destekleyici ipucu, tek başına tanı demek değildir.</p><div class="treasure-grid">'+cases.map(x => '<details class="lesson"><summary>'+safe(x.diagnosis)+'</summary><p>'+safe(x.answer)+'</p><p class="muted"><strong>Mikroskop ipucu:</strong> '+safe(x.hint)+'</p><p><a href="'+slug(x)+'" target="_blank" rel="noopener noreferrer">Slayta dön</a></p>'+readingLink(x)+'</details>').join('')+'</div><p class="muted">Öğrenci arşivi ve kurgusal vaka senaryolarıyla hazırlanmıştır.</p>';
+     panel.innerHTML = '<div class="treasure-head"><svg class="chest" viewBox="0 0 100 79" aria-hidden="true"><path d="M28 28 17 10m69 18 10-17M53 9v12" fill="none" stroke="#c2762b" stroke-width="4" stroke-linecap="round"/><path d="m14 40 11-14h56l10 15v26H14z" fill="#a35030" stroke="#543425" stroke-width="3"/><path d="M14 41h77v8H14zm13-15h8l-5 15v26h-7V41zm45 0h8l7 15v26h-8V41z" fill="#f4b64d"/><rect x="46" y="45" width="14" height="13" rx="3" fill="#ffd76c" stroke="#734629" stroke-width="2"/><path d="m53 48 0 6" stroke="#734629" stroke-width="2"/></svg><div><div class="tag">Kaptanın sandığı</div><h2>Hazine bulundu!</h2><p>Patoloji Bilgi Hazinesi artık açık.</p></div></div><div class="ship-reward"><span aria-hidden="true">✦</span><div><strong>Gemiye eklendi: Patoloji bilgi sandığı</strong><p>Rotada kazandığın tüm bilgiler gemide seninle.</p></div></div>'+log+'<p class="story"><strong>Kaptanın notu:</strong> Önce dokunun mimarisi, sonra hücre ayrıntısı. Destekleyici ipucu, tek başına tanı demek değildir.</p><div class="treasure-grid">'+cases.map(x => '<details class="lesson"><summary>'+safe(x.diagnosis)+'</summary><p>'+safe(x.answer)+'</p><p class="muted"><strong>Mikroskop ipucu:</strong> '+safe(x.hint)+'</p><p><a href="'+slug(x)+'" target="_blank" rel="noopener noreferrer">Slayta dön</a></p>'+readingLink(x)+'</details>').join('')+'</div><p class="muted">Öğrenci arşivi ve kurgusal vaka senaryolarıyla hazırlanmıştır.</p>';
    } else {
      const wrong = state.tries.length > 0 && !state.solved;
      panel.innerHTML = '<div class="tag">'+(c.special?'Gemi laboratuvarı · Tanı tuzağı':'Gemi laboratuvarı · Vaka dosyası')+'</div>'+
