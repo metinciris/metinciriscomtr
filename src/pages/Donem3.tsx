@@ -2,6 +2,7 @@ import React from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { Download, ExternalLink } from 'lucide-react';
 import { KurulQuiz } from '../components/KurulQuiz';
+import { DiagnosticHints } from '../components/DiagnosticHints';
 import { useWrongNotebook } from '../components/kurulWrongNotebook';
 import type { QuizQuestion } from '../components/kurulQuizLogic';
 import quizBankData from '../data/kurulQuizBank.json';
@@ -177,6 +178,10 @@ export function Donem3() {
 
       <div className="mb-8" id="sanal-pratik-sinavi">
         <KurulQuiz title="Sanal Pratik Sınavı" bank={practiceQuestions} visualOnly onQuestionResult={notebook.record} />
+      </div>
+
+      <div className="mb-8" id="tanisal-ipucu">
+        <DiagnosticHints />
       </div>
 
       {/* Kurullar */}

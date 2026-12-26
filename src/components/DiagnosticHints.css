@@ -1,0 +1,16 @@
+.diagnostic-hints{border-color:#ded3ec;background:#f7f3fc;color:#50376d}
+.diagnostic-hints .kurul-quiz-icon,.diagnostic-hints .kurul-quiz-badge{background:#eadef5;color:#644087}
+.diagnostic-hints .kurul-quiz-summary-copy>span{color:#68577c}
+.diagnostic-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-weight:750;font-size:14px;color:#50376d}
+.diagnostic-filter select{min-height:44px;max-width:100%;border:1px solid #d4c4e6;border-radius:9px;padding:8px 12px;color:#50376d;background:#fff;font:inherit}
+.diagnostic-filter select:focus-visible{outline:3px solid #744c9b;outline-offset:2px}
+.diagnostic-feedback{margin-top:16px;color:#483565;line-height:1.6}
+.diagnostic-feedback>strong{display:block;margin-bottom:10px;font-size:15px}
+.diagnostic-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diagnostic-note{border:1px solid #e0d9e8;background:#faf8fc;border-radius:12px;padding:12px;overflow-wrap:anywhere}
+.diagnostic-note-correct{border-color:#a5c8a9;background:#f1f9f2}
+.diagnostic-note h4{margin:0 0 6px;font-size:15px;font-weight:800;color:#50376d}
+.diagnostic-note p,.diagnostic-key p{margin:0;font-size:14px;line-height:1.6}
+.diagnostic-key{display:flex;align-items:flex-start;gap:9px;margin:12px 0 16px;padding:12px;background:#fff7e7;border:1px solid #ebd7ad;border-radius:10px;color:#6d5026}
+.diagnostic-key svg{flex:none;margin-top:2px}
+@media(max-width:480px){.diagnostic-compare{grid-template-columns:1fr}.diagnostic-filter select{width:100%}}
