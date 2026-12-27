@@ -128,6 +128,54 @@ export function Universite({ onNavigate }: UniversiteProps) {
           <p>Bu yoğunlukta, bir raporu tamamlarken eksik kalan bir bilgiyi fark etmek ya da tarama sırasında kaybettiğim alana hızla dönebilmek benim için çok değerli. Burada anlattığım araçların çoğunu, gün içinde tekrar eden işleri azaltıp dikkatimi incelediğim dokuya verebilmek için geliştirdim.</p>
         </header>
 
+        <section aria-labelledby="mikroskop-yazilimim">
+          <h2 id="mikroskop-yazilimim">Mikroskop kameram için geliştirdiğim yazılım</h2>
+          <p>Önceden fotoğraf çekmek, görüntüleri birleştirmek ve incelemek için birden fazla ücretli program arasında geçiş yapıyordum. Her birinin izin verdiği kadar ayar yapabiliyordum. Şimdi Nikon DS-Fi3 kameramla bu işleri aynı ekranda yapıyorum. Benim günlük kullanımımda bu yöntem çok daha hızlı ve özellikle canlı görüntüyle çalışırken çok daha iyi sonuç alıyorum.</p>
+          <p>En çok sevdiğim tarafı, bir özelliğin nasıl çalışacağına kendim karar verebilmek. Örneğin “Preparatı hareket ettirirken görüntü akıcı olsun, durduğumda ince ayrıntıları görebileyim” diye tarif edebiliyorum. Yapay zekâ desteğiyle yazılımı bu ihtiyaca göre değiştirmek ve sonucu kendi mikroskobumda denemek artık benim için çok daha kolay.</p>
+
+          <article className="mc-live">
+            <span>Canlı görüntüde Ki-67</span>
+            <h3>Preparatı kaydırıyorum, durduğum yerde sayım başlıyor</h3>
+            <p>Bir zamanlar benim için rüya gibi bir özellikti. Artık sayım için önce fotoğraf çekip ayrı bir programda açmam gerekmiyor. Şimdi 40× objektifle bakarken <kbd>K</kbd> tuşuyla sayımı açıyorum. Görüntü netleşip preparat durduğunda pozitif kabul edilen çekirdeklerin üzerinde kahverengi, negatiflerin üzerinde mavi noktalar beliriyor. İki grubun sayısını ve pozitiflik yüzdesini aynı anda görüyorum.</p>
+            <p>Preparatı kaydırınca noktalar kayboluyor. Yeni alanda durduğumda sayım kendiliğinden yenileniyor. En çok hoşuma giden, yüzdeyi görür görmez hangi çekirdeklerin o hesaba katıldığını da inceleyebilmek. Tek tuşla hem işaretsiz fotoğrafı hem de noktaların ve sonucun bulunduğu kopyayı saklayabiliyorum.</p>
+            <p>İncelediğim alanlarda gördüğüm oranlar kendi değerlendirmeme çok yakın çıkabiliyor. Bu benim kişisel gözlemim. Yazılım tümör dışı hücreleri de sayabildiğinden, ekrandaki oranı doğrudan tümörün Ki-67 indeksi olarak kullanmıyorum. Bu özellik tanısal kullanım için valide edilmedi.</p>
+            <details>
+              <summary>Sayımı nasıl kontrol ediyorum?</summary>
+              <p>Yazılım görüntüdeki kahverengi ve mavi boyanmayı ayırıyor, çekirdekleri bulup sınıflandırıyor. Zayıf boyanan çekirdeklerde eşik ayarının işaretleri nasıl değiştirdiğini görebiliyorum. Bu işlem bilgisayarımda çalışıyor.</p>
+              <p>Program lenfositleri, stromal hücreleri ve endotel hücrelerini tümör hücrelerinden ayıramıyor. Bu hücreler de sayıma girebildiği için ekrandaki yüzde yalnızca o alanda işaretlenen çekirdekleri temsil ediyor. Alan seçimini ve işaretleri kontrol etmek bu nedenle önemli.</p>
+            </details>
+          </article>
+
+          <div className="mc-examples">
+            <article>
+              <span>Fotoğraf çekimi</span>
+              <h3>Gözüm mikroskoptayken tek tuşla fotoğraf</h3>
+              <p>Boşluk tuşuyla 2880 × 2048 piksel fotoğraf çekebiliyorum. Akıllı çekim açıkken yazılım, tuşa basmamdan hemen önceki ve sonraki kareler arasından en net olanı seçiyor. Özellikle elim hâlâ mikrovidadayken bu küçük ayrıntı çok işime yarıyor.</p>
+              <details>
+                <summary>Farklı derinlikleri tek karede görmek</summary>
+                <p>Mikrovidayı çevirirken her karede dokunun başka bir düzlemi netleşiyor. Netlik birleştirme (EDF) özelliği bu karelerin net bölgelerini bir fotoğrafta topluyor. Üst üste binen yapılarda gölgelenme olabildiği için birleşen görüntüyü ayrıca kontrol ediyorum.</p>
+              </details>
+            </article>
+            <article>
+              <span>Işık ve filtreler</span>
+              <h3>Aynı alanı düzeltme öncesi ve sonrası görmek</h3>
+              <p>Her objektif için beyaz dengesini ayrı kaydedebiliyorum. Boş bir alanda <kbd>W</kbd> ile beyaz dengesini ölçüyor, <kbd>E</kbd> ile otomatik ve elle pozlama arasında geçiş yapıyorum.</p>
+              <p>Aydınlatma farklarını ve optik lekeleri azaltan filtrelerin etkisini canlı görüntüde karşılaştırabiliyorum. Dilersem düzeltme uygulanmamış özgün fotoğrafı da saklıyorum.</p>
+            </article>
+            <article>
+              <span>Yakınlaştırma ve netlik</span>
+              <h3>Hareket sırasında akıcılık, durunca ayrıntı</h3>
+              <p>Preparatı hareket ettirirken canlı önizleme 1440 × 1024 pikselde akıcı kalıyor. Durduğumda 2880 × 2048 piksele dönüyor. Fotoğrafı kaydetmeden önce merak ettiğim noktaya tıklayıp fare tekerleğiyle yakınlaşabiliyorum. Netlik göstergesi de ince ayar yaparken bana eşlik ediyor.</p>
+            </article>
+            <article>
+              <span>Sanal kamera</span>
+              <h3>Zoom ve Teams’de mikroskobum bir web kamerası</h3>
+              <p><kbd>F8</kbd> ile sanal kamerayı açıp toplantıda kamera kaynağı olarak mikroskobu seçebiliyorum. Karşımdaki kişi, preparatı hareket ettirdiğim anda yeni alanı görebiliyor. Masaüstüm ve programın ayar panelleri bende kalıyor.</p>
+              <p>Varsayılan olarak yalnızca mikroskop görüntüsü gidiyor. Bir ayrıntıyı anlatırken fare işaretçisini, ölçek çubuğunu, objektif bilgisini veya Ki-67 noktalarını da yayına ekleyebiliyorum.</p>
+            </article>
+          </div>
+        </section>
+
         <section className="mc-camera">
           <figure>
             <svg viewBox="0 0 320 192" role="img" aria-label="Ortak doku ayrıntıları üzerinden hizalanan üç komşu kamera alanının şeması">
@@ -150,14 +198,14 @@ export function Universite({ onNavigate }: UniversiteProps) {
             <figcaption>Şemada yeşil bantlar, komşu karelerde tekrar görünen dokuyu gösteriyor.</figcaption>
           </figure>
           <div>
-            <span>Dijital patoloji · Kişisel yazılım</span>
-            <h2>Mikroskop kamerasıyla manuel tarama</h2>
-            <p>Preparatı elle ilerletirken bir önceki alanın bir kısmını görüşte bırakıyorum. Yazılım iki karede de görünen ayrıntıları eşleştirerek görüntüleri birleştiriyor. Böylece tek bir fotoğrafa sığmayan dokuyu bir bütün olarak inceleyebiliyorum.</p>
+            <span>Görüntü birleştirme · Deneysel özellik</span>
+            <h2>Elle taramadan sanal preparata</h2>
+            <p>Preparatı elle ilerletirken bir önceki alanın bir kısmını görüşte bırakıyorum. Yazılım iki karede de görünen ayrıntıları eşleştirerek görüntüleri birleştiriyor. Böylece tek bir fotoğrafa sığmayan dokuyu bir bütün olarak inceleyebiliyorum. Canlı haritada taradığım alanları izleyebiliyor, sonucu SVS veya JPEG olarak kaydedebiliyorum.</p>
             <details>
               <summary>Eşleşme kaybolduğunda ne oluyor?</summary>
               <p>Hızlı bir harekette görüntü bulanıklaşabiliyor. Son eşleşen alana doğru biraz geri dönüp ortak dokuyu yeniden yakaladığımda, önceki taramayı koruyarak devam edebiliyorum. Birleşim çizgilerinde atlanan veya iki kez görünen bir alan olup olmadığını ayrıca kontrol ediyorum.</p>
-              <p>Bu sürümün kaynak kodunu paylaşmıyorum. Burada kendi mikroskobumda kullandığım yöntemi anlatıyorum.</p>
             </details>
+            <p>Bu yazılımı kendi mikroskobum için geliştiriyorum. Kaynak kodunu paylaşmıyorum.</p>
           </div>
         </section>
 

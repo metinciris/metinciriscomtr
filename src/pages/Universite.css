@@ -40,3 +40,20 @@
 .mc-clock input { display: block; margin: .5rem 0; padding: .4rem; border: 1px solid #42746d; border-radius: .4rem; background: white; color: #19334b; }
 .mc-clock output { display: block; font-weight: bold; }
 .mc-examples article { min-width: 0; }
+.mc-work .mc-live {
+  margin-top: 1.25rem;
+  background: #fff8f1;
+  border-color: #edd3b9;
+  border-left: .35rem solid #955328;
+}
+.mc-work .mc-live span { color: #84451e; }
+.mc-work .mc-live details { margin-bottom: 0; }
+.mc-work kbd {
+  padding: .06em .35em;
+  border: 1px solid #bdced8;
+  border-bottom-width: 2px;
+  border-radius: .3em;
+  font-size: .9em;
+  background: white;
+  color: #19334b;
+}
