@@ -141,7 +141,7 @@ export function PatolojiSozlugu({ onNavigate }: PatolojiSozluguProps) {
                     </div>
 
                     {/* Output Area */}
-                    <div className="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 h-full max-h-[480px] overflow-y-auto custom-scrollbar" aria-live="polite">
+                    <div className="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 min-w-0 h-full max-h-[480px] overflow-y-auto custom-scrollbar" aria-live="polite">
                         {!hasAnalyzed ? (
                             <div className="h-full flex flex-col items-center justify-center text-slate-400 text-center px-4 py-12">
                                 <Book size={48} className="mb-4 opacity-50" />
@@ -160,7 +160,7 @@ export function PatolojiSozlugu({ onNavigate }: PatolojiSozluguProps) {
                                     Bulunan Terimler
                                     <span className="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded-full">{matchedTerms.length} terim</span>
                                 </h3>
-                                <p className="text-sm text-slate-700 leading-relaxed m-0">Alttaki örnekler yalnızca kelimelerin geçtiği yerleri gösterir; bir bulgunun var veya yok olduğuna karar vermez.</p>
+                                <p className="text-sm text-slate-700 leading-relaxed m-0">Alttaki örnekler kelimelerin geçtiği rapor bölümünü kesmeden gösterir; bir bulgunun var veya yok olduğuna karar vermez.</p>
                                 {matchedTerms.map(({ term, excerpts }) => (
                                     <div key={term.word} className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm break-words">
                                         <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
@@ -173,10 +173,21 @@ export function PatolojiSozlugu({ onNavigate }: PatolojiSozluguProps) {
                                         </div>
                                         <p className="text-sm text-slate-600 leading-relaxed">{term.definition}</p>
                                         <div className="mt-3 text-xs text-slate-600 space-y-2">
-                                            <strong>Raporda geçtiği yer (en fazla 3 örnek):</strong>
-                                            {excerpts.map((excerpt, i) => <p key={i} className="bg-slate-50 px-3 py-2 rounded-lg m-0 break-words">
-                                                {excerpt.before}<mark className="bg-indigo-100 text-indigo-900 font-semibold rounded-sm">{excerpt.matched}</mark>{excerpt.after}
-                                            </p>)}
+                                            <strong>Raporda geçtiği tam bölüm (en fazla 3 örnek):</strong>
+                                            {excerpts.map((excerpt, i) => {
+                                                const content = <p className="bg-slate-50 px-3 py-2 rounded-lg m-0 whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
+                                                    {excerpt.before}<mark className="bg-indigo-100 text-indigo-900 font-semibold rounded-sm">{excerpt.matched}</mark>{excerpt.after}
+                                                </p>;
+                                                const length = excerpt.before.length + excerpt.matched.length + excerpt.after.length;
+                                                // For exceptionally long passages, do not show a misleading snippet:
+                                                // instead let the reader reveal the entire original passage.
+                                                return length > 800
+                                                    ? <details key={i} className="bg-slate-50 rounded-lg px-3 py-2">
+                                                        <summary className="cursor-pointer font-semibold text-indigo-700 py-2">Uzun rapor bölümünün tamamını göster</summary>
+                                                        {content}
+                                                    </details>
+                                                    : <div key={i}>{content}</div>;
+                                            })}
                                         </div>
                                     </div>
                                 ))}

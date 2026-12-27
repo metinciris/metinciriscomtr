@@ -37,6 +37,34 @@ describe('Patoloji Sözlüğü', () => {
         expect(result.find(x => x.term.word === 'Metastaz')!.excerpts[0].after).toContain('saptanmadı');
         expect(Object.keys(malignant).sort()).toEqual(['excerpts','term']);
     });
+    it('never clips a long negated finding at the old character limit', () => {
+        const text = 'Malignite lehine yorumlanabilecek tanısal özellikte atipik hücre topluluğu saptanmadı.';
+        const { before, matched: middle, after } = matched(text).find(x => x.term.word === 'Malign')!.excerpts[0];
+        expect(before + middle + after).toBe(text);
+        expect(middle).toBe('Malignite');
+        expect(after).toContain('saptanmadı.');
+    });
+    it('preserves full report paragraphs, abbreviations, decimals and wrapped lines', () => {
+        const paragraph = 'Dr. ile görüşüldü. 1.5 mm çaplı alanda malignite lehine bulgu\r\nizlenmedi; inflamasyon mevcuttur.';
+        const report = 'MAKROSKOPİ\r\n\r\n' + paragraph + '\r\n \r\nTANI: Ek inceleme.';
+        const excerpts = matched(report).find(x => x.term.word === 'Malign')!.excerpts;
+        expect(excerpts[0].before + excerpts[0].matched + excerpts[0].after).toBe(paragraph);
+        expect(excerpts[0].after).toContain('izlenmedi; inflamasyon mevcuttur.');
+        expect(excerpts[0].before).toContain('1.5 mm');
+    });
+    it('retains both positive and negative clauses without guessing their meaning', () => {
+        const text = '- Cerrahi sınır: negatif\n- Diğer örnekte tümör pozitif; incelenen lenf nodlarında metastaz saptanmadı.';
+        for (const word of ['Negatif', 'Pozitif', 'Metastaz']) {
+            const excerpt = matched(text).find(x => x.term.word === word)!.excerpts[0];
+            expect(excerpt.before + excerpt.matched + excerpt.after).toBe(text);
+        }
+    });
+    it('keeps very long paragraphs available without ellipses or omitted findings', () => {
+        const text = 'Malignite ' + 'sentetik bağlam '.repeat(1500) + 'saptanmadı.';
+        const ex = matched(text).find(x => x.term.word === 'Malign')!.excerpts[0];
+        expect(ex.before + ex.matched + ex.after).toBe(text);
+        expect(ex.after.endsWith('saptanmadı.')).toBe(true);
+    });
     it('does not match inside unrelated words or terms for in situ testing', () => {
         expect(names('Primer yerleşim; periferik örnek. Kistik olmayan histoloji.')).not.toContain('Östrojen reseptörü (ER)');
         expect(names('Primer yerleşim; periferik örnek.')).not.toContain('Progesteron reseptörü (PR)');

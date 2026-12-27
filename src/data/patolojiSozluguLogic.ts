@@ -57,6 +57,28 @@ export type ReportMatch = { term: Term; excerpts: { before: string; matched: str
 export function matchGlossaryReport(terms: readonly Term[], report: string): ReportMatch[] {
     if (!report.trim()) return [];
     const tokens = tokenize(report);
+    // Blank lines separate report paragraphs. Keep soft line breaks, abbreviations,
+    // decimal points and punctuation inside a paragraph verbatim. They are not
+    // reliable clinical sentence boundaries; clipping there could hide negation.
+    const paragraphBreaks = Array.from(report.matchAll(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/g));
+    const contextFor = (start: number, end: number) => {
+        let beforeIndex = 0;
+        let afterIndex = report.length;
+        for (const separator of paragraphBreaks) {
+            const separatorStart = separator.index!;
+            const separatorEnd = separatorStart + separator[0].length;
+            if (separatorEnd <= start) beforeIndex = separatorEnd;
+            else if (separatorStart >= end) {
+                afterIndex = separatorStart;
+                break;
+            }
+        }
+        return {
+            before: report.slice(beforeIndex, start),
+            matched: report.slice(start, end),
+            after: report.slice(end, afterIndex),
+        };
+    };
     const found: ReportMatch[] = [];
     for (const term of terms) {
         const patterns = aliasesOf(term).map(normalizeGlossaryText).map(s => s.split(' ')).filter(p => !!p[0])
@@ -70,13 +92,7 @@ export function matchGlossaryReport(terms: readonly Term[], report: string): Rep
             if (term.word === 'İn situ' && /^(?:hibridizasyon|hybridization)/.test(tokens[i+match.length]?.normalized ?? '')) continue;
             const start = tokens[i].start;
             const end = tokens[i+match.length-1].end;
-            const beforeIndex = Math.max(0, start - 42);
-            const afterIndex = Math.min(report.length, end + 54);
-            excerpts.push({
-                before: (beforeIndex > 0 ? '…' : '') + report.slice(beforeIndex, start),
-                matched: report.slice(start, end),
-                after: report.slice(end, afterIndex) + (afterIndex < report.length ? '…' : ''),
-            });
+            excerpts.push(contextFor(start, end));
             i += match.length - 1;
         }
         if (excerpts.length) found.push({ term, excerpts });
