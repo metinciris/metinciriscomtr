@@ -124,7 +124,8 @@ export function Universite({ onNavigate }: UniversiteProps) {
         <header>
           <span>Prof. Dr. İbrahim Metin Çiriş</span>
           <h1>Yapay Zekâ ve Patoloji Projelerim</h1>
-          <p>Mikroskopta bir alanı kaybettiğimde taramaya neden baştan başlayayım? Aynı makaleyi iki farklı kanalda gördüğümde neden iki kez okuyayım? Yazdığım araçların çoğu, gün içinde tekrar tekrar karşıma çıkan böyle küçük sorularla başladı.</p>
+          <p>Çalışma günümün büyük bölümünü mikroskop başında biyopsileri inceleyerek geçiriyorum. Günde yaklaşık <strong>500 preparat</strong> değerlendiriyorum. Tek bir hastanın biyopsisi için bazen çok sayıda preparatı bir arada incelemem gerekiyor.</p>
+          <p>Bu yoğunlukta, bir raporu tamamlarken eksik kalan bir bilgiyi fark etmek ya da tarama sırasında kaybettiğim alana hızla dönebilmek benim için çok değerli. Burada anlattığım araçların çoğunu, gün içinde tekrar eden işleri azaltıp dikkatimi incelediğim dokuya verebilmek için geliştirdim.</p>
         </header>
 
         <section className="mc-camera">
