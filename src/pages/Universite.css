@@ -36,3 +36,7 @@
   .mc-camera { grid-template-columns: 35% 1fr; gap: 2rem; }
   .mc-examples { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
+.mc-clock { margin: 1rem 0; padding: 1rem; border-radius: .7rem; background: #edf8f6; }
+.mc-clock input { display: block; margin: .5rem 0; padding: .4rem; border: 1px solid #42746d; border-radius: .4rem; background: white; color: #19334b; }
+.mc-clock output { display: block; font-weight: bold; }
+.mc-examples article { min-width: 0; }

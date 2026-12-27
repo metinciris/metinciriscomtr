@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './Universite.css';
 import { PageContainer } from '../components/PageContainer';
 import {
@@ -92,6 +93,30 @@ const ARCHIVE_LINKS = [
   },
 ] as const;
 
+function reminderTime(minutes: number) {
+  const clock = (minutes + 1440) % 1440;
+  const hours = String(Math.floor(clock / 60)).padStart(2, '0');
+  const mins = String(clock % 60).padStart(2, '0');
+  return (minutes < 0 ? 'önceki gün ' : '') + hours + ':' + mins;
+}
+
+function MeetingExample() {
+  const [start, setStart] = useState('12:30');
+  const [hours, minutes] = start.split(':').map(Number);
+  const target = hours * 60 + minutes - 15;
+  return (
+    <div className="mc-clock">
+      <label>Örnek toplantı saati
+        <input type="time" value={start} onChange={event => setStart(event.target.value)} />
+      </label>
+      <output aria-live="polite">
+        {start ? `Hatırlatma hedefi ${reminderTime(target)} · Son gönderim zamanı ${reminderTime(target + 5)}` : 'Saat seçildiğinde duyuru aralığı burada görünür.'}
+      </output>
+      <small>Bu örnek yalnızca hesaplama yapar. Mesaj göndermez.</small>
+    </div>
+  );
+}
+
 export function Universite({ onNavigate }: UniversiteProps) {
   return (
     <PageContainer>
@@ -155,12 +180,17 @@ export function Universite({ onNavigate }: UniversiteProps) {
           </article>
           <article>
             <span>02 / Toplantılar</span>
-            <h3>Konsensus hatırlatmaları</h3>
-            <p>Bir toplantının saatini, katılım bağlantısını ve afişini tek kayıtta topluyorum. Böylece her duyuru için aynı bilgileri yeniden yazmam gerekmiyor.</p>
+            <h3>Konsensus toplantıları</h3>
+            <p>Toplantı başlığını, tarihini, saatini ve katılım bağlantısını Google Takvim’e bir kez giriyorum. Meslektaşlarım takvimden programı görebiliyor, Telegram’dan toplantıya 15 dakika kala hatırlatma alabiliyor.</p>
             <details>
-              <summary>12.30’daki bir toplantı örneği</summary>
-              <p>Zamanlayıcı, toplantıdan 15 dakika önce, saat 12.15’te hatırlatma yapılmasını hedefliyor. Telegram’a ek olarak WhatsApp kanalını da deniyorum. WhatsApp oturumu kapandığında gönderim aksayabiliyor.</p>
-              <p>Benzer bir sistemde her toplantıya sabit bir kimlik vermek ve gönderim sonucunu kanal bazında kaydetmek, yeniden denemelerde çift mesajı önlemeye yardımcı olur.</p>
+              <summary>Takvimden duyuruya nasıl geçiyorum?</summary>
+              <ol>
+                <li>Çalışma grubunun duyurusundaki saatle afişteki saati karşılaştırıyorum. Afiş olsa da katılım bağlantısını ayrıca metne ekliyorum. Böylece telefonda adresi resimden okumak gerekmiyor.</li>
+                <li>WhatsApp için denediğim sistem GitHub Actions üzerinde çalışıyor. Bilgisayarım kapalıyken de takvimi tarayabiliyor. Tekil toplantıları seçiyor, tüm gün süren ve tekrarlayan kayıtları atlıyor.</li>
+                <li>Başlangıçtan 15 dakika öncesini hesaplıyor. İşlem gecikirse beş dakikalık bir pay var. Sonucu belirsiz bir gönderimi otomatik tekrarlamıyor.</li>
+              </ol>
+              <MeetingExample />
+              <p>WhatsApp kanalı deneme aşamasında. Oturum kapanırsa veya zamanlayıcı geç çalışırsa mesaj kaçabilir. <a href="/makale-takip/">Telegram ve WhatsApp kanalları</a> üzerinden duyurular takip edilebilir.</p>
             </details>
             <a href="https://konsensus.bolt.host/">Toplantı takvimi →</a>
           </article>
@@ -185,6 +215,27 @@ export function Universite({ onNavigate }: UniversiteProps) {
               <p>Aynı düzen bir ders programına da uyarlanabilir. Tarih ve ders adı eşleştirilir, sınıf değiştiğinde yalnız o dersin duyurusu yenilenir.</p>
             </details>
             <a href="/hastane-yemek/">Hastane yemek listesi →</a>
+          </article>
+          <article>
+            <span>05 / Yayın bildirimleri</span>
+            <h3>İlgi alanına göre makale seçimi</h3>
+            <p>Her sabah aynı dergilerin sayfalarını açmak yerine Google Apps Script ile PubMed’i tarayıp yeni yayınları e-postayla listeleyen bir araç hazırladım.</p>
+            <details>
+              <summary>Bir alt dal için nasıl uyarlanabilir?</summary>
+              <p>Meme patolojisi için hazırladığım Telegram botunda HER2, ER, PR ve Nottingham derecesi gibi ifadelere puan veriyorum. Bu puan makalenin ilgi alanımla ilişkisini gösteriyor. Çalışmanın bilimsel kalitesini ayrıca değerlendiriyorum.</p>
+              <p>Benzer bir liste başka bir çalışma grubunun dergi ve terimleriyle kurulabilir. İlk haftalarda en yararlı kontrol, listenin altına düşen ama okunması gereken yayınları bulup terimleri buna göre güncellemek.</p>
+            </details>
+            <a href="/makale-takip/">Alanlara göre yayın kanalları →</a>
+          </article>
+          <article>
+            <span>06 / Dosya aktarımı</span>
+            <h3>NGS dosyaları yarıda kalınca</h3>
+            <p>Büyük bir aktarım kesildiğinde hangi dosyaların tamamlandığını tek tek araştırmak zaman alıyor. Bunun için bilgisayarımda çalışan, tarayıcıdan yönettiğim bir indirme aracı geliştirdim.</p>
+            <details>
+              <summary>Yeniden başlarken neye bakıyorum?</summary>
+              <p>Program kaynak klasörün listesini, dosya boyutlarını ve varsa sunucunun sağladığı bütünlük bilgilerini alıyor. Hedef klasörde önceki dosyalar varsa doğrulayıp devam etme veya yeni klasör seçme seçenekleri sunuyor.</p>
+              <p>Bu örnekte kararlar açık kurallara dayanıyor. Hangi dosyanın eksik olduğunu bulmak için içeriğini bir yapay zekâ modeline göndermek gerekmiyor.</p>
+            </details>
           </article>
         </div>
         <aside>
