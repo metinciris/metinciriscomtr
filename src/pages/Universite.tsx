@@ -1,3 +1,4 @@
+import './Universite.css';
 import { PageContainer } from '../components/PageContainer';
 import {
   BookOpen,
@@ -94,16 +95,107 @@ const ARCHIVE_LINKS = [
 export function Universite({ onNavigate }: UniversiteProps) {
   return (
     <PageContainer>
-      {/* Header */}
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold text-slate-800 mb-2">
-          SDÜ ve Üniversite
-        </h2>
-        <p className="text-slate-600 max-w-2xl">
-          Ders notları, programlar, yemek listeleri ve SDÜ öğrencilerine yönelik kaynaklar.
-        </p>
-      </div>
+      <div className="mc-work">
+        <header>
+          <span>Prof. Dr. İbrahim Metin Çiriş</span>
+          <h1>Yapay Zekâ ve Patoloji Projelerim</h1>
+          <p>Mikroskopta bir alanı kaybettiğimde taramaya neden baştan başlayayım? Aynı makaleyi iki farklı kanalda gördüğümde neden iki kez okuyayım? Yazdığım araçların çoğu, gün içinde tekrar tekrar karşıma çıkan böyle küçük sorularla başladı.</p>
+        </header>
 
+        <section className="mc-camera">
+          <figure>
+            <svg viewBox="0 0 320 192" role="img" aria-label="Ortak doku ayrıntıları üzerinden hizalanan üç komşu kamera alanının şeması">
+              <defs>
+                <pattern id="mc-tissue" width="57" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+                  <rect width="57" height="46" fill="#f7d5e3" />
+                  <ellipse cx="28" cy="23" rx="21" ry="15" fill="#fff6fc" stroke="#d590b9" strokeWidth="8" />
+                  <ellipse cx="28" cy="23" rx="21" ry="15" fill="none" stroke="#794581" strokeWidth="4" strokeDasharray="3 5" />
+                  <path d="M1 6l6 2m40 32l5 3" stroke="#a45e9e" strokeWidth="3" />
+                </pattern>
+              </defs>
+              <rect x="13" y="30" width="294" height="132" rx="8" fill="url(#mc-tissue)" />
+              <g stroke="#253356" strokeWidth="2.5" fill="none">
+                <rect x="13" y="30" width="118" height="132" rx="8" />
+                <rect x="101" y="30" width="118" height="132" rx="8" />
+                <rect x="189" y="30" width="118" height="132" rx="8" />
+              </g>
+              <path d="M116 31v130m88-130v130" stroke="#007972" strokeOpacity=".32" strokeWidth="28" />
+            </svg>
+            <figcaption>Şemada yeşil bantlar, komşu karelerde tekrar görünen dokuyu gösteriyor.</figcaption>
+          </figure>
+          <div>
+            <span>Dijital patoloji · Kişisel yazılım</span>
+            <h2>Mikroskop kamerasıyla manuel tarama</h2>
+            <p>Preparatı elle ilerletirken bir önceki alanın bir kısmını görüşte bırakıyorum. Yazılım iki karede de görünen ayrıntıları eşleştirerek görüntüleri birleştiriyor. Böylece tek bir fotoğrafa sığmayan dokuyu bir bütün olarak inceleyebiliyorum.</p>
+            <details>
+              <summary>Eşleşme kaybolduğunda ne oluyor?</summary>
+              <p>Hızlı bir harekette görüntü bulanıklaşabiliyor. Son eşleşen alana doğru biraz geri dönüp ortak dokuyu yeniden yakaladığımda, önceki taramayı koruyarak devam edebiliyorum. Birleşim çizgilerinde atlanan veya iki kez görünen bir alan olup olmadığını ayrıca kontrol ediyorum.</p>
+              <p>Bu sürümün kaynak kodunu paylaşmıyorum. Burada kendi mikroskobumda kullandığım yöntemi anlatıyorum.</p>
+            </details>
+          </div>
+        </section>
+
+        <h2>Otomasyonlarım nasıl çalışıyor?</h2>
+        <p>Bir makalenin daha önce kaydedilip kaydedilmediğini kimlik numarasıyla kontrol edebiliyorum. Makalenin hangi tanısal soruya katkı sağladığını özetlerken ise yapay zekâdan destek alıyorum. Bu iki işi ayırmak, bir hata olduğunda nereden başlayacağımı da gösteriyor.</p>
+        <div className="mc-examples">
+          <article>
+            <span>01 / Literatür</span>
+            <h3>Patoloji Radarı</h3>
+            <p>PubMed listelerinden ve Telegram’dan gelen yayınları bir araya getiriyorum. Başlık çevirisi değişse bile aynı PMID’yi taşıyan makaleyi bir kez işliyorum.</p>
+            <details>
+              <summary>Bir yayından blog yazısına</summary>
+              <ol>
+                <li>Önce PMID’yi arşivde arıyorum. Kimliği eksik kayıtları ayrıca kontrol ediyorum.</li>
+                <li>YZ’den çalışmanın sorusunu, temel bulgusunu ve sınırlılığını ayrı ayrı özetlemesini istiyorum.</li>
+                <li>Özeti kaynakla karşılaştırıp o tümör için mevcut yazıya eklenecek bir bilgi olup olmadığına bakıyorum.</li>
+              </ol>
+              <p>Yayın kontrolü ayrı çalışıyor. GitHub’da kayıt olduğu hâlde yazı sitede görünmüyorsa bana haber veriyor.</p>
+            </details>
+            <a href="/makale-takip/">Patoloji Radarı →</a>
+          </article>
+          <article>
+            <span>02 / Toplantılar</span>
+            <h3>Konsensus hatırlatmaları</h3>
+            <p>Bir toplantının saatini, katılım bağlantısını ve afişini tek kayıtta topluyorum. Böylece her duyuru için aynı bilgileri yeniden yazmam gerekmiyor.</p>
+            <details>
+              <summary>12.30’daki bir toplantı örneği</summary>
+              <p>Zamanlayıcı, toplantıdan 15 dakika önce, saat 12.15’te hatırlatma yapılmasını hedefliyor. Telegram’a ek olarak WhatsApp kanalını da deniyorum. WhatsApp oturumu kapandığında gönderim aksayabiliyor.</p>
+              <p>Benzer bir sistemde her toplantıya sabit bir kimlik vermek ve gönderim sonucunu kanal bazında kaydetmek, yeniden denemelerde çift mesajı önlemeye yardımcı olur.</p>
+            </details>
+            <a href="https://konsensus.bolt.host/">Toplantı takvimi →</a>
+          </article>
+          <article>
+            <span>03 / Moleküler patoloji</span>
+            <h3>NGS ve IGV inceleme sırası</h3>
+            <p>NGS sonuçlarında hangi varyantlara önce bakacağımı düzenliyorum. İlgili genom bölgesini IGV’de açarak okuma düzeyindeki bulguları kendim inceliyorum.</p>
+            <details>
+              <summary>İki farklı organ adı varsa</summary>
+              <p>Örneğin endometrium kökenli bir tümörün örneği akciğerden alınmış olabilir. Bu nedenle primer tümör ile örnek yerini ayrı alanlarda tutuyorum. Yazılımın önerdiği organ, benim belirttiğim primerin üzerine yazılmıyor.</p>
+              <p>Bu araç inceleme sırasını düzenliyor. Varyantın yorumunu ve rapor kararını patolog veriyor. Aşağıdaki bağlantıda panel kapsamı yer alıyor.</p>
+            </details>
+            <a href="/ngs/">NGS paneli →</a>
+          </article>
+          <article>
+            <span>04 / Günlük yaşam</span>
+            <h3>Hastane yemek menüsü</h3>
+            <p>Menüyü her gün yeniden yazmak yerine Google E-Tablolar’da <code>IMPORTHTML</code> ile hastanenin yayımladığı tabloyu alıyorum. Öğle ve akşam yemeklerini tarihe göre eşleştiriyorum.</p>
+            <details>
+              <summary>Menü değişirse yorum ne oluyor?</summary>
+              <p>YZ ile gelecek günlerin kısa yorumlarını önceden hazırlayabiliyorum. Ekranda yalnız bugünün yorumu görünüyor. Menü değişirse yorum yenileniyor, yemek bilgisi boşsa eski yorum kaldırılıyor.</p>
+              <p>Aynı düzen bir ders programına da uyarlanabilir. Tarih ve ders adı eşleştirilir, sınıf değiştiğinde yalnız o dersin duyurusu yenilenir.</p>
+            </details>
+            <a href="/hastane-yemek/">Hastane yemek listesi →</a>
+          </article>
+        </div>
+        <aside>
+          <h2>İlk deneme için küçük bir örnek</h2>
+          <p>Bir dergi kulübü için üç sütun yeterli olabilir. İlk sütuna PMID, ikinciye tartışılacak soru, üçüncüye kaynak kontrolünün sonucu yazılır. Aynı PMID ikinci kez geldiğinde tablo uyarı verir. YZ’ye de yalnızca makalenin özetiyle şu soru yöneltilebilir.</p>
+          <blockquote>“Bu çalışmanın hangi soruyu araştırdığını ve hangi soruyu yanıtsız bıraktığını birer cümleyle açıkla. Yalnızca verilen özetteki bilgileri kullan.”</blockquote>
+          <a href="/github/">Açık kaynak olarak paylaştığım diğer projeler →</a>
+        </aside>
+      </div>
+      <details className="mc-archive">
+        <summary>SDÜ ve Üniversite · Ders notları ve öğrenci kaynakları</summary>
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {ARCHIVE_LINKS.map((item) => {
@@ -160,6 +252,7 @@ export function Universite({ onNavigate }: UniversiteProps) {
           );
         })}
       </div>
+      </details>
     </PageContainer>
   );
 }

@@ -16,7 +16,7 @@ import {
   Microscope,
   Ship,
   Calendar,
-  Landmark,
+  Workflow,
   Dna,
   Camera,
   Clock,
@@ -41,7 +41,6 @@ import {
   BIYOPSI_SUBTITLES,
   SOZLUK_SSS_SUBTITLES,
   BAKTIGIM_SUBTITLES,
-  UNIVERSITE_SUBTITLES,
 } from '../data/homeSubtitles';
 import { HomeLatestBlog } from '../components/HomeLatestBlog';
 import { HomeSlideQuestion } from '../components/HomeSlideQuestion';
@@ -90,7 +89,6 @@ export function Home({ onNavigate }: HomeProps) {
   const portfolyoSubtitle  = PORTFOLYO_SUBTITLES[0] ?? '';
   const blogSubtitle       = BLOG_SUBTITLES[0] ?? '';
   const taniTuzaklariSubtitle = TANI_TUZAKLARI_SUBTITLES[0] ?? '';
-  const universiteSubtitle = UNIVERSITE_SUBTITLES[0] ?? '';
   const digerSubtitle      = DIGER_SUBTITLES[0] ?? '';
 
   /* ── Hava durumu (Isparta) – Open-Meteo ── */
@@ -490,11 +488,11 @@ export function Home({ onNavigate }: HomeProps) {
                 onClick={() => onNavigate('tani-tuzaklari')}
               />
 
-              {/* SDÜ ve Üniversite */}
+              {/* Yapay Zekâ ve Patoloji Projelerim */}
               <MetroTile
-                title="SDÜ ve Üniversite"
-                subtitle={universiteSubtitle}
-                icon={<Landmark size={38} />}
+                title="Yapay Zekâ ve Patoloji Projelerim"
+                subtitle="Kamera, NGS ve otomasyonlar"
+                icon={<Workflow size={38} />}
                 color="tile-acad-uni"
                 size="medium"
                 href="/universite/"
