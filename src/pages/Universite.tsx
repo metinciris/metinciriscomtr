@@ -160,6 +160,19 @@ export function Universite({ onNavigate }: UniversiteProps) {
           </div>
         </section>
 
+        <aside aria-labelledby="metins-checklist">
+          <span>Yapılandırılmış raporlama · Kişisel çalışma tablom</span>
+          <h2 id="metins-checklist">Metins Checklist</h2>
+          <p>Bir bulguyu mikroskopta değerlendirmiş olsam bile raporu yazarken o ayrıntıyı atlayabilirim. Bu yüzden raporu tamamlarken iki soruya dönüyorum. Evreleme için gereken bilgileri kaydettim mi? Bu olguda rapora yazmam gereken her bulguya yer verdim mi?</p>
+          <p>Metins Checklist adını verdiğim tabloda bu iki başlığı otomatik olarak takip ediyorum. Bulguları girdikçe eksik kalan alanları görebiliyor, raporu imzalamadan önce bu noktalara geri dönebiliyorum. Evrelemeyi ve raporun son hâlini kendim kontrol ediyorum.</p>
+          <details>
+            <summary>Boş bir hücre ile sıfır arasındaki fark neden önemli?</summary>
+            <p>Örneğin lenf nodu sayısını kaydederken “metastaz saptanan lenf nodu sayısı” alanına sıfır yazmakla bu alanı boş bırakmak aynı anlama gelmez. İlkinde bir sonucu kaydetmiş olurum. İkincisinde ise sonucun neden yazılmadığını kontrol etmem gerekir.</p>
+            <p>Benzer bir tablo kurarken her alan için önce hangi durumda o bilginin gerekli olduğu tanımlanabilir. Ardından yalnızca o koşul sağlandığında boş kalan hücreler vurgulanabilir. Böylece raporun son kontrolünde o olguya özgü kısa bir liste oluşur.</p>
+          </details>
+          <p>Çalışma tablom kişisel kullanıma özel. Burada yöntemi anlatıyorum. Sitede ayrıca <a href="/kolorektal-rapor/">kolorektal rezeksiyon</a> ve <a href="/prostat-igne-biyopsi/">prostat iğne biyopsisi</a> için geliştirdiğim raporlama araçları yer alıyor.</p>
+        </aside>
+
         <h2>Otomasyonlarım nasıl çalışıyor?</h2>
         <p>Bir makalenin daha önce kaydedilip kaydedilmediğini kimlik numarasıyla kontrol edebiliyorum. Makalenin hangi tanısal soruya katkı sağladığını özetlerken ise yapay zekâdan destek alıyorum. Bu iki işi ayırmak, bir hata olduğunda nereden başlayacağımı da gösteriyor.</p>
         <div className="mc-examples">
