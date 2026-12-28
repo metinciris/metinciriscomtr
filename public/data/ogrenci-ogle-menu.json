@@ -1,7 +1,13 @@
 {
-  "date": "27.12.2026",
-  "items": [],
-  "kcal": null,
+  "date": "28.12.2026",
+  "items": [
+    "MERCİMEK ÇORBASI",
+    "KIYMALI ISPANAK",
+    "PEYNİRLİ MAKARNA",
+    "KASE YOĞURT",
+    "MERCİMEK ÇORBASI"
+  ],
+  "kcal": "950",
   "source": "https://w3.sdu.edu.tr/aylik-yemek-listesi?dosya=yemekler_ogle&tur=2",
-  "updatedAt": "2026-12-27T14:42:52.950Z"
+  "updatedAt": "2026-12-28T13:35:51.568Z"
 }
