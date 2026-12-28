@@ -1081,6 +1081,46 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
+    },
+    "c743a8fdef004b4575b9c86c": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+      "journal": "The Journal of Pathology",
+      "pmid": "42773405",
+      "fingerprint": "a57f7de97b3124389041aba31dfc83972544b583026711d863298c5f212842d3",
+      "file": "c743a8fdef004b4575b9c86c.mp3",
+      "generated_at": "2026-12-28T09:30:22.694935+00:00"
+    },
+    "be3cc8141d250c6f0a40a00d": {
+      "title": "Neoadjuvan Tedavi Sonrası Kalan Saf İntralenfatik Meme Karsinomu: Klinikopatolojik Analiz ve Yayınlanmış Çalışmalar Arasındaki Karşılaştırmalı Sonuçlar.",
+      "journal": "Archives of Pathology & Laboratory Medicine",
+      "pmid": "43042959",
+      "fingerprint": "451cd3569d44f0dea735d1dc73bb48aa58c9d30e1427f5fe90d24b7896a5af98",
+      "file": "be3cc8141d250c6f0a40a00d.mp3",
+      "generated_at": "2026-12-24T09:30:31.707161+00:00"
+    },
+    "011e619d415e24b1c1c3cb46": {
+      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik kullanım süresinin azaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
+      "journal": "American Journal of Clinical Pathology",
+      "pmid": "43171465",
+      "fingerprint": "37c01bb095e95838820f8ace744355274479db67b4d1526ec8caa85302e5fd07",
+      "file": "011e619d415e24b1c1c3cb46.mp3",
+      "generated_at": "2026-12-28T09:30:22.694935+00:00"
+    },
+    "bc7ece553cbaf3dab8a8471e": {
+      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43045627",
+      "fingerprint": "e75aeab7f9ddf7097361b362f8aabec9beac828768da8393ad71dd425aa625ed",
+      "file": "bc7ece553cbaf3dab8a8471e.mp3",
+      "generated_at": "2026-12-28T09:30:22.694935+00:00"
+    },
+    "0bc0c1ee5353926e4fc1b95e": {
+      "title": "Toprak kaynaklı helmintlerin tespiti için Seegene Allplex GI-Helminth Assay'in (I) tanısal doğrulaması.",
+      "journal": "Pathology",
+      "pmid": "43243435",
+      "fingerprint": "0f15be293c63951dcc3e3afd9ddd9b3c71633de2777031e78cb57ce97e420a57",
+      "file": "0bc0c1ee5353926e4fc1b95e.mp3",
+      "generated_at": "2026-12-28T09:30:22.694935+00:00"
     }
   }
 }
