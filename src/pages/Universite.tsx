@@ -206,6 +206,7 @@ export function Universite({ onNavigate }: UniversiteProps) {
               <p>Hızlı bir harekette görüntü bulanıklaşabiliyor. Son eşleşen alana doğru biraz geri dönüp ortak dokuyu yeniden yakaladığımda, önceki taramayı koruyarak devam edebiliyorum. Birleşim çizgilerinde atlanan veya iki kez görünen bir alan olup olmadığını ayrıca kontrol ediyorum.</p>
             </details>
             <p>Bu yazılımı kendi mikroskobum için geliştiriyorum. Kaynak kodunu paylaşmıyorum.</p>
+            <p>Bu yazılımdan bağımsız olarak, eğitim amacıyla anonim sanal preparat arşivi oluşturmak isteyen meslektaşlarım için Patoloji Pratik Slayt Yayıncısı'nın kurulum rehberi herkese açık: <a href="https://github.com/patolojipratik/galeri/blob/main/docs/KENDI_SISTEMINI_KUR.md" target="_blank" rel="noopener noreferrer">Kendi sanal preparat arşivinizi kurun</a>.</p>
           </div>
         </section>
 
