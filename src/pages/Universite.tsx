@@ -130,7 +130,7 @@ export function Universite({ onNavigate }: UniversiteProps) {
 
         <section aria-labelledby="mikroskop-yazilimim">
           <h2 id="mikroskop-yazilimim">Mikroskop kameram için geliştirdiğim yazılım</h2>
-          <p>Önceden fotoğraf çekmek, görüntüleri birleştirmek ve incelemek için birden fazla ücretli program arasında geçiş yapıyordum. Her birinin izin verdiği kadar ayar yapabiliyordum. Şimdi Nikon DS-Fi3 kameramla bu işleri aynı ekranda yapıyorum. Benim günlük kullanımımda bu yöntem çok daha hızlı ve özellikle canlı görüntüyle çalışırken çok daha iyi sonuç alıyorum.</p>
+          <p>Önceden fotoğraf çekmek, preparatı taramak ve görüntüleri incelemek için birden fazla ücretli program arasında geçiş yapıyordum. Her birinin izin verdiği kadar ayar yapabiliyordum. Şimdi Nikon DS-Fi3 kameramla bu işleri aynı ekranda yapıyorum. Benim günlük kullanımımda bu yöntem çok daha hızlı ve özellikle canlı görüntüyle çalışırken çok daha iyi sonuç alıyorum.</p>
           <p>En çok sevdiğim tarafı, bir özelliğin nasıl çalışacağına kendim karar verebilmek. Örneğin “Preparatı hareket ettirirken görüntü akıcı olsun, durduğumda ince ayrıntıları görebileyim” diye tarif edebiliyorum. Yapay zekâ desteğiyle yazılımı bu ihtiyaca göre değiştirmek ve sonucu kendi mikroskobumda denemek artık benim için çok daha kolay.</p>
 
           <article className="mc-live">
@@ -138,6 +138,12 @@ export function Universite({ onNavigate }: UniversiteProps) {
             <h3>Preparatı kaydırıyorum, durduğum yerde sayım başlıyor</h3>
             <p>Bir zamanlar benim için rüya gibi bir özellikti. Artık sayım için önce fotoğraf çekip ayrı bir programda açmam gerekmiyor. Şimdi 40× objektifle bakarken <kbd>K</kbd> tuşuyla sayımı açıyorum. Görüntü netleşip preparat durduğunda pozitif kabul edilen çekirdeklerin üzerinde kahverengi, negatiflerin üzerinde mavi noktalar beliriyor. İki grubun sayısını ve pozitiflik yüzdesini aynı anda görüyorum.</p>
             <p>Preparatı kaydırınca noktalar kayboluyor. Yeni alanda durduğumda sayım kendiliğinden yenileniyor. En çok hoşuma giden, yüzdeyi görür görmez hangi çekirdeklerin o hesaba katıldığını da inceleyebilmek. Tek tuşla hem işaretsiz fotoğrafı hem de noktaların ve sonucun bulunduğu kopyayı saklayabiliyorum.</p>
+            <figure className="mc-photo mc-count">
+              <a href="/mikrocam/400x_ki67.webp" target="_blank" rel="noopener noreferrer">
+                <img src="/mikrocam/400x_ki67.webp" width="2048" height="1456" loading="lazy" alt="Kahverengi ve mavi noktalarla işaretlenmiş çekirdekler ve otomatik Ki-67 sayımı" />
+              </a>
+              <figcaption>Canlı Ki-67 sayımı (400×). Yazılım bu alanda 263 çekirdeğin 235’ini pozitif olarak işaretledi (%89,4). <a href="/mikrocam/400x_ki67.webp" target="_blank" rel="noopener noreferrer">Tam boyutta aç ↗</a></figcaption>
+            </figure>
             <p>İncelediğim alanlarda gördüğüm oranlar kendi değerlendirmeme çok yakın çıkabiliyor. Bu benim kişisel gözlemim. Yazılım tümör dışı hücreleri de sayabildiğinden, ekrandaki oranı doğrudan tümörün Ki-67 indeksi olarak kullanmıyorum. Bu özellik tanısal kullanım için valide edilmedi.</p>
             <details>
               <summary>Sayımı nasıl kontrol ediyorum?</summary>
@@ -177,30 +183,17 @@ export function Universite({ onNavigate }: UniversiteProps) {
         </section>
 
         <section className="mc-camera">
-          <figure>
-            <svg viewBox="0 0 320 192" role="img" aria-label="Ortak doku ayrıntıları üzerinden hizalanan üç komşu kamera alanının şeması">
-              <defs>
-                <pattern id="mc-tissue" width="57" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-                  <rect width="57" height="46" fill="#f7d5e3" />
-                  <ellipse cx="28" cy="23" rx="21" ry="15" fill="#fff6fc" stroke="#d590b9" strokeWidth="8" />
-                  <ellipse cx="28" cy="23" rx="21" ry="15" fill="none" stroke="#794581" strokeWidth="4" strokeDasharray="3 5" />
-                  <path d="M1 6l6 2m40 32l5 3" stroke="#a45e9e" strokeWidth="3" />
-                </pattern>
-              </defs>
-              <rect x="13" y="30" width="294" height="132" rx="8" fill="url(#mc-tissue)" />
-              <g stroke="#253356" strokeWidth="2.5" fill="none">
-                <rect x="13" y="30" width="118" height="132" rx="8" />
-                <rect x="101" y="30" width="118" height="132" rx="8" />
-                <rect x="189" y="30" width="118" height="132" rx="8" />
-              </g>
-              <path d="M116 31v130m88-130v130" stroke="#007972" strokeOpacity=".32" strokeWidth="28" />
-            </svg>
-            <figcaption>Şemada yeşil bantlar, komşu karelerde tekrar görünen dokuyu gösteriyor.</figcaption>
+          <figure className="mc-photo">
+            <a href="/mikrocam/600x_tarama.webp" target="_blank" rel="noopener noreferrer">
+              <img src="/mikrocam/600x_tarama.webp" width="400" height="400" loading="lazy" alt="Çapraz uzanan doku boyunca taranan alanların sınırları" />
+            </a>
+            <figcaption>İlk elle tarama denemem (600×). Komşu alanların sınırları hâlâ seçiliyor. <a href="/mikrocam/600x_tarama.webp" target="_blank" rel="noopener noreferrer">Tam boyutta aç ↗</a></figcaption>
           </figure>
           <div>
-            <span>Görüntü birleştirme · Deneysel özellik</span>
+            <span>Canlı tarama · Deneysel özellik</span>
             <h2>Elle taramadan sanal preparata</h2>
-            <p>Preparatı elle ilerletirken bir önceki alanın bir kısmını görüşte bırakıyorum. Yazılım iki karede de görünen ayrıntıları eşleştirerek görüntüleri birleştiriyor. Böylece tek bir fotoğrafa sığmayan dokuyu bir bütün olarak inceleyebiliyorum. Canlı haritada taradığım alanları izleyebiliyor, sonucu SVS veya JPEG olarak kaydedebiliyorum.</p>
+            <p>Mikroskop tablasındaki preparatı elimle yavaşça kaydırıyorum. Ben dokunun bir ucundan diğerine ilerlerken yazılım, canlı görüntüdeki ortak ayrıntıları izleyerek her yeni alanı haritada yerine yerleştiriyor. Böylece taradığım doku, ben daha mikroskop başındayken ekranda tek bir görüntü hâlinde oluşuyor.</p>
+            <p>Haritadan hangi bölgeleri taradığımı görebiliyor, eksik kalan yerlere geri dönebiliyorum. Tarama bittiğinde görüntüyü SVS veya JPEG olarak kaydedebiliyorum.</p>
             <details>
               <summary>Eşleşme kaybolduğunda ne oluyor?</summary>
               <p>Hızlı bir harekette görüntü bulanıklaşabiliyor. Son eşleşen alana doğru biraz geri dönüp ortak dokuyu yeniden yakaladığımda, önceki taramayı koruyarak devam edebiliyorum. Birleşim çizgilerinde atlanan veya iki kez görünen bir alan olup olmadığını ayrıca kontrol ediyorum.</p>
@@ -208,6 +201,12 @@ export function Universite({ onNavigate }: UniversiteProps) {
             <p>Bu yazılımı kendi mikroskobum için geliştiriyorum. Kaynak kodunu paylaşmıyorum.</p>
             <p>Bu yazılımdan bağımsız olarak, eğitim amacıyla anonim sanal preparat arşivi oluşturmak isteyen meslektaşlarım için Patoloji Pratik Slayt Yayıncısı'nın kurulum rehberi herkese açık: <a href="https://github.com/patolojipratik/galeri/blob/main/docs/KENDI_SISTEMINI_KUR.md" target="_blank" rel="noopener noreferrer">Kendi sanal preparat arşivinizi kurun</a>.</p>
           </div>
+          <figure className="mc-photo mc-panorama">
+            <a href="/mikrocam/100x_tarama.webp" target="_blank" rel="noopener noreferrer">
+              <img src="/mikrocam/100x_tarama.webp" width="2048" height="779" loading="lazy" alt="Geliştirilmiş taramada geniş bir alana yayılan doku ve 500 µm ölçek çubuğu" />
+            </a>
+            <figcaption>Geliştirme sonrası elle tarama (100×). Bu örnekte alanlar arasındaki geçişler daha az belirgin. <a href="/mikrocam/100x_tarama.webp" target="_blank" rel="noopener noreferrer">Tam boyutta aç ↗</a></figcaption>
+          </figure>
         </section>
 
         <aside aria-labelledby="metins-checklist">

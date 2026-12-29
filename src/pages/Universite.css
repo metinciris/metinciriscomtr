@@ -21,9 +21,12 @@
 .mc-work header span { color: #89ead9; }
 .mc-camera, .mc-examples { display: grid; gap: 1.2rem; margin: 1.25rem 0 2rem; }
 .mc-camera { align-items: center; }
-.mc-camera figure { margin: 0; }
-.mc-camera svg { width: 100%; display: block; }
-.mc-camera figcaption { font-size: .87rem; text-align: center; color: #455c70; }
+.mc-work .mc-photo { min-width: 0; margin: 0; }
+.mc-work .mc-count { width: min(100%, 36rem); margin: 1rem auto; }
+.mc-panorama { grid-column: 1 / -1; }
+.mc-photo > a { display: block; cursor: zoom-in; }
+.mc-photo img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.mc-photo figcaption { margin-top: .6rem; font-size: .87rem; text-align: center; color: #455c70; }
 .mc-work article { display: flex; flex-direction: column; }
 .mc-work details { margin: .8rem 0 1rem; border-top: 1px solid #dae5ea; padding-top: .8rem; }
 .mc-work summary, .mc-archive summary { cursor: pointer; color: #075e5c; font-weight: 650; list-style: disclosure-closed; }
