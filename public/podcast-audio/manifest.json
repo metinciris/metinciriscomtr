@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T09:58:35.680611+00:00",
+  "generated_at": "2026-12-29T09:45:13.244523+00:00",
   "entries": {
     "6dde4ec7f4966bf8a4c49328": {
       "title": "CD5-Negatif/CD10+ Mantle Hücreli Lenfoma: 13 Vakanın Klinikopatolojik İncelenmesi.",
@@ -173,14 +173,14 @@
       "file": "f150fb71187df7b9bfd50cd4.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
-    "5bb99741a5346276ac0eda3a": {
-      "title": "Kasılma stresi aracılığıyla oluşan ErbB2-ERK-YAP ekseni, mesane kanserinde epitel-mezenkimal geçişi ve metastazı destekler: terapötik çıkarımlar.",
+    "41e3774a97f644775d702a80": {
+      "title": "Yumurtalık kanserinde glikozilasyonun yeniden programlanması: mekanizmalar, fonksiyonel sonuçlar ve tedavi fırsatları.",
       "journal": "The Journal of Pathology",
-      "pmid": "43229578",
-      "fingerprint": "c1333741a2b73f3f421257647ca9ade3f04ef03a1f96c6887f58c75b748190dc",
+      "pmid": "43244427",
+      "fingerprint": "8b6bdd53851f5939ec8cda92602cd361c683329f5cff049f263c579786571b38",
       "engine": "ema-lightning",
-      "file": "5bb99741a5346276ac0eda3a.mp3",
-      "generated_at": "2026-12-24T09:00:15.971917+00:00"
+      "file": "41e3774a97f644775d702a80.mp3",
+      "generated_at": "2026-12-29T09:45:13.244523+00:00"
     },
     "fc1b136cdac04d0233fb67cd": {
       "title": "İğsi Hücreli/Sklerozan Rabdomiyosarkomun Uluslararası Çok Merkezli Retrospektif Çalışması: Bir PUSH Konsorsiyumu Çalışması.",
@@ -334,6 +334,15 @@
       "engine": "ema-lightning",
       "file": "2c8e097a1a2fb4b23f48858c.mp3",
       "generated_at": "2026-12-17T08:36:59.169982+00:00"
+    },
+    "0df220742a1fb3934ed7633f": {
+      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: yüksek oranda homolog rekombinasyon eksikliği ve moleküler heterojenite.",
+      "journal": "Histopathology",
+      "pmid": "42697596",
+      "fingerprint": "3708558ee7db68cb43b9c089e6cdc525468e0ca331d5c440db1d3014987bd304",
+      "engine": "ema-lightning",
+      "file": "0df220742a1fb3934ed7633f.mp3",
+      "generated_at": "2026-12-29T09:45:13.244523+00:00"
     },
     "7bb4df030716df9bf67fe8b2": {
       "title": "Pankreas nöroendokrin tümörlerinde biyomarker olarak immünohistokimya yöntemiyle MET ekspresyonunun incelenmesi.",
@@ -605,14 +614,14 @@
       "file": "f07df642a7cbb6aec240a568.mp3",
       "generated_at": "2026-12-14T17:42:10.568426+00:00"
     },
-    "4af444832f1901324af5c464": {
-      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik süresinin kısaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
+    "011e619d415e24b1c1c3cb46": {
+      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik kullanım süresinin azaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
       "journal": "American Journal of Clinical Pathology",
       "pmid": "43171465",
-      "fingerprint": "a3593902b6da58c05d35dae4a3585481cd7f88dd9aebb77bdb8011c334165230",
+      "fingerprint": "6e69425dddfb1b490d5e80ff4eceffd0b09c239d700c1c3253971b604aae1c2f",
       "engine": "ema-lightning",
-      "file": "4af444832f1901324af5c464.mp3",
-      "generated_at": "2026-12-12T17:01:11.155101+00:00"
+      "file": "011e619d415e24b1c1c3cb46.mp3",
+      "generated_at": "2026-12-29T09:45:13.244523+00:00"
     },
     "c6196930590c9bc5cbd7025a": {
       "title": "Test aşamasından uygulamaya: DPYD genotiplemesinin klinik uygulamaya geçirilmesinin tanımlanması.",
@@ -793,6 +802,15 @@
       "engine": "ema-lightning",
       "file": "bc7ece553cbaf3dab8a8471e.mp3",
       "generated_at": "2026-12-28T09:58:35.680611+00:00"
+    },
+    "8b467bd11ba54cec8be0e985": {
+      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43044320",
+      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
+      "engine": "ema-lightning",
+      "file": "8b467bd11ba54cec8be0e985.mp3",
+      "generated_at": "2026-12-29T09:45:13.244523+00:00"
     },
     "0bc0c1ee5353926e4fc1b95e": {
       "title": "Toprak kaynaklı helmintlerin tespiti için Seegene Allplex GI-Helminth Assay'in (I) tanısal doğrulaması.",
@@ -1063,56 +1081,6 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "e3eb6d9f58ef7d0d8d4fcc56": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: homolog rekombinasyon eksikliğinin ve moleküler heterojenliğin yüksek sıklığı.",
-      "journal": "Histopathology",
-      "pmid": "42697596",
-      "fingerprint": "ec563d879c935a4493b05d9cec5edd072ab134bba432327f690a97dca428d243",
-      "engine": "ema-lightning",
-      "file": "e3eb6d9f58ef7d0d8d4fcc56.mp3",
-      "generated_at": "2026-12-28T09:58:35.680611+00:00"
-    },
-    "764cce4da1fd69fa4e5d35f0": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "5812c42a861e736ac9e6ef8f29b7d3177aa175372eb39c4ef5c2469e1fc90f0f",
-      "engine": "ema-lightning",
-      "file": "764cce4da1fd69fa4e5d35f0.mp3",
-      "generated_at": "2026-12-28T09:58:35.680611+00:00"
-    },
-    "41e3774a97f644775d702a80": {
-      "title": "Yumurtalık kanserinde glikozilasyonun yeniden programlanması: mekanizmalar, fonksiyonel sonuçlar ve tedavi fırsatları.",
-      "journal": "The Journal of Pathology",
-      "pmid": "43244427",
-      "fingerprint": "27c9159cc4baacdbc849894c6abf483c5627d279810b8886a0248cc1d735a576",
-      "file": "41e3774a97f644775d702a80.mp3",
-      "generated_at": "2026-12-29T09:30:36.074324+00:00"
-    },
-    "0df220742a1fb3934ed7633f": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: yüksek oranda homolog rekombinasyon eksikliği ve moleküler heterojenite.",
-      "journal": "Histopathology",
-      "pmid": "42697596",
-      "fingerprint": "cc11e2928d926ee25fff97a92f091e02fd41659047b639d944bd451fa0db2889",
-      "file": "0df220742a1fb3934ed7633f.mp3",
-      "generated_at": "2026-12-27T06:48:56.146961+00:00"
-    },
-    "011e619d415e24b1c1c3cb46": {
-      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik kullanım süresinin azaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43171465",
-      "fingerprint": "37c01bb095e95838820f8ace744355274479db67b4d1526ec8caa85302e5fd07",
-      "file": "011e619d415e24b1c1c3cb46.mp3",
-      "generated_at": "2026-12-28T09:30:22.694935+00:00"
-    },
-    "8b467bd11ba54cec8be0e985": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "9de612f217613fb71b9a63695039257c40b7bfc4c41487b310462a57f28a3cc0",
-      "file": "8b467bd11ba54cec8be0e985.mp3",
-      "generated_at": "2026-12-27T06:48:56.146961+00:00"
     }
   }
 }
