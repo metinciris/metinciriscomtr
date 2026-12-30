@@ -30,8 +30,8 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     card: { image: '/img/endocrine_pathology.avif', color: '#8E44AD' },
     introduction: 'Endokrin bezlerden alınan doku ve hücrelerin mikroskopla incelenmesidir. Nodüllerin yapısı, iyi veya kötü huylu oluşumlar ve gerektiğinde yardımcı boyamalar değerlendirilir. Tiroid tümörleri, paratiroid lezyonları ve diğer endokrin organlar farklı özelliklere sahiptir.',
     topics: [
-      topic('tiroid', 'Tiroid: nodüller, adenomlar ve karsinomlar', 'Foliküler yapılar, papiller, medüller ve diğer tiroid tümörlerine ilişkin tanısal okumalar.', '\\b(tiroid\\w*|thyroid\\w*|niftp)\\b', [1324,1196,1195,1207], '\\b(tiroid benzeri|taklit eden papiller renal|renal hucreli karsinom)\\b'),
-      topic('paratiroid', 'Paratiroid', 'Hiperplazi, adenom ve paratiroid tümörlerinde doku incelemesi.', '\\b(paratiroid\\w*|parathyroid\\w*)\\b'),
+      topic('tiroid', 'Tiroid: nodüller, adenomlar ve karsinomlar', 'Foliküler yapılar, papiller, medüller ve diğer tiroid tümörlerine ilişkin tanısal okumalar.', '\\b(tiroid\\w*|thyroid\\w*|niftp)\\b', [1324,1196,1195,1207], '\\b(tiroid benzeri|taklit eden papiller renal|renal hucreli karsinom|paratiroid\\w*)\\b'),
+      topic('paratiroid', 'Paratiroid', 'Hiperplazi, adenom ve paratiroid tümörlerinde doku incelemesi.', '\\b(paratiroid\\w*|parathyroid\\w*)\\b', [1120]),
       topic('hipofiz', 'Hipofiz', 'Hipofiz nöroendokrin tümörleri ve diğer hipofiz bölgesi lezyonları.', '\\b(hipofiz\\w*|pituitary|pituiter|pitnet)\\b'),
       topic('adrenal', 'Adrenal bez ve paraganglioma', 'Adrenal korteks ve medulla kökenli oluşumlar; feokromositoma ve paraganglioma.', '\\b(adrenal\\w*|feokromositom\\w*|pheochromocytom\\w*|paragangliom\\w*)\\b', [1383], '\\b(kauda ekuina|cauda equina)\\b'),
     ],
