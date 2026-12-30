@@ -13,6 +13,12 @@ export interface FAQ {
 const term = (word: string, definition: string, category: string, aliases: string[] = []): Term =>
     ({ word, definition, category, aliases });
 
+export const GLOSSARY_NOTICE = {
+    title: 'Rapor bir bütündür',
+    text: 'Bu sözlük ve terim bulma aracı yalnızca genel bilgilendirme içindir. Bir terimin raporda geçmesi, o bulgunun saptandığı anlamına gelmez. Örneğin “malignite izlenmedi” ile “malignite saptandı” aynı şey değildir. Rapor bir bütün olarak değerlendirilir.',
+    guidance: 'Sonuçlarınızı mutlaka biyopsiyi alan ve tedavinizi planlayan doktorunuzla görüşmelisiniz.',
+} as const;
+
 export const TERMS: Term[] = [
     term('Adenokarsinom', 'Bez yapısı oluşturabilen veya salgı yapma özelliği taşıyan hücrelerden gelişen bir kanser türüdür.', 'Tümör', ['adenokarsinoma', 'adenokarsinomun']),
     term('Abse', 'İltihap hücreleri ve doku artıklarından oluşan irin birikimidir.', 'Enfeksiyon', ['apse']),
