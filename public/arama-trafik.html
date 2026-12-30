@@ -9,7 +9,7 @@
 function group(path) {
   const slug = path.split('/').filter(Boolean)[0] || '';
   if (['hastane-yemek','ogrenci-yemek','universite-yemek','dis-yemek'].includes(slug)) return 'Yemekhane';
-  if ('blog biyopsi-sonucu baktigim-biyopsiler rcb-calculator donem-3 galeri sinav-analizi fetus-uzunluklari gist-raporlama makale svs-reader tani-tuzaklari ayin-vakasi makale-takip lenf-nodu pubmed-trend online-test-analiz pubmed-makale-takip sjogren-raporlama tiiab-raporlama endoskopi-raporlama kolorektal-rapor prostat-igne-biyopsi ngs ngs-test-secimi patoloji-sozlugu mitoz-donusturucu hematoloji-hesaplayici testis-ght-ihk tiroid-papiller-karsinom meme-her2'.split(' ').includes(slug)) return 'Patoloji';
+  if ('az patoloji-raporunu-okuma blog biyopsi-sonucu baktigim-biyopsiler rcb-calculator donem-3 galeri sinav-analizi fetus-uzunluklari gist-raporlama makale svs-reader tani-tuzaklari ayin-vakasi makale-takip lenf-nodu pubmed-trend online-test-analiz pubmed-makale-takip sjogren-raporlama tiiab-raporlama endoskopi-raporlama kolorektal-rapor prostat-igne-biyopsi ngs ngs-test-secimi patoloji-sozlugu mitoz-donusturucu hematoloji-hesaplayici testis-ght-ihk tiroid-papiller-karsinom meme-her2'.split(' ').includes(slug)) return 'Patoloji';
   return slug ? 'Diğer' : 'Ana sayfa';
 }
 function report(s) {
