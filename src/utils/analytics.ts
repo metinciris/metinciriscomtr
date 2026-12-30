@@ -41,6 +41,7 @@ function applyConsent(userChanged = false): void {
   if (!window.gtag) {
     window.dataLayer = window.dataLayer || [];
     // Google tag expects an Arguments object in the command queue.
+    // eslint-disable-next-line prefer-rest-params -- gtag requires Arguments, not a rest array.
     window.gtag = function () { window.dataLayer?.push(arguments); };
     window.gtag('consent', 'default', {
       analytics_storage: 'denied', ad_storage: 'denied',
@@ -86,7 +87,7 @@ export function trackEvent(eventName: string, params: Record<string, string | nu
 function group(path: string): string {
   const slug = path.split('/').filter(Boolean)[0] || '';
   if (['hastane-yemek','ogrenci-yemek','universite-yemek','dis-yemek'].includes(slug)) return 'Yemekhane';
-  if ('blog biyopsi-sonucu baktigim-biyopsiler rcb-calculator donem-3 galeri sinav-analizi fetus-uzunluklari gist-raporlama makale svs-reader tani-tuzaklari ayin-vakasi makale-takip lenf-nodu pubmed-trend online-test-analiz pubmed-makale-takip sjogren-raporlama tiiab-raporlama endoskopi-raporlama kolorektal-rapor prostat-igne-biyopsi ngs ngs-test-secimi patoloji-sozlugu mitoz-donusturucu hematoloji-hesaplayici testis-ght-ihk tiroid-papiller-karsinom meme-her2'.split(' ').includes(slug)) return 'Patoloji';
+  if ('az patoloji-raporunu-okuma blog biyopsi-sonucu baktigim-biyopsiler rcb-calculator donem-3 galeri sinav-analizi fetus-uzunluklari gist-raporlama makale svs-reader tani-tuzaklari ayin-vakasi makale-takip lenf-nodu pubmed-trend online-test-analiz pubmed-makale-takip sjogren-raporlama tiiab-raporlama endoskopi-raporlama kolorektal-rapor prostat-igne-biyopsi ngs ngs-test-secimi patoloji-sozlugu mitoz-donusturucu hematoloji-hesaplayici testis-ght-ihk tiroid-papiller-karsinom meme-her2'.split(' ').includes(slug)) return 'Patoloji';
   return slug ? 'Diğer' : 'Ana sayfa';
 }
 
