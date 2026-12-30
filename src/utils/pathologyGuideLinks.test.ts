@@ -22,7 +22,7 @@ describe('pathology guide linking', () => {
     expect(groups.flatMap(g => g.articles)).toHaveLength(1);
   });
   it('automatically links relevant new titles without selecting misleading organ names', () => {
-    const posts = [post(900901, 'Papiller Tiroid Karsinomu'), post(900902, 'Paratiroid Adenomu'), post(900903, 'Tiroid Benzeri Folliküler Renal Hücreli Karsinom')];
+    const posts = [post(900901, 'Papiller Tiroid Karsinomu'), post(900902, 'Paratiroid Adenomu: Tiroid Nodülü Ayırıcı Tanısı'), post(900903, 'Tiroid Benzeri Folliküler Renal Hücreli Karsinom')];
     const endo = buildGuideGroups(guide('endokrin'), posts);
     const urinary = buildGuideGroups(guide('uriner'), posts);
     expect(endo[0].articles.map(p => p.number)).toEqual([900901]);
