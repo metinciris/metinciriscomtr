@@ -1,7 +1,16 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T09:45:13.244523+00:00",
+  "generated_at": "2026-12-30T09:34:00.301108+00:00",
   "entries": {
+    "fc049308ba1eb32e441e8f1c": {
+      "title": "Meme Mukozal Kistadenokarsinomu: PI3K-AKT Yolu Değişiklikleri ile Tükürük Bezi Mukozal Adenokarsinomuna Morfolojik ve Moleküler Benzerlik.",
+      "journal": "Modern Pathology",
+      "pmid": "43250862",
+      "fingerprint": "6a2836ade0167404830fc304a4f6a37d8c2ecc7431fe65b2ec62c85fabcf2056",
+      "engine": "ema-lightning",
+      "file": "fc049308ba1eb32e441e8f1c.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
     "6dde4ec7f4966bf8a4c49328": {
       "title": "CD5-Negatif/CD10+ Mantle Hücreli Lenfoma: 13 Vakanın Klinikopatolojik İncelenmesi.",
       "journal": "Modern Pathology",
@@ -83,15 +92,6 @@
       "file": "0beeee7de767acfd92a66eeb.mp3",
       "generated_at": "2026-12-18T08:29:57.943099+00:00"
     },
-    "b829bc549215460c51ac6f1f": {
-      "title": "2211 Vakanın Tüm Slayt Görüntülerinden Oluşturulan, İyi Diferansiye Olmuş Yağ Hücreli Tümörlerin Histolojik Tanısı için Federasyonlu Öğrenme Modeli.",
-      "journal": "Modern Pathology",
-      "pmid": "43198787",
-      "fingerprint": "d5469b687587b84cca6d81f0704208d5f85d686592b741c908f3c3e296805b33",
-      "engine": "ema-lightning",
-      "file": "b829bc549215460c51ac6f1f.mp3",
-      "generated_at": "2026-12-18T08:29:57.943099+00:00"
-    },
     "bcd81587840471be138d124e": {
       "title": "Lokal olarak ilerlemiş rektal kanserde neoadjuvant tedavi yanıtını tahmin etmek için moleküler, uzamsal ve yapay zeka destekli teknolojiler.",
       "journal": "The Journal of Pathology",
@@ -137,14 +137,14 @@
       "file": "be30be811f39f4a3d0a34613.mp3",
       "generated_at": "2026-12-05T10:55:46.901503+00:00"
     },
-    "c743a8fdef004b4575b9c86c": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücre infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
+    "5838401f79c2fdcc42c379e8": {
+      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
       "journal": "The Journal of Pathology",
       "pmid": "42773405",
-      "fingerprint": "e7be02f50a4a9f521e8e622ef022dc95c9367c23be658345b2fdb7f2e1c794a0",
+      "fingerprint": "8958375c49773e7cfd49e71f2138a2d4162786449b3335cc69927449ba0c7fe8",
       "engine": "ema-lightning",
-      "file": "c743a8fdef004b4575b9c86c.mp3",
-      "generated_at": "2026-12-28T09:58:35.680611+00:00"
+      "file": "5838401f79c2fdcc42c379e8.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
     },
     "af466d8be2e76c6a2c6b4ce9": {
       "title": "Kanserde laktat ve laktilasyon: metabolik düzenleme, immün modülasyon ve tedavi fırsatları.",
@@ -272,6 +272,78 @@
       "file": "84fe91353559832482351db2.mp3",
       "generated_at": "2026-12-17T08:36:59.169982+00:00"
     },
+    "cb21ce57585a9095f7b28d76": {
+      "title": "Tümör-yağ hücresi teması (TAC/SARIFA): morfolojik gözlemden klinik biyobelirtece.",
+      "journal": "Histopathology",
+      "pmid": "43118994",
+      "fingerprint": "41245b048b0696a82882e4f887d7802486f91730fb0f62bd065b36489f9aab75",
+      "engine": "ema-lightning",
+      "file": "cb21ce57585a9095f7b28d76.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "f40f519b7413e12419a861d9": {
+      "title": "Mesane küçük hücreli karsinomu: morfolojinin ötesinde, biyolojik olarak bilgilendirilmiş bir sınıflandırmaya doğru.",
+      "journal": "Histopathology",
+      "pmid": "43104283",
+      "fingerprint": "9eb624043de4027220372147e272c3a78a14ba563d6ca255d0ad9127e2ba7722",
+      "engine": "ema-lightning",
+      "file": "f40f519b7413e12419a861d9.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "ecd6515e0d5d5d42a2d83d83": {
+      "title": "Sarkomatöz dönüşüm göstermeyen metastatik EWSR1::NFATC1 vasküler neoplazmı.",
+      "journal": "Histopathology",
+      "pmid": "42935177",
+      "fingerprint": "e0def5c2ec9f811ccec07cf4c8923a398711857aad50c1a9c9822142cdceb08f",
+      "engine": "ema-lightning",
+      "file": "ecd6515e0d5d5d42a2d83d83.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "176fc31e225ca200db61f337": {
+      "title": "Karaciğer adenomunda tümörler arası heterojenliğin alt tiplere ve bağlama göre tanımlanması ve önemi.",
+      "journal": "Histopathology",
+      "pmid": "42908052",
+      "fingerprint": "d29c04bb8ff121e13756f967ed33452debf3898b4847d3156510b33d2aa4c92d",
+      "engine": "ema-lightning",
+      "file": "176fc31e225ca200db61f337.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "cb6ed8381f039f864ea311d9": {
+      "title": "DCIS'te stromal fibroblast aktivasyon proteini alfa (FAP)'nın uzamsal ekspresyonunun dijital analizi.",
+      "journal": "Histopathology",
+      "pmid": "42852484",
+      "fingerprint": "3c2aa81bce6d0853dfbdb60d2c407707f9e96a11489fbf6090a850f4cf435988",
+      "engine": "ema-lightning",
+      "file": "cb6ed8381f039f864ea311d9.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "4ad6e31ad1551f033f36d141": {
+      "title": "Reed pigmentli iğsi hücreli nevüsünde NTRK1/2/3 yeniden düzenlenmelerinin saptanması: optimize edilmiş pan-TRK immünohistokimyası, FISH ve RNA-NGS'nin karşılaştırmalı çalışması.",
+      "journal": "Histopathology",
+      "pmid": "42851163",
+      "fingerprint": "b22f808817de70579e59c985328ec3ae2610c7a213a2a664194384325f3cd04b",
+      "engine": "ema-lightning",
+      "file": "4ad6e31ad1551f033f36d141.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "64cfc699c1710258d09bfabd": {
+      "title": "Siklin bağımlı kinaz 4/6 (CDK4/6) inhibitörünün neden olduğu hepatotoksisite ve bunun çözümü: yedi vakanın incelenmesi.",
+      "journal": "Histopathology",
+      "pmid": "42850905",
+      "fingerprint": "b7fd5f6ab6f0594dbe311f4e2def079cda113cab5bc2e4d5dfb4e94b65ed5bc3",
+      "engine": "ema-lightning",
+      "file": "64cfc699c1710258d09bfabd.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
+    "dcca847dce0e8c2ae0fe51d6": {
+      "title": "Alternatif sınıflandırma sistemleri meme filloid tümörlerinde prognozu iyileştiriyor mu? Karşılaştırmalı klinikopatolojik bir çalışma.",
+      "journal": "Histopathology",
+      "pmid": "42850810",
+      "fingerprint": "193c7aae3c4084a410969608d3d3fb5486a2d2ac74c6ba256413124e8488f85b",
+      "engine": "ema-lightning",
+      "file": "dcca847dce0e8c2ae0fe51d6.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+    },
     "dc3523978ad9b9da0d6574e7": {
       "title": "Moleküler olarak doğrulanmış berrak hücreli böbrek hücreli karsinomlarının immünohistokimyasal profili.",
       "journal": "Histopathology",
@@ -281,86 +353,14 @@
       "file": "dc3523978ad9b9da0d6574e7.mp3",
       "generated_at": "2026-12-16T13:35:49.406115+00:00"
     },
-    "a30c80ce47fd71d6cb08c318": {
-      "title": "Banff konsensus yönteminin uygulandığı dondurulmuş donör karaciğer makrovesiküler steatoz değerlendirmesinin değerlendiriciler arası güvenilirliği: gerçek dünya, çok branşlı bir doğrulama çalışması.",
+    "6fc5dbd609391027b7162755": {
+      "title": "Rahim ağzının HPV ile ilişkili nöroendokrin karsinomlarında farklı Rb ekspresyon paterni.",
       "journal": "Histopathology",
-      "pmid": "42791012",
-      "fingerprint": "846cf1e88f8ddc4f95c0cc755180ec899d2f7491bd06ac8ee4a3f20fe9f70d33",
+      "pmid": "42815556",
+      "fingerprint": "5924878e1542d49ad420eeb35e7bb89f3e67b34d887c0b1420aa4fdcfabf1748",
       "engine": "ema-lightning",
-      "file": "a30c80ce47fd71d6cb08c318.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "f68249a9a8ab1afa82729af9": {
-      "title": "Erken evre üçlü negatif meme kanserinde neoadjuvant pembrolizumab bazlı kemoimmünoterapiye meme ve lenf düğümü yanıtının heterojenliği ve bunun klinik önemi.",
-      "journal": "Histopathology",
-      "pmid": "42781819",
-      "fingerprint": "4a72082736776309345201d67e5887960e14f0e32c3fde84f5250885ada2db8e",
-      "engine": "ema-lightning",
-      "file": "f68249a9a8ab1afa82729af9.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "c4c3a728f7e25151e22f406f": {
-      "title": "Orcein, kolorektal kanserde büyük damar (venöz) invazyonunu tespit etmede EVG'den daha hassas bir boyadır.",
-      "journal": "Histopathology",
-      "pmid": "42757556",
-      "fingerprint": "61d88965a071100c2727e78cab8bff758c590522284ab21796307feb12c4461f",
-      "engine": "ema-lightning",
-      "file": "c4c3a728f7e25151e22f406f.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "758ba1c5b3622ac9808463a9": {
-      "title": "İleri evre jejunoileal iyi diferansiye nöroendokrin tümörlerde Ki67 proliferasyon indeksleri, mezenterik tümör odaklarında değerlendirildiğinde en iyi prognostik özelliğe sahiptir.",
-      "journal": "Histopathology",
-      "pmid": "42745496",
-      "fingerprint": "94d5a6b9c379972a8022cd07ec0320474b3f4ef450c57bb693a97356392c3bed",
-      "engine": "ema-lightning",
-      "file": "758ba1c5b3622ac9808463a9.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "55855ceed3f9df371d2e6d6c": {
-      "title": "Teclistamab, BCMA hedefli CAR T, CD19 hedefli CAR T ve rituximab tedavilerini takiben bağırsak histopatolojik değişikliklerinin karşılaştırılması.",
-      "journal": "Histopathology",
-      "pmid": "42732998",
-      "fingerprint": "49d46745ec626c59dd84328510f442a76288d4de01b48a02ef8c2b5f6c294345",
-      "engine": "ema-lightning",
-      "file": "55855ceed3f9df371d2e6d6c.mp3",
-      "generated_at": "2026-12-16T13:35:49.406115+00:00"
-    },
-    "2c8e097a1a2fb4b23f48858c": {
-      "title": "Görsel steatoz değerlendirmesi: yönteme bağlı varyasyon ve yapay zeka ölçümüne kıyasla sistematik olarak daha yüksek tahminler.",
-      "journal": "Histopathology",
-      "pmid": "42697709",
-      "fingerprint": "87e31f8d2dfb11db5b3f1b0c615bb7fa52533cb55dd7f7ecf5eaa302ffb15347",
-      "engine": "ema-lightning",
-      "file": "2c8e097a1a2fb4b23f48858c.mp3",
-      "generated_at": "2026-12-17T08:36:59.169982+00:00"
-    },
-    "0df220742a1fb3934ed7633f": {
-      "title": "Pankreas asiner hücreli karsinomu ve amfikrin benzeri karsinomun moleküler profillemesi: yüksek oranda homolog rekombinasyon eksikliği ve moleküler heterojenite.",
-      "journal": "Histopathology",
-      "pmid": "42697596",
-      "fingerprint": "3708558ee7db68cb43b9c089e6cdc525468e0ca331d5c440db1d3014987bd304",
-      "engine": "ema-lightning",
-      "file": "0df220742a1fb3934ed7633f.mp3",
-      "generated_at": "2026-12-29T09:45:13.244523+00:00"
-    },
-    "7bb4df030716df9bf67fe8b2": {
-      "title": "Pankreas nöroendokrin tümörlerinde biyomarker olarak immünohistokimya yöntemiyle MET ekspresyonunun incelenmesi.",
-      "journal": "Histopathology",
-      "pmid": "42676111",
-      "fingerprint": "b799a810c470d8ca9d280fceeab36e455f9052d9c8862e18e3fb1dec60595454",
-      "engine": "ema-lightning",
-      "file": "7bb4df030716df9bf67fe8b2.mp3",
-      "generated_at": "2026-12-17T08:36:59.169982+00:00"
-    },
-    "b167ccd8e888bd3ba2273fec": {
-      "title": "Gizli servikal lenf düğümü metastazlarının yapay zeka tabanlı segmentasyonu: sitokeratin boyamasının potansiyel olarak azaltılması.",
-      "journal": "Histopathology",
-      "pmid": "42656182",
-      "fingerprint": "a217c1d6d2c5afdc10fdaeae4fd46642ec0c28a33b3827e0f468f3f449cafe62",
-      "engine": "ema-lightning",
-      "file": "b167ccd8e888bd3ba2273fec.mp3",
-      "generated_at": "2026-12-17T08:36:59.169982+00:00"
+      "file": "6fc5dbd609391027b7162755.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
     },
     "5bf77cc37fdd44da38d30354": {
       "title": "İskemik Sürenin Uzunluğu, Yumurtalık Kanseri Formalinle Sabitlenmiş Parafinle Gömülmüş Örneklerinde İmmünofloresan Boyama Yöntemiyle Homolog Rekombinasyon Kapasitesinin Doğru Belirlenmesi İçin Kritik Öneme Sahiptir.",
@@ -614,14 +614,14 @@
       "file": "f07df642a7cbb6aec240a568.mp3",
       "generated_at": "2026-12-14T17:42:10.568426+00:00"
     },
-    "011e619d415e24b1c1c3cb46": {
-      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik kullanım süresinin azaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
+    "4af444832f1901324af5c464": {
+      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik süresinin kısaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
       "journal": "American Journal of Clinical Pathology",
       "pmid": "43171465",
-      "fingerprint": "6e69425dddfb1b490d5e80ff4eceffd0b09c239d700c1c3253971b604aae1c2f",
+      "fingerprint": "a3593902b6da58c05d35dae4a3585481cd7f88dd9aebb77bdb8011c334165230",
       "engine": "ema-lightning",
-      "file": "011e619d415e24b1c1c3cb46.mp3",
-      "generated_at": "2026-12-29T09:45:13.244523+00:00"
+      "file": "4af444832f1901324af5c464.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
     },
     "c6196930590c9bc5cbd7025a": {
       "title": "Test aşamasından uygulamaya: DPYD genotiplemesinin klinik uygulamaya geçirilmesinin tanımlanması.",
@@ -631,6 +631,15 @@
       "engine": "ema-lightning",
       "file": "c6196930590c9bc5cbd7025a.mp3",
       "generated_at": "2026-12-12T17:01:11.155101+00:00"
+    },
+    "107b35a2375480cbadeb3279": {
+      "title": "Primer sklerozan kolanjitte gizli safra yolu karsinomunun saptanması örneklemeye bağlıdır.",
+      "journal": "Human Pathology",
+      "pmid": "43250877",
+      "fingerprint": "a52833a8e65238e782e1308137af348412a65b31b9016cf642aec6d6e6f985e4",
+      "engine": "ema-lightning",
+      "file": "107b35a2375480cbadeb3279.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
     },
     "95372c4262d24c94c3a40d06": {
       "title": "Safra kesesinin histolojik değerlendirmesi ile ilişkili safra kanalı patolojisinin izole safra taşı hastalığından ayırt edilmesi: Retrospektif kesitsel bir çalışma.",
@@ -713,15 +722,6 @@
       "file": "7320b8c9460453d1842084e0.mp3",
       "generated_at": "2026-12-21T09:10:37.508835+00:00"
     },
-    "17b8997a7ab81732ad627f30": {
-      "title": "Yeni tekrarlayan TERT translokasyonları da dahil olmak üzere gen füzyonları içeren böbrek hücreli karsinomların klinikopatolojik ve moleküler özellikleri.",
-      "journal": "Human Pathology",
-      "pmid": "43132198",
-      "fingerprint": "0e7249c3d6976d21c4cdb038e65b6e73f1bbbc58d0da45cc291d43a8293043db",
-      "engine": "ema-lightning",
-      "file": "17b8997a7ab81732ad627f30.mp3",
-      "generated_at": "2026-12-12T17:01:11.155101+00:00"
-    },
     "4787721b63c4c5cecab772d9": {
       "title": "Dejenere olmuş intervertebral disklerin mikroortamındaki \"ölüm-iltihap-yaşlanma\" merkezi: Makrofaj fenotipik değişimine ve çoklu hedefli tedaviye dair yeni bilgiler.",
       "journal": "Pathology - Research and Practice",
@@ -794,23 +794,23 @@
       "file": "8af2ccce5647d81f561881e2.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
-    "bc7ece553cbaf3dab8a8471e": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
+    "47247ce81ba96a80abebb1eb": {
+      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye düzeltme.",
       "journal": "Pathology - Research and Practice",
       "pmid": "43045627",
-      "fingerprint": "c6a944432bac307f591f8d000c800075c2ac8a415a56c76fb0ed2aeff83d7b23",
+      "fingerprint": "91ad4ff10678581c01a1180fe78643dccbf7acb2e235b427f0a939507bfaf182",
       "engine": "ema-lightning",
-      "file": "bc7ece553cbaf3dab8a8471e.mp3",
-      "generated_at": "2026-12-28T09:58:35.680611+00:00"
+      "file": "47247ce81ba96a80abebb1eb.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
     },
-    "8b467bd11ba54cec8be0e985": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedefleme.",
+    "764cce4da1fd69fa4e5d35f0": {
+      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
       "journal": "Pathology - Research and Practice",
       "pmid": "43044320",
-      "fingerprint": "3909c3013481aef4148d3c4654a08fe46786f2e0ec42cce1dc7a8e3746963e26",
+      "fingerprint": "5812c42a861e736ac9e6ef8f29b7d3177aa175372eb39c4ef5c2469e1fc90f0f",
       "engine": "ema-lightning",
-      "file": "8b467bd11ba54cec8be0e985.mp3",
-      "generated_at": "2026-12-29T09:45:13.244523+00:00"
+      "file": "764cce4da1fd69fa4e5d35f0.mp3",
+      "generated_at": "2026-12-30T09:34:00.301108+00:00"
     },
     "0bc0c1ee5353926e4fc1b95e": {
       "title": "Toprak kaynaklı helmintlerin tespiti için Seegene Allplex GI-Helminth Assay'in (I) tanısal doğrulaması.",
@@ -1081,126 +1081,6 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "fc049308ba1eb32e441e8f1c": {
-      "title": "Meme Mukozal Kistadenokarsinomu: PI3K-AKT Yolu Değişiklikleri ile Tükürük Bezi Mukozal Adenokarsinomuna Morfolojik ve Moleküler Benzerlik.",
-      "journal": "Modern Pathology",
-      "pmid": "43250862",
-      "fingerprint": "b699054bf364cad54e0f8841b9fa7c1fdc28d1f36025d05200c0d2c370ca6f37",
-      "file": "fc049308ba1eb32e441e8f1c.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "5838401f79c2fdcc42c379e8": {
-      "title": "PPP1R14B'yi hedeflemek, Nrf2/CX3CL1 ekseni aracılığıyla CD8(+) T hücresi infiltrasyonunu geri kazandırarak prostat kanserinde immünoterapi direncini ortadan kaldırır.",
-      "journal": "The Journal of Pathology",
-      "pmid": "42773405",
-      "fingerprint": "824d402f2cbee238556f803adfd63b151f0eacbb0fbcc1cbc0bdc993036e350d",
-      "file": "5838401f79c2fdcc42c379e8.mp3",
-      "generated_at": "2026-12-25T09:30:31.221915+00:00"
-    },
-    "cb21ce57585a9095f7b28d76": {
-      "title": "Tümör-yağ hücresi teması (TAC/SARIFA): morfolojik gözlemden klinik biyobelirtece.",
-      "journal": "Histopathology",
-      "pmid": "43118994",
-      "fingerprint": "51a32d9ac6b3450cd098881bd0bdecaafb03bff1260c9152bc2832834f107760",
-      "file": "cb21ce57585a9095f7b28d76.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "f40f519b7413e12419a861d9": {
-      "title": "Mesane küçük hücreli karsinomu: morfolojinin ötesinde, biyolojik olarak bilgilendirilmiş bir sınıflandırmaya doğru.",
-      "journal": "Histopathology",
-      "pmid": "43104283",
-      "fingerprint": "84708974cf1195f5db0eb7a9eafffb6b23e8d5c788c2ad2044aca6d276abbc39",
-      "file": "f40f519b7413e12419a861d9.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "ecd6515e0d5d5d42a2d83d83": {
-      "title": "Sarkomatöz dönüşüm göstermeyen metastatik EWSR1::NFATC1 vasküler neoplazmı.",
-      "journal": "Histopathology",
-      "pmid": "42935177",
-      "fingerprint": "295144a7a59496f2eed9557804be495f41f507a469fc74b9827507c8582b9055",
-      "file": "ecd6515e0d5d5d42a2d83d83.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "176fc31e225ca200db61f337": {
-      "title": "Karaciğer adenomunda tümörler arası heterojenliğin alt tiplere ve bağlama göre tanımlanması ve önemi.",
-      "journal": "Histopathology",
-      "pmid": "42908052",
-      "fingerprint": "02eb92470fbab9dfb84837f8e9a670b275606d1aea947f7c0b7db1eaa08db87e",
-      "file": "176fc31e225ca200db61f337.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "cb6ed8381f039f864ea311d9": {
-      "title": "DCIS'te stromal fibroblast aktivasyon proteini alfa (FAP)'nın uzamsal ekspresyonunun dijital analizi.",
-      "journal": "Histopathology",
-      "pmid": "42852484",
-      "fingerprint": "9d4f3969edb256ad4ea6bda8b79acc0cf7a29c1cfa482af583540225ca482af9",
-      "file": "cb6ed8381f039f864ea311d9.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "4ad6e31ad1551f033f36d141": {
-      "title": "Reed pigmentli iğsi hücreli nevüsünde NTRK1/2/3 yeniden düzenlenmelerinin saptanması: optimize edilmiş pan-TRK immünohistokimyası, FISH ve RNA-NGS'nin karşılaştırmalı çalışması.",
-      "journal": "Histopathology",
-      "pmid": "42851163",
-      "fingerprint": "ce69f12dfcfc84c193b1014a0bbc6749a89ac59a424779ac87d35d5caaeb26cc",
-      "file": "4ad6e31ad1551f033f36d141.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "64cfc699c1710258d09bfabd": {
-      "title": "Siklin bağımlı kinaz 4/6 (CDK4/6) inhibitörünün neden olduğu hepatotoksisite ve bunun çözümü: yedi vakanın incelenmesi.",
-      "journal": "Histopathology",
-      "pmid": "42850905",
-      "fingerprint": "f73b04b38fefddd88d9d68141d1483b03671d1e6a253c597c93447b0ec0b794b",
-      "file": "64cfc699c1710258d09bfabd.mp3",
-      "generated_at": "2026-12-30T09:30:39.087092+00:00"
-    },
-    "dcca847dce0e8c2ae0fe51d6": {
-      "title": "Alternatif sınıflandırma sistemleri meme filloid tümörlerinde prognozu iyileştiriyor mu? Karşılaştırmalı klinikopatolojik bir çalışma.",
-      "journal": "Histopathology",
-      "pmid": "42850810",
-      "fingerprint": "bae9a72c0164c217f8e9d05df6cd2c506d0c1289add5f5b48e884eed7132cd73",
-      "file": "dcca847dce0e8c2ae0fe51d6.mp3",
-      "generated_at": "2026-12-30T09:31:42.969094+00:00"
-    },
-    "6fc5dbd609391027b7162755": {
-      "title": "Rahim ağzının HPV ile ilişkili nöroendokrin karsinomlarında farklı Rb ekspresyon paterni.",
-      "journal": "Histopathology",
-      "pmid": "42815556",
-      "fingerprint": "5d2d94c2e782d8ce51d9f2cd2ecd4d49c48da9cacbde25585256f9e0872fcec3",
-      "file": "6fc5dbd609391027b7162755.mp3",
-      "generated_at": "2026-12-30T09:31:42.969094+00:00"
-    },
-    "4af444832f1901324af5c464": {
-      "title": "Sağlık sistemi girişimi sonrasında sepsis ve septik şokta antibiyotik süresinin kısaltılmasında prokalsitonin kullanımının etkisi: öncesi/sonrası değerlendirme.",
-      "journal": "American Journal of Clinical Pathology",
-      "pmid": "43171465",
-      "fingerprint": "dc13fac288115f6df45efefa0f04bb4b8bf59698c970e851afe99f4c0f7e4049",
-      "file": "4af444832f1901324af5c464.mp3",
-      "generated_at": "2026-12-30T09:31:42.969094+00:00"
-    },
-    "107b35a2375480cbadeb3279": {
-      "title": "Primer sklerozan kolanjitte gizli safra yolu karsinomunun saptanması örneklemeye bağlıdır.",
-      "journal": "Human Pathology",
-      "pmid": "43250877",
-      "fingerprint": "4125043bd1a94c224a3675b86742887903c784fa6300be6fe58722b14ac3e4ec",
-      "file": "107b35a2375480cbadeb3279.mp3",
-      "generated_at": "2026-12-30T09:31:42.969094+00:00"
-    },
-    "47247ce81ba96a80abebb1eb": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "ca48d75ab99296fc3845bd2159527fd1134e520cb6787c7b3a555ac38be501af",
-      "file": "47247ce81ba96a80abebb1eb.mp3",
-      "generated_at": "2026-12-27T06:48:56.146961+00:00"
-    },
-    "764cce4da1fd69fa4e5d35f0": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "39ffa0da272483147eda0d2c4c26dcc5643428c352c782923d840bfb79c5fc4c",
-      "file": "764cce4da1fd69fa4e5d35f0.mp3",
-      "generated_at": "2026-12-24T09:30:31.707161+00:00"
     }
   }
 }
