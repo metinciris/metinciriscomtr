@@ -18,6 +18,7 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { pairs as languagePairs, generateAz } from './generate-az.mjs';
 import { buildGuideGroups } from '../src/utils/pathologyGuideLinks.js';
 import { buildBlogSearch } from './build-blog-search.js';
 import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
@@ -892,7 +893,7 @@ function addSitemapEntry(entries, path, lastmod, changefreq, priority) {
 function writeSitemap(entries) {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   ];
 
   [...entries.values()].forEach((entry) => {
@@ -901,6 +902,12 @@ function writeSitemap(entries) {
     lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
     lines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);
     lines.push(`    <priority>${Number(entry.priority).toFixed(1)}</priority>`);
+    const pair = languagePairs.find(paths => paths.some(path => SITE_URL + path === entry.url));
+    if (pair) {
+      for (const [lang, path] of [['tr-TR',pair[0]],['az-AZ',pair[1]],['x-default',pair[0]]]) {
+        lines.push(`    <xhtml:link rel="alternate" hreflang="${lang}" href="${escapeXml(SITE_URL + path)}"/>`);
+      }
+    }
     lines.push('  </url>');
   });
   lines.push('</urlset>');
@@ -1266,6 +1273,12 @@ async function main() {
     addSitemapEntry(sitemapEntries, path, lastmod, 'weekly', 0.6);
   }
 
+  generateAz(distDir, SITE_URL);
+  for (const path of languagePairs.flat()) {
+    if (!sitemapEntries.has(SITE_URL + path)) {
+      addSitemapEntry(sitemapEntries, path, '2026-12-30', 'monthly', 0.7);
+    }
+  }
   writeSitemap(sitemapEntries);
   writeFileSync(
     join(distDir, 'robots.txt'),
