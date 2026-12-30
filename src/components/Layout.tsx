@@ -540,6 +540,7 @@ export function Layout({ children, currentPage, onNavigate }: LayoutProps) {
               © {currentYear} Prof Dr Metin Çiriş – Tıbbi Patoloji Uzmanı
             </p>
             <div className="mt-2 flex items-center justify-center gap-2 flex-wrap text-gray-300">
+              <a lang="az" href={currentPage === 'patoloji-sozlugu' ? '/az/patologiya-lugeti/' : currentPage === 'biyopsi-sonucu' ? '/az/biopsiya-neticesi/' : '/az/'} className="text-gray-300 hover:text-white transition-colors no-underline">Azərbaycanca</a>
               <a
                 href="/kvkk-aydinlatma-metni/"
                 onClick={(e) => {
