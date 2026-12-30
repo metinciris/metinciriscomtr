@@ -1,0 +1,40 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="robots" content="noindex"><title>Arama trafiği • Metin Çiriş</title>
+<style>body{margin:6vh auto;padding:0 4%;max-width:760px;background:#f3f7f8;color:#153447;font:16px/1.55 system-ui}small{color:#06796d;font-weight:bold}section{background:white;padding:5%;border-radius:16px}input{max-width:100%}table{width:100%;border-collapse:collapse;font-size:clamp(11px,3vw,16px)}td,th{text-align:right;padding:10px 2px;border-bottom:1px solid #dde7ea}td:first-child,th:first-child{text-align:left}tr:nth-child(2){color:#007365}h1{line-height:1.2}</style>
+<small>METİN ÇİRİŞ / SEARCH CONSOLE</small><h1>Google arama trafiği</h1>
+<section>Tek bir dışa aktarımdan <b>Sayfa sayısı.csv</b> ve <b>Ülkeler.csv</b> dosyalarını birlikte seçin. Tarih aralığı Search Console'da belirlenir. Dosyalar yalnızca bu sekmede işlenir.<p><input type=file multiple accept=".csv" aria-label="CSV dosyaları"></p><div id="out" aria-live="polite"></div></section>
+<p>Bir kişi birden fazla kez tıklayabilir. Doğrudan girişler ve sosyal medya dahil değildir. Bölümler adresin ilk parçasına göre ayrılır. Blog ve eğitim araçları Patoloji grubundadır. Sayfa ve ülke toplamları farklı olabilir. Ülke sırası tıklamaya göredir.</p>
+<script>
+function group(path) {
+  const slug = path.split('/').filter(Boolean)[0] || '';
+  if (['hastane-yemek','ogrenci-yemek','universite-yemek','dis-yemek'].includes(slug)) return 'Yemekhane';
+  if ('blog biyopsi-sonucu baktigim-biyopsiler rcb-calculator donem-3 galeri sinav-analizi fetus-uzunluklari gist-raporlama makale svs-reader tani-tuzaklari ayin-vakasi makale-takip lenf-nodu pubmed-trend online-test-analiz pubmed-makale-takip sjogren-raporlama tiiab-raporlama endoskopi-raporlama kolorektal-rapor prostat-igne-biyopsi ngs ngs-test-secimi patoloji-sozlugu mitoz-donusturucu hematoloji-hesaplayici testis-ght-ihk tiroid-papiller-karsinom meme-her2'.split(' ').includes(slug)) return 'Patoloji';
+  return slug ? 'Diğer' : 'Ana sayfa';
+}
+function report(s) {
+ const [header,...lines]=s.trim().split(/\r?\n/);
+ const pages=header.includes('sayfalar');
+ if(!pages && !header.startsWith('Ülke,')) return '';
+ const counts=new Map();
+ for(const line of lines.filter(Boolean)){
+   const match=line.match(/^(.*),(\d+),(\d+),[^,]+,[^,]+$/);
+   if(!match) throw Error();
+   const key=pages?group(new URL(match[1].replace(/^"|"$/g,'')).pathname):match[1];
+   const pair=counts.get(key)||[0,0];
+   pair[0]+=Number(match[2]); pair[1]+=Number(match[3]); counts.set(key,pair);
+ }
+ const rows=[...counts].sort((a,b)=>b[1][0]-a[1][0]);
+ let html='<h2>'+(pages?'Bölümler':'Türkiye ve Azerbaycan')+'</h2><table><tr><th>Grup</th><th>Tıklama</th><th>Gösterim</th><th>TO</th></tr>';
+ rows.forEach(([k,[c,i]],index)=>{
+   if(!pages&&!['Türkiye','Azerbaycan'].includes(k))return;
+   html+='<tr><td>'+(pages?'':(index+1)+'. ')+k+'</td><td>'+c.toLocaleString('tr')+'</td><td>'+i.toLocaleString('tr')+'</td><td>%'+(100*c/(i||1)).toFixed(2).replace('.',',')+'</td></tr>';
+ });
+ return html+'</table>';
+}
+document.querySelector('input').onchange=async e=>{
+ const out=document.getElementById('out');
+ try{out.innerHTML=(await Promise.all([...e.target.files].map(async f=>report(await f.text())))).join('')||'Türkçe sayfa veya ülke CSV dosyası seçin.'}
+ catch{out.textContent='Dosya biçimi okunamadı. Orijinal Türkçe CSV ile tekrar deneyin.'}
+};
+</script></html>
