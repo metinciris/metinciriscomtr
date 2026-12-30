@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Info } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, FileText, Info, ListTree } from 'lucide-react';
 import { PageContainer } from '../components/PageContainer';
 import { GUIDE_ROOT, GUIDE_NOTICE, GUIDE_REFERENCES, GUIDE_SECTIONS, guideUrl, type GuideSection } from '../data/pathologyGuide';
 
@@ -51,30 +51,56 @@ export function PathologyGuideDetail({ section }: { section: GuideSection }) {
         <Info className="shrink-0 mt-0.5" size={17} aria-hidden="true" /><p className="m-0">{GUIDE_NOTICE}</p>
       </div>
 
-      <h2 className="text-2xl font-bold mb-3">Konular ve ilgili yazılar</h2>
-      <div className="flex flex-wrap gap-2 mb-6" aria-label="Bölüm konuları">
-        {section.topics.map(topic => <a key={topic.id} href={'#' + topic.id} className="rounded-full bg-[#11528f]/10 px-3 py-2 text-sm text-[#11528f] font-medium">{topic.title}</a>)}
+      <div className="mb-5">
+        <div className="flex items-center gap-3 mb-2">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#11528f] text-white"><ListTree size={22} aria-hidden="true" /></span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 m-0">Konular ve ilgili yazılar</h2>
+        </div>
+        <p className="text-sm text-slate-600 mb-0">Konu başlıklarının altında doğrudan açılabilen blog yazıları yer alır.</p>
       </div>
+      <nav className="mb-7 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-label="Bölüm konuları">
+        <p className="text-xs font-bold tracking-wider text-[#11528f] uppercase mb-3">İçindekiler · konuya git</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {section.topics.map((topic, index) => (
+            <a key={topic.id} href={'#' + topic.id} className="group flex items-center gap-3 rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-sm font-semibold text-[#11528f] hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#11528f]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold shrink-0" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span className="flex-1 min-w-0">{topic.title}</span>
+              <ArrowDown size={16} aria-hidden="true" className="shrink-0 opacity-80 transition-transform group-hover:translate-y-0.5 motion-reduce:transform-none" />
+            </a>
+          ))}
+        </div>
+      </nav>
       {failed && <p role="status" className="bg-amber-50 rounded-xl p-3 text-amber-800">Blog bağlantıları şu anda alınamadı. <a href="/blog/" className="underline">Blog arşivine git</a>.</p>}
       {!groups && !failed && <p role="status" className="text-slate-500">İlgili yazılar yükleniyor…</p>}
-      <div className="space-y-5">
-        {section.topics.map(topic => {
+      <div className="space-y-7">
+        {section.topics.map((topic, index) => {
           const articles = groups?.find(group => group.id === topic.id)?.articles ?? [];
           return (
-            <section key={topic.id} id={topic.id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-              <div className="bg-slate-50 p-5 sm:p-6 border-b border-slate-100">
-                <h3 className="font-bold text-lg text-[#11528f] mb-2">{topic.title}</h3>
-                <p className="text-sm sm:text-base text-slate-600 m-0">{topic.description}</p>
+            <section key={topic.id} id={topic.id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm" aria-labelledby={`${topic.id}-heading`}>
+              <div className="border-t-4 border-b border-b-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 sm:p-6" style={{ borderTopColor: section.card?.color ?? '#11528f' }}>
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="rounded-md bg-[#11528f] px-2.5 py-1 text-xs font-bold text-white tracking-wide">KONU {String(index + 1).padStart(2, '0')}</span>
+                  {groups && <span className="rounded-full border border-blue-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#11528f]">{articles.length} yazı</span>}
+                </div>
+                <h3 id={`${topic.id}-heading`} className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">{topic.title}</h3>
+                <p className="text-sm sm:text-base leading-relaxed text-slate-600 m-0">{topic.description}</p>
               </div>
               {articles.length > 0 ? (
-                <ul className="divide-y divide-slate-100 list-none m-0 p-0">
-                  {articles.map(article => (
-                    <li key={article.number}><a href={article.path} className="flex items-center justify-between gap-3 p-4 sm:px-6 hover:bg-blue-50 text-slate-800 hover:text-[#11528f]">
-                      <span className="min-w-0 leading-relaxed">{article.title}</span><ArrowRight size={17} aria-hidden="true" className="text-[#11528f] shrink-0" />
-                    </a></li>
-                  ))}
-                </ul>
-              ) : groups && <p className="text-sm text-slate-500 p-5 m-0">Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p>}
+                <div className="p-3 sm:p-5">
+                  <p className="flex items-center gap-2 px-1 text-xs font-bold text-slate-500 tracking-wider uppercase mb-3"><BookOpen size={15} aria-hidden="true" /> İlgili blog yazıları</p>
+                  <ul className="list-none m-0 p-0 space-y-2">
+                    {articles.map(article => (
+                      <li key={article.number}>
+                        <a href={article.path} className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:p-4 hover:bg-blue-50 hover:border-blue-300 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#11528f]">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#11528f] group-hover:bg-blue-100" aria-hidden="true"><FileText size={19} /></span>
+                          <span className="flex-1 min-w-0 break-words text-sm sm:text-base font-semibold leading-relaxed text-[#11528f] group-hover:underline decoration-1 underline-offset-2">{article.title}</span>
+                          <span aria-hidden="true" className="flex shrink-0 items-center gap-1 rounded-lg bg-[#11528f] px-2.5 py-1.5 text-xs font-semibold text-white group-hover:bg-[#0c3968]">Oku <ArrowRight size={14} /></span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : groups && <div className="flex items-start gap-3 p-5 sm:p-6 text-slate-500"><BookOpen size={20} className="shrink-0 mt-0.5 text-slate-400" aria-hidden="true" /><p className="text-sm m-0">Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p></div>}
             </section>
           );
         })}
