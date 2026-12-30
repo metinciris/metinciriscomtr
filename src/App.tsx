@@ -7,6 +7,7 @@ import { SEO } from './components/SEO';
 import { PAGE_REGISTRY, validPages, getNavLabel } from './core/data/registry';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { trackPageView } from './utils/analytics';
+import { findGuideSection } from './data/pathologyGuide';
 import { isRetiredConsensusRoute } from './utils/privateRoutes';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -71,6 +72,8 @@ export default function App() {
     if (path.startsWith('tani-tuzaklari/')) {
       return 'tani-tuzaklari';
     }
+
+    if (findGuideSection(pathname)) return 'baktigim-biyopsiler';
 
     // Halka açık konsensus ve eski toplantı detay adresleri bilinçli olarak kapalı.
     // Çalışan özel /konsensus-yonetim/ adresini etkilemez.

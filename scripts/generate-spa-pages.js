@@ -18,6 +18,7 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { buildGuideGroups } from '../src/utils/pathologyGuideLinks.js';
 import { buildBlogSearch } from './build-blog-search.js';
 import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
 import { PITFALL_BLOG_TOPICS, pitfallUrl, relatedPitfallIdsForPost, relatedPostsForPitfall } from '../src/utils/pitfallBlogLinks.js';
@@ -324,6 +325,40 @@ function renderStaticBiopsy({ BIOPSY_RESULT: data }) {
     <h2>Patoloji Sözlüğü</h2>
     <p>Raporunuzda geçen tıbbi terimlerin açıklamalarına <a href="/patoloji-sozlugu/">Patoloji Sözlüğü</a> sayfasından ulaşabilirsiniz.</p>
     <nav aria-label="İlgili sayfalar"><a href="/">Ana Sayfa</a><a href="/iletisim/">İletişim</a></nav>
+  </main>`;
+}
+
+function renderStaticGuideIndex(guideData) {
+  return `<main class="initial-static-content" id="pathology-guide-index">
+    <h1>Baktığım Biyopsiler — Uzmanlık Alanları</h1>
+    <p>Prof. Dr. Metin Çiriş · Süleyman Demirel Üniversitesi Tıp Fakültesi · Tıbbi Patoloji Anabilim Dalı</p>
+    <p>Her bölüm genel bilgi ve ilgili blog yazılarıyla zamanla genişleyen bir patoloji okuma rehberidir.</p>
+    <p>${escapeHtml(guideData.GUIDE_NOTICE)}</p>
+    <h2>Uzmanlık alanları ve inceleme yöntemleri</h2>
+    <ul>${guideData.GUIDE_SECTIONS.map(section => `<li><a href="${escapeHtml(guideData.guideUrl(section.id))}">${escapeHtml(section.title)}</a> — ${escapeHtml(section.subtitle)}</li>`).join('')}</ul>
+    <nav aria-label="İlgili sayfalar"><a href="/">Ana Sayfa</a><a href="/biyopsi-sonucu/">Biyopsi Sonucu</a><a href="/blog/">Blog</a></nav>
+  </main>`;
+}
+
+function renderStaticGuide(section, groups, guideData) {
+  const count = groups.reduce((sum, group) => sum + group.articles.length, 0);
+  const links = items => `<ul>${items.map(item => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>`;
+  return `<main class="initial-static-content" id="pathology-guide-section">
+    <nav aria-label="İçerik yolu"><a href="${guideData.GUIDE_ROOT}">Baktığım Biyopsiler</a></nav>
+    <h1>${escapeHtml(section.title)}</h1>
+    <p>${escapeHtml(section.subtitle)} · ${section.topics.length} konu · ${count} bağlantılı blog yazısı</p>
+    <h2>Genel bilgi</h2><p>${escapeHtml(section.introduction)}</p>
+    <p>${escapeHtml(guideData.GUIDE_NOTICE)}</p>
+    <h2>Konular ve ilgili yazılar</h2>
+    ${links(section.topics.map(topic => ({ title: topic.title, href: '#' + topic.id })))}
+    ${section.topics.map(topic => {
+      const articles = groups.find(group => group.id === topic.id)?.articles || [];
+      return `<section id="${escapeHtml(topic.id)}"><h3>${escapeHtml(topic.title)}</h3><p>${escapeHtml(topic.description)}</p>
+      ${articles.length ? links(articles.map(article => ({ title: article.title, href: article.path }))) : '<p>Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p>'}</section>`;
+    }).join('')}
+    ${section.resources ? '<h2>İlgili site kaynakları</h2>' + links(section.resources) : ''}
+    <h2>Genel başvuru kaynakları</h2>${links(guideData.GUIDE_REFERENCES)}
+    <h2>Diğer bölümler</h2>${links(guideData.GUIDE_SECTIONS.filter(item => item.id !== section.id).map(item => ({ title: item.title, href: guideData.guideUrl(item.id) })))}
   </main>`;
 }
 
@@ -901,10 +936,11 @@ async function main() {
   const registry = parseRegistry(readFileSync(registryPath, 'utf8'));
   const sitemapEntries = new Map();
   // Use the same panel data as the React NGS page; no hand-maintained second list.
-  const [ngs, glossary, biopsy] = await Promise.all([
+  const [ngs, glossary, biopsy, guideData] = await Promise.all([
     loadDataModule('ngsPanelData.ts'),
     loadDataModule('patolojiSozluguData.ts'),
     loadDataModule('biyopsiSonucuData.ts'),
+    loadDataModule('pathologyGuide.ts'),
   ]);
 
   console.log('SPA sayfaları ve statik SEO içerikleri üretiliyor...');
@@ -1011,6 +1047,10 @@ async function main() {
         const faqTag = `<script type="application/ld+json">\n${safeJsonForHtml(faqStructuredData)}\n</script>`;
         html = html.replace(/<\/head>/i, `${faqTag}\n</head>`);
       }
+    }
+
+    if (meta.slug === 'baktigim-biyopsiler') {
+      html = injectRoot(html, renderStaticGuideIndex(guideData));
     }
 
     if (meta.slug === 'biyopsi-sonucu') {
@@ -1194,6 +1234,30 @@ async function main() {
     }), renderStaticPitfall(p, posts, pitfalls));
     writeRoute(path, html);
     addSitemapEntry(sitemapEntries, path, p.updatedAt, 'monthly', 0.6);
+  }
+
+  // Build the guide from currently published issues; no new API request per visitor.
+  for (const section of guideData.GUIDE_SECTIONS) {
+    const path = guideData.guideUrl(section.id);
+    const groups = buildGuideGroups(section, posts);
+    const data = {
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: section.title, description: section.introduction, url: `${SITE_URL}${path}`,
+      inLanguage: 'tr-TR',
+      isPartOf: { '@type': 'CollectionPage', name: 'Patoloji Okuma Rehberi', url: `${SITE_URL}${guideData.GUIDE_ROOT}` },
+    };
+    const html = injectRoot(injectMetadata(indexContent, {
+      title: `${section.title} | Patoloji Okuma Rehberi | Prof Dr Metin Çiriş`,
+      description: section.introduction, canonicalPath: path,
+      structuredData: data,
+    }), renderStaticGuide(section, groups, guideData));
+    writeRoute(path, html);
+    writeFileSync(join(distDir, path, 'articles.json'), JSON.stringify({ groups }) + '\n', 'utf8');
+    const articleIds = new Set(groups.flatMap(group => group.articles.map(article => article.number)));
+    const lastmod = posts.filter(post => articleIds.has(post.number)).reduce((latest, post) =>
+      new Date(post.updatedAt).getTime() > new Date(latest).getTime() ? post.updatedAt : latest,
+    '2026-12-30T00:00:00Z');
+    addSitemapEntry(sitemapEntries, path, lastmod, 'weekly', 0.6);
   }
 
   writeSitemap(sitemapEntries);

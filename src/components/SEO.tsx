@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { PAGE_REGISTRY } from '../core/data/registry';
 import { getCanonicalUrl, getStructuredData } from '../core/seo/seo-utils';
 import { PITFALLS } from '../data/tani-tuzaklari';
+import { findGuideSection, guideUrl, GUIDE_ROOT } from '../data/pathologyGuide';
 import { pitfallUrl } from '../utils/pitfallBlogLinks.js';
 
 interface SEOProps {
@@ -20,15 +21,21 @@ export const SEO = ({ currentPage }: SEOProps) => {
     const detail = requestedId ? PITFALLS.find((p) => p.id === decodeURIComponent(requestedId)) : undefined;
     const isMissingDetail = Boolean(requestedId && !detail);
     const isNotFound = currentPage === '404' || isMissingDetail;
+    const guide = currentPage === 'baktigim-biyopsiler' ? findGuideSection(window.location.pathname) : undefined;
     const baseMeta = PAGE_REGISTRY[currentPage] || PAGE_REGISTRY.home;
     const meta = detail ? {
       ...baseMeta,
       title: `${detail.titleTR} | Tanı Tuzakları | Prof Dr Metin Çiriş`,
       description: detail.teaser,
       keywords: detail.tags.join(', '),
+    } : guide ? {
+      ...baseMeta,
+      title: `${guide.title} | Patoloji Okuma Rehberi | Prof Dr Metin Çiriş`,
+      description: guide.introduction,
+      keywords: guide.topics.map(topic => topic.title).join(', '),
     } : baseMeta;
     const canonicalUrl = isNotFound ? `${window.location.origin}${window.location.pathname}`
-      : detail ? getCanonicalUrl(pitfallUrl(detail.id)) : getCanonicalUrl(meta.slug);
+      : detail ? getCanonicalUrl(pitfallUrl(detail.id)) : guide ? getCanonicalUrl(guideUrl(guide.id)) : getCanonicalUrl(meta.slug);
 
     document.title = isNotFound ? 'Sayfa bulunamadı | Metin Çiriş' : meta.title;
 
@@ -144,6 +151,14 @@ export const SEO = ({ currentPage }: SEOProps) => {
       author: { '@type': 'Person', name: 'Prof. Dr. İbrahim Metin Çiriş' },
       publisher: { '@type': 'Person', name: 'Prof. Dr. İbrahim Metin Çiriş' },
       isPartOf: { '@type': 'CollectionPage', name: 'Patoloji Tanı Tuzakları', url: 'https://metinciris.com.tr/tani-tuzaklari/' },
+    } : guide ? {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: guide.title,
+      description: guide.introduction,
+      url: canonicalUrl,
+      inLanguage: 'tr-TR',
+      isPartOf: { '@type': 'CollectionPage', name: 'Patoloji Okuma Rehberi', url: getCanonicalUrl(GUIDE_ROOT) },
     } : getStructuredData(currentPage));
 
     const setAlternate = (hreflang: string) => {
