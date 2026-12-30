@@ -91,9 +91,9 @@ export const PAGE_REGISTRY: Record<string, PageMetadata> = {
     'baktigim-biyopsiler': {
         slug: 'baktigim-biyopsiler',
         title: 'Baktığım Biyopsiler | Prof Dr Metin Çiriş',
-        description: 'Prof Dr Metin Çiriş tarafından incelenen biyopsi türleri ve uzmanlık alanları. Tiroid, meme, gastrointestinal patoloji.',
-        keywords: 'biyopsi türleri, patoloji uzmanlığı, tiroid biyopsi, meme patoloji',
-        lastmod: '2026-07-16',
+        description: 'Prof. Dr. Metin Çiriş’in uzmanlık ve ilgi alanları: organ patolojileri, sitoloji ve inceleme yöntemleri, genel bilgi ve ilgili blog yazıları.',
+        keywords: 'biyopsi türleri, patoloji uzmanlığı, patoloji okuma rehberi, tiroid, üropatoloji, moleküler patoloji',
+        lastmod: '2026-12-30',
         priority: 0.8,
         changefreq: 'monthly',
         navLabel: 'Baktığım Biyopsiler',

@@ -174,6 +174,32 @@ check('Biyopsi sonucu sayfasının statik HTML içeriği ve resmi erişim bağla
   biopsyHtml.includes('href="/patoloji-sozlugu/"') && biopsyHtml.includes('href="tel:+902462119424"') &&
   !biopsyHtml.includes('aria-label="Temel site bağlantıları"'));
 
+const guideDir = join(dist, 'baktigim-biyopsiler');
+const guideHome = readSafe(join(guideDir, 'index.html'));
+const guideFolders = existsSync(guideDir) ? readdirSync(guideDir, { withFileTypes: true }).filter(entry => entry.isDirectory()) : [];
+const publishedByNumber = new Map(publishedPosts.map(post => [post.number, post]));
+check('Patoloji okuma rehberi 13 ayrı bölümü bağlantılarla gösteriyor', guideFolders.length === 13 &&
+  guideHome?.includes('id="pathology-guide-index"') &&
+  guideFolders.every(entry => guideHome.includes(`href="/baktigim-biyopsiler/${entry.name}/"`)));
+check('Her rehber bölümü statik, indekslenebilir, canonical ve sitemap içinde', guideFolders.every(entry => {
+  const path = `/baktigim-biyopsiler/${entry.name}/`;
+  const html = readSafe(join(guideDir, entry.name, 'index.html'));
+  return indexable(html) && html.includes('id="pathology-guide-section"') &&
+    html.includes(`<link rel="canonical" href="${siteUrl}${path}">`) &&
+    sitemap?.includes(`<loc>${siteUrl}${path}</loc>`);
+}));
+check('Rehber yazı bağlantıları yalnız yayımlanan yazılara gidiyor ve tekrar etmiyor', guideFolders.every(entry => {
+  const html = readSafe(join(guideDir, entry.name, 'index.html'));
+  const manifest = readSafe(join(guideDir, entry.name, 'articles.json'));
+  if (!manifest || !html) return false;
+  const groups = JSON.parse(manifest).groups;
+  const articles = groups.flatMap(group => group.articles);
+  return new Set(articles.map(article => article.number)).size === articles.length &&
+    articles.every(article => publishedByNumber.get(article.number)?.path === article.path &&
+      publishedByNumber.get(article.number)?.title === article.title && html.includes(`href="${article.path}"`) &&
+      existsSync(join(dist, article.path, 'index.html')));
+}));
+
 // Check for BlogPosting JSON-LD in at least one blog post page
 const blogIndexHtml = readSafe(join(dist, 'blog', 'index.html'));
 if (blogIndexHtml) {

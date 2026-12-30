@@ -2,8 +2,12 @@ import React from 'react';
 import { PageContainer } from '../components/PageContainer';
 import { GraduationCap, Award, BookOpen, Microscope, Users, Target, Stethoscope, Brain, Heart } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { GUIDE_SECTIONS, findGuideSection, guideUrl } from '../data/pathologyGuide';
+import { PathologyGuideDetail } from './PathologyGuideDetail';
 
 export function BaktigimBiyopsiler() {
+  const section = findGuideSection(window.location.pathname);
+  if (section) return <PathologyGuideDetail key={section.id} section={section} />;
   return (
     <PageContainer>
       <div className="bg-[#11528f] text-white p-12 mb-8">
@@ -41,35 +45,35 @@ export function BaktigimBiyopsiler() {
             <div className="space-y-3">
               <div className="flex items-start gap-3 p-3 bg-[#F5F5F5]">
                 <span className="text-[#00A6D6]">•</span>
-                <span className="text-muted-foreground">Tiroid ve paratiroid</span>
+                <a href={guideUrl('endokrin')} className="text-[#11528f] hover:underline">Tiroid ve paratiroid</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-white">
                 <span className="text-[#27AE60]">•</span>
-                <span className="text-muted-foreground">Baş-boyun patolojisi</span>
+                <a href={guideUrl('bas-boyun')} className="text-[#11528f] hover:underline">Baş-boyun patolojisi</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-[#F5F5F5]">
                 <span className="text-[#E74C3C]">•</span>
-                <span className="text-muted-foreground">Hepatobiliyer sistem</span>
+                <a href={guideUrl('hepatobiliyer-pankreas')} className="text-[#11528f] hover:underline">Hepatobiliyer sistem</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-white">
                 <span className="text-[#8E44AD]">•</span>
-                <span className="text-muted-foreground">Pankreas</span>
+                <a href={guideUrl('hepatobiliyer-pankreas')} className="text-[#11528f] hover:underline">Pankreas</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-[#F5F5F5]">
                 <span className="text-[#F39C12]">•</span>
-                <span className="text-muted-foreground">Santral sinir sistemi</span>
+                <a href={guideUrl('santral-sinir-sistemi')} className="text-[#11528f] hover:underline">Santral sinir sistemi</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-white">
                 <span className="text-[#1BA1E2]">•</span>
-                <span className="text-muted-foreground">Nefropatoloji, böbrek, mesane, prostat ve testis</span>
+                <a href={guideUrl('uriner')} className="text-[#11528f] hover:underline">Nefropatoloji, böbrek, mesane, prostat ve testis</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-[#F5F5F5]">
                 <span className="text-[#9B59B6]">•</span>
-                <span className="text-muted-foreground">NGS</span>
+                <a href={guideUrl('ngs')} className="text-[#11528f] hover:underline">NGS</a>
               </div>
               <div className="flex items-start gap-3 p-3 bg-white">
                 <span className="text-[#E67E22]">•</span>
-                <span className="text-muted-foreground">Kemik ve yumuşak doku patolojisi</span>
+                <a href={guideUrl('kemik-yumusak-doku')} className="text-[#11528f] hover:underline">Kemik ve yumuşak doku patolojisi</a>
               </div>
             </div>
           </div>
@@ -77,178 +81,23 @@ export function BaktigimBiyopsiler() {
       </div>
 
       {/* Uzmanlık Alanları Görselleri */}
-      <div className="mb-8">
-        <h2 className="mb-6">Uzmanlık Alanları</h2>
+      <div className="mb-8" id="uzmanlik-alanlari">
+        <h2 className="mb-2">Uzmanlık Alanları</h2>
+        <p className="text-muted-foreground mb-6">Her bölüm, genel bilgi ve ilgili blog yazılarıyla zamanla genişleyen bir patoloji okuma rehberidir.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          {/* 1. Endokrin sistem patolojisi */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/endocrine_pathology.avif"
-              alt="Endokrin sistem patolojisi"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#8E44AD] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Endokrin sistem patolojisi</h3>
-              <p className="text-white/90 m-0">Tiroid, Paratiroid, Hipofiz, Adrenal gland</p>
-            </div>
-          </div>
-
-          {/* 2. Sitopatoloji */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/cytopathology.avif"
-              alt="Sitopatoloji"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#E74C3C] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Sitopatoloji</h3>
-              <p className="text-white/90 m-0">Tiroid, paratiroid İİAB</p>
-            </div>
-          </div>
-
-          {/* 3. Baş-Boyun Patolojisi */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/bas-boyun-patolojisi.avif"
-              alt="Baş-Boyun Patolojisi"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#27AE60] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Baş-Boyun Patolojisi</h3>
-              <p className="text-white/90 m-0">Baş ve boyun bölgesi tümörleri</p>
-            </div>
-          </div>
-
-          {/* 4. Hepatobiliyer Sistem ve pankreas */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/hepatobiliyer-pankreas.avif"
-              alt="Hepatobiliyer Sistem ve pankreas"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#E74C3C] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Hepatobiliyer Sistem ve pankreas</h3>
-              <p className="text-white/90 m-0">Karaciğer, safra yolları ve pankreas patolojisi</p>
-            </div>
-          </div>
-
-          {/* 5. Nefropatoloji */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/nefropatoloji.avif"
-              alt="Nefropatoloji, böbrek, mesane, prostat ve testis"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1BA1E2] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Nefropatoloji, böbrek, mesane, prostat ve testis</h3>
-              <p className="text-white/90 m-0">Böbrek patolojisi</p>
-            </div>
-          </div>
-
-          {/* 6. Kemik ve Yumuşak Doku */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/kemik-yumusak-doku.avif"
-              alt="Kemik ve Yumuşak Doku"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#E67E22] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Kemik ve Yumuşak Doku</h3>
-              <p className="text-white/90 m-0">Sarkom ve tümör patolojisi</p>
-            </div>
-          </div>
-
-          {/* 7. Frozen */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/frozen_section.avif"
-              alt="Frozen"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#00A6D6] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Frozen</h3>
-              <p className="text-white/90 m-0">Ameliyat esnasında frozen inceleme</p>
-            </div>
-          </div>
-
-          {/* 8. Moleküler tetkikler */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/molekuler-tetkik.avif"
-              alt="Moleküler tetkikler"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#9B59B6] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Moleküler tetkikler</h3>
-              <p className="text-white/90 m-0">Tümör patolojisi moleküler tetkikleri</p>
-            </div>
-          </div>
-
-          {/* 9. NGS */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/ngs.avif"
-              alt="NGS"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#9B59B6] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">NGS (Yeni Nesil Dizileme)</h3>
-              <p className="text-white/90 m-0">Tümör dokusundaki genetik değişiklikleri detaylı inceleyen ileri test</p>
-            </div>
-          </div>
-
-          {/* 10. Metastatik tümörler */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/metastatik-tumor.avif"
-              alt="Metastatik tümörler"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#34495E] to-transparent opacity-90"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Metastatik tümörler</h3>
-              <p className="text-white/90 m-0">Karaciğer, kemik, beyin metastazlarından tanı</p>
-            </div>
-          </div>
-
-          {/* 11. Konsültasyon */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/konsultasyon.avif"
-              alt="Konsültasyon"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#34495E] to-transparent opacity-90"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Konsültasyon</h3>
-              <p className="text-white/90 m-0">Patoloji konsültasyonu. Preparat ve parafin blok birlikte gönderilmelidir.</p>
-            </div>
-          </div>
-
-          {/* 12. Deneysel Patoloji */}
-          <div className="relative overflow-hidden group">
-            <ImageWithFallback
-              src="/img/deneysel-patoloji.avif"
-              alt="Deneysel Patoloji"
-              className="w-full h-64 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#16A085] to-transparent opacity-80"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <h3 className="text-white mb-2">Deneysel Patoloji</h3>
-              <p className="text-white/90 m-0">Deney hayvanları patolojisi</p>
-            </div>
-          </div>
+          {GUIDE_SECTIONS.filter(section => section.card).map(section => (
+            <a key={section.id} href={guideUrl(section.id)} className="relative overflow-hidden group block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#11528f]">
+              <ImageWithFallback src={section.card!.image} alt="" className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div className="absolute inset-0 opacity-90" style={{ background: `linear-gradient(to top, ${section.card!.color}, transparent)` }} />
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <h3 className="text-white mb-2">{section.title}</h3>
+                <p className="text-white/90 mb-2">{section.subtitle}</p>
+                <span className="text-sm font-semibold text-white underline decoration-white/60 underline-offset-4">Bölümü aç →</span>
+              </div>
+            </a>
+          ))}
         </div>
+        <a href={guideUrl('santral-sinir-sistemi')} className="block mt-6 rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#11528f] hover:bg-blue-50">Santral sinir sistemi patolojisi →</a>
       </div>
 
       {/* Laboratuvar Görseli */}
