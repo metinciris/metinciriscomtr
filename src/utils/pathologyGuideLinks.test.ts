@@ -6,14 +6,18 @@ const post = (number: number, title: string, labels = ['Blog']) => ({ number, ti
 const guide = (id: string) => GUIDE_SECTIONS.find(item => item.id === id)!;
 
 describe('pathology guide linking', () => {
-  it('preserves twelve cards and also routes the existing CNS interest', () => {
-    expect(GUIDE_SECTIONS).toHaveLength(13);
-    expect(GUIDE_SECTIONS.filter(item => item.card)).toHaveLength(12);
-    expect(new Set(GUIDE_SECTIONS.map(item => item.id)).size).toBe(13);
+  it('preserves illustrated areas, adds CNS card and separates seven general reading areas', () => {
+    expect(GUIDE_SECTIONS).toHaveLength(20);
+    expect(GUIDE_SECTIONS.filter(item => item.card)).toHaveLength(13);
+    expect(new Set(GUIDE_SECTIONS.map(item => item.id)).size).toBe(20);
     expect(findGuideSection(guideUrl('endokrin'))?.id).toBe('endokrin');
     expect(findGuideSection('/baktigim-biyopsiler/endokrin')?.id).toBe('endokrin');
     expect(findGuideSection('/baktigim-biyopsiler/unknown/')).toBeUndefined();
     expect(findGuideSection('/baktigim-biyopsiler/')).toBeUndefined();
+    expect(guide('santral-sinir-sistemi').card?.image).toBe('/img/santral-sinir-sistemi.avif');
+    expect(GUIDE_SECTIONS.filter(item => item.other)).toHaveLength(7);
+    expect(GUIDE_SECTIONS.filter(item => item.other).every(item => !item.card)).toBe(true);
+    expect(findGuideSection(guideUrl('meme'))?.other).toBe(true);
   });
   it('uses current titles and canonical paths for curated issues, skips unpublished ones', () => {
     const posts = [{ ...post(1196, 'Yeni başlık'), path: '/blog/kalici-papiller-tiroid-1196/' }];
@@ -47,6 +51,29 @@ describe('pathology guide linking', () => {
     ]);
     expect(groups.flatMap(group => group.articles.map(p => p.number))).toEqual([900912]);
     expect(guide('sitopatoloji').topics.find(t => t.id === 'tukuruk')?.title).toContain('lenf nodu');
+  });
+  it('automatically organizes new general topic posts and excludes misleading organ matches', () => {
+    const posts = [
+      post(910001, 'Meme invaziv lobüler karsinomu'),
+      post(910002, 'Endometrium karsinomu'),
+      post(910003, 'Tunika Vajinalis Mezotelyoması'),
+      post(910004, 'Kolorektal adenokarsinom'),
+      post(910005, 'Akciğer adenokarsinomu'),
+      post(910006, 'Spitz tümörü'),
+      post(910007, 'Foliküler lenfoma'),
+      post(910008, 'Dev hücreli arterit'),
+      post(910009, 'Meme dışı solid tümörlerde HER2'),
+      post(910010, 'Nadir neoplazi', ['Blog', 'Rehber: jinekopatoloji/over-tuba']),
+      post(910011, 'Patoloji Radarı – Meme karsinomu', ['Blog', 'Patoloji Radarı']),
+    ];
+    const ids = (section: string) => buildGuideGroups(guide(section), posts).flatMap(g => g.articles.map(p => p.number)).sort();
+    expect(ids('meme')).toEqual([910001]);
+    expect(ids('jinekopatoloji')).toEqual([910002,910010]);
+    expect(ids('gastrointestinal')).toEqual([910004]);
+    expect(ids('torasik')).toEqual([910005]);
+    expect(ids('dermatopatoloji')).toEqual([910006]);
+    expect(ids('hematopatoloji')).toEqual([910007]);
+    expect(ids('kardiyovaskuler')).toEqual([910008]);
   });
   it('respects explicit future editorial labels and only assigns a post once within a section', () => {
     const groups = buildGuideGroups(guide('bas-boyun'), [

@@ -178,8 +178,8 @@ const guideDir = join(dist, 'baktigim-biyopsiler');
 const guideHome = readSafe(join(guideDir, 'index.html'));
 const guideFolders = existsSync(guideDir) ? readdirSync(guideDir, { withFileTypes: true }).filter(entry => entry.isDirectory()) : [];
 const publishedByNumber = new Map(publishedPosts.map(post => [post.number, post]));
-check('Patoloji okuma rehberi 13 ayrı bölümü bağlantılarla gösteriyor', guideFolders.length === 13 &&
-  guideHome?.includes('id="pathology-guide-index"') &&
+check('Patoloji okuma rehberi 20 ayrı bölümü bağlantılarla gösteriyor', guideFolders.length === 20 &&
+  guideHome?.includes('id="pathology-guide-index"') && guideHome.includes('id="diger-patoloji-alanlari"') &&
   guideFolders.every(entry => guideHome.includes(`href="/baktigim-biyopsiler/${entry.name}/"`)));
 check('Her rehber bölümü statik, indekslenebilir, canonical ve sitemap içinde', guideFolders.every(entry => {
   const path = `/baktigim-biyopsiler/${entry.name}/`;
@@ -196,7 +196,7 @@ check('Rehber yazı bağlantıları yalnız yayımlanan yazılara gidiyor ve tek
   const articles = groups.flatMap(group => group.articles);
   return new Set(articles.map(article => article.number)).size === articles.length &&
     articles.every(article => publishedByNumber.get(article.number)?.path === article.path &&
-      publishedByNumber.get(article.number)?.title === article.title && html.includes(`href="${article.path}"`) &&
+      publishedByNumber.get(article.number)?.title === article.title && !/patoloji radar[ıi]/i.test(article.title) && html.includes(`href="${article.path}"`) &&
       existsSync(join(dist, article.path, 'index.html')));
 }));
 
