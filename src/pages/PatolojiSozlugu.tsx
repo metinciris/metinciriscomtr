@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { EditorialNotice } from '../components/EditorialNotice';
 import { PageContainer } from '../components/PageContainer';
 import { Search, Book, HelpCircle, AlertTriangle, ArrowRight, Microscope, Info, ExternalLink, Hash, CheckCircle2, ShieldCheck, Wand2, X } from 'lucide-react';
-import { TERMS, FAQS } from '../data/patolojiSozluguData';
+import { TERMS, FAQS, GLOSSARY_NOTICE } from '../data/patolojiSozluguData';
 import { searchGlossary, matchGlossaryReport, type ReportMatch } from '../data/patolojiSozluguLogic';
 
 interface PatolojiSozluguProps {
@@ -76,10 +76,10 @@ export function PatolojiSozlugu({ onNavigate }: PatolojiSozluguProps) {
                         <AlertTriangle className="text-amber-600 w-6 h-6" />
                     </div>
                     <div>
-                        <h2 className="text-amber-900 text-xl font-bold mb-2">Rapor bir bütündür</h2>
+                        <h2 className="text-amber-900 text-xl font-bold mb-2">{GLOSSARY_NOTICE.title}</h2>
                         <p className="text-amber-800 text-base leading-relaxed">
-                            Bu sözlük ve terim bulma aracı yalnızca genel bilgilendirme içindir. Bir terimin raporda geçmesi, o bulgunun saptandığı anlamına gelmez. Örneğin “malignite izlenmedi” ile “malignite saptandı” aynı şey değildir. Rapor bir bütün olarak değerlendirilir.
-                            <strong className="block mt-2 font-semibold"> Sonuçlarınızı mutlaka biyopsiyi alan ve tedavinizi planlayan doktorunuzla görüşmelisiniz.</strong>
+                            {GLOSSARY_NOTICE.text}
+                            <strong className="block mt-2 font-semibold">{GLOSSARY_NOTICE.guidance}</strong>
                         </p>
                     </div>
                 </div>

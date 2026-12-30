@@ -1,4 +1,5 @@
 import React from 'react';
+import { BIOPSY_RESULT } from '../data/biyopsiSonucuData';
 import { PageContainer } from '../components/PageContainer';
 import { FileCheck, Shield, MessageSquare, Phone, Globe, Book, ArrowRight } from 'lucide-react';
 
@@ -18,9 +19,9 @@ export function BiyopsiSonucu({ onNavigate }: BiyopsiSonucuProps) {
   return (
     <PageContainer>
       <div className="bg-gradient-to-r from-[#8E44AD] to-[#9B59B6] text-white p-12 mb-8">
-        <h1 className="text-white mb-4">Online Patoloji Raporu</h1>
+        <h1 className="text-white mb-4">{BIOPSY_RESULT.title}</h1>
         <p className="text-white/90">
-          SDÜ patoloji sonucunu alabilirsiniz
+          {BIOPSY_RESULT.introduction}
         </p>
       </div>
 
@@ -55,7 +56,7 @@ export function BiyopsiSonucu({ onNavigate }: BiyopsiSonucuProps) {
             </div>
           </div>
           <p className="text-muted-foreground">
-            Biyopsiniz için iki kez SMS alırsınız: Patoloji laboratuvarına giriş yapılınca ve raporunuz uzman doktor tarafından onaylanınca hastane sistemiyle otomatik SMS gönderilir.
+            {BIOPSY_RESULT.smsDescription}
           </p>
         </div>
       </div>
@@ -75,21 +76,21 @@ export function BiyopsiSonucu({ onNavigate }: BiyopsiSonucuProps) {
 
           <div className="space-y-6 ml-16">
             <div className="border-l-4 border-[#00A6D6] pl-6">
-              <h4 className="mb-2">1. SMS Bildirimi</h4>
+              <h4 className="mb-2">{BIOPSY_RESULT.steps[0].title}</h4>
               <p className="text-muted-foreground">
-                Hastanemizde kayıtlı olan telefona SMS bilgilendirme mesajı (şu no'lu raporunuz çıkmıştır mesajı) gider.
+                {BIOPSY_RESULT.steps[0].text}
               </p>
             </div>
 
             <div className="border-l-4 border-[#27AE60] pl-6">
-              <h4 className="mb-2">2. Rapor Alma</h4>
+              <h4 className="mb-2">{BIOPSY_RESULT.steps[1].title}</h4>
               <p className="text-muted-foreground">
-                Kendi raporunuzu patoloji sekreterliğimizden gelen SMS'i göstererek alabilirsiniz.
+                {BIOPSY_RESULT.steps[1].text}
               </p>
             </div>
 
             <div className="border-l-4 border-[#FF8C00] pl-6">
-              <h4 className="mb-2">3. E-Nabız Erişimi</h4>
+              <h4 className="mb-2">{BIOPSY_RESULT.steps[2].title}</h4>
               <p className="text-muted-foreground">
                 Patoloji raporunuzu <strong>e-nabız</strong> üzerinden görebilirsiniz.
               </p>
@@ -114,11 +115,11 @@ export function BiyopsiSonucu({ onNavigate }: BiyopsiSonucuProps) {
             Lütfen rapor sekreterliğimizi arayın:
           </p>
           <a
-            href="tel:+902462119424"
+            href={BIOPSY_RESULT.phoneHref}
             className="inline-flex items-center gap-2 bg-[#E74C3C] text-white px-6 py-3 hover:bg-[#C0392B] transition-colors"
           >
             <Phone size={20} />
-            <span>(246) 211 94 24</span>
+            <span>{BIOPSY_RESULT.phone}</span>
           </a>
           <p className="text-sm text-muted-foreground mt-4">
             Özel patoloji değerlendirmesi için sekreterliğimiz ile görüşebilirsiniz.
@@ -139,7 +140,7 @@ export function BiyopsiSonucu({ onNavigate }: BiyopsiSonucuProps) {
             Tüm sağlık raporlarınıza online erişim:
           </p>
           <a
-            href="https://enabiz.gov.tr"
+            href={BIOPSY_RESULT.enabizUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#0078D4] text-white px-6 py-3 hover:bg-[#005A9E] transition-colors"

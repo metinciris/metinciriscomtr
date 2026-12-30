@@ -702,6 +702,7 @@ function BlogList({
       title,
       description: BLOG_DESCRIPTION,
       canonicalPath,
+      noindex: initialPage > 1,
       previousPath: initialPage > 1 ? pagePath(initialPage - 1) : null,
       nextPath: initialPage < Math.ceil(posts.length / postsPerPage)
         ? pagePath(initialPage + 1)

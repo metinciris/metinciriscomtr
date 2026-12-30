@@ -3,7 +3,7 @@
  * Checks critical files and patterns to catch common build errors early.
  */
 import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PITFALL_BLOG_TOPICS, pitfallUrl } from '../src/utils/pitfallBlogLinks.js';
@@ -136,6 +136,43 @@ if (sitemap) {
   check('sitemap.xml contains individual diagnostic pitfalls', sitemap.includes('/tani-tuzaklari/thyroid-capsular-invasion/'));
   check('Bütün tanı tuzakları sitemap içinde', PITFALL_BLOG_TOPICS.every((topic) => sitemap.includes(pitfallUrl(topic.id))));
 }
+
+// Keep articles independently discoverable even when pagination is noindex.
+const archiveIndex = readSafe(join(dist, 'blog', 'index.html'));
+const indexable = (html) => html?.includes('<meta name="robots" content="index, follow,');
+const notIndexable = (html) => html?.includes('<meta name="robots" content="noindex, follow">');
+check('Blog ana sayfası indekslenebilir', indexable(archiveIndex));
+const paginationDir = join(dist, 'blog', 'sayfa');
+const numberedArchives = existsSync(paginationDir)
+  ? readdirSync(paginationDir, { withFileTypes: true }).filter(entry => entry.isDirectory() && /^\d+$/.test(entry.name))
+  : [];
+const postsPerPage = Number(process.env.BLOG_POSTS_PER_PAGE || 9);
+check('Tüm numaralı arşiv sayfaları oluşturuldu', numberedArchives.length === Math.max(0, Math.ceil(publishedPosts.length / postsPerPage) - 1));
+check('Numaralı arşivlerde noindex ve kendi canonical adresi var',
+  numberedArchives.every(entry => {
+    const html = readSafe(join(paginationDir, entry.name, 'index.html'));
+    return notIndexable(html) && html.includes(`<link rel="canonical" href="${siteUrl}/blog/sayfa/${entry.name}/">`)
+      && html.includes('aria-label="Blog sayfaları"');
+  }));
+check('Numaralı arşivler sitemap dışında kaldı', sitemap !== null && !sitemap.includes('/blog/sayfa/'));
+check('Bütün blog yazıları ayrı indekslenebilir adresleriyle sitemap içinde',
+  sitemap !== null && publishedPosts.every(post =>
+    sitemap.includes(`<loc>${siteUrl}${post.path}</loc>`) &&
+    indexable(readSafe(join(dist, post.path, 'index.html')))));
+
+const glossaryHtml = readSafe(join(dist, 'patoloji-sozlugu', 'index.html'));
+check('Patoloji sözlüğünde statik terimler, SSS ve rapor bağlamı var',
+  indexable(glossaryHtml) && glossaryHtml.includes('id="patient-glossary-static"') &&
+  glossaryHtml.includes('malignite izlenmedi') && glossaryHtml.includes('Rapor bir bütündür') &&
+  glossaryHtml.includes('id="sozluk-terimleri"') && glossaryHtml.includes('FAQPage') &&
+  glossaryHtml.includes('<dt><strong>Ki-67</strong></dt>') &&
+  !glossaryHtml.includes('aria-label="Temel site bağlantıları"'));
+const biopsyHtml = readSafe(join(dist, 'biyopsi-sonucu', 'index.html'));
+check('Biyopsi sonucu sayfasının statik HTML içeriği ve resmi erişim bağlantıları var',
+  indexable(biopsyHtml) && biopsyHtml.includes('id="patient-biopsy-static"') &&
+  biopsyHtml.includes('Rapor Alma Süreci') && biopsyHtml.includes('href="https://enabiz.gov.tr"') &&
+  biopsyHtml.includes('href="/patoloji-sozlugu/"') && biopsyHtml.includes('href="tel:+902462119424"') &&
+  !biopsyHtml.includes('aria-label="Temel site bağlantıları"'));
 
 // Check for BlogPosting JSON-LD in at least one blog post page
 const blogIndexHtml = readSafe(join(dist, 'blog', 'index.html'));

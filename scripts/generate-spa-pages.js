@@ -6,7 +6,7 @@
  * - writes /blog/posts.json for the React page;
  * - writes crawlable /blog/, /blog/sayfa/N/ and /blog/<title-slug>/ HTML;
  * - gives every article its own metadata and BlogPosting JSON-LD;
- * - adds all blog URLs to sitemap.xml.
+ * - adds the blog landing page and article URLs to sitemap.xml.
  */
 import {
   existsSync,
@@ -281,20 +281,50 @@ function parseRegistry(content) {
   return pages;
 }
 
-function loadPatolojiSozluguFaqs() {
-  const filePath = join(rootDir, 'src', 'data', 'patolojiSozluguData.ts');
-  if (!existsSync(filePath)) return [];
-  const content = readFileSync(filePath, 'utf8');
-  const faqs = [];
-  const faqRegex = /\{\s*question:\s*(["'])([\s\S]*?)\1\s*,\s*answer:\s*(["'])([\s\S]*?)\3\s*\}/g;
-  let match;
-  while ((match = faqRegex.exec(content)) !== null) {
-    faqs.push({
-      question: match[2].trim(),
-      answer: stripMarkdown(match[4].trim()),
-    });
-  }
-  return faqs;
+// These data modules are pure and shared with the interactive React pages.
+async function loadDataModule(fileName) {
+  const source = readFileSync(join(rootDir, 'src', 'data', fileName), 'utf8');
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  return import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
+}
+
+function renderStaticGlossary({ TERMS, FAQS, GLOSSARY_NOTICE }) {
+  return `<main class="initial-static-content" id="patient-glossary-static">
+    <h1>Patoloji Sözlüğü</h1>
+    <p>Patoloji raporlarında karşılaşılan ${TERMS.length} terimin sade açıklamaları ve merak edilen sorular.</p>
+    <h2>${escapeHtml(GLOSSARY_NOTICE.title)}</h2>
+    <p>${escapeHtml(GLOSSARY_NOTICE.text)}</p>
+    <p><strong>${escapeHtml(GLOSSARY_NOTICE.guidance)}</strong></p>
+    <h2 id="rapor-terimleri">Rapordaki Terimleri Bul ve Açıkla</h2>
+    <p>JavaScript etkinleştirildiğinde raporda geçen sözcükler ve geçtikleri yerler görüntülenebilir. Bu araç tanı koymaz; rapor metni saklanmaz ve sunucuya gönderilmez.</p>
+    <h2 id="sozluk-terimleri">Sözlük terimleri</h2>
+    <dl>${TERMS.map(term => `<dt><strong>${escapeHtml(term.word)}</strong></dt><dd>${escapeHtml(term.definition)}</dd>`).join('')}</dl>
+    <h2>Sık sorulan sorular</h2>
+    ${FAQS.map(faq => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join('')}
+    <nav aria-label="İlgili sayfalar"><a href="/">Ana Sayfa</a><a href="/biyopsi-sonucu/">Biyopsi Sonucu</a><a href="/iletisim/">İletişim</a></nav>
+  </main>`;
+}
+
+function renderStaticBiopsy({ BIOPSY_RESULT: data }) {
+  return `<main class="initial-static-content" id="patient-biopsy-static">
+    <h1>${escapeHtml(data.title)}</h1>
+    <p>${escapeHtml(data.introduction)}</p>
+    <h2>E-İmza ile Rapor</h2>
+    <p>Raporunuzu e-imza ile imzalanmış alabilirsiniz.</p>
+    <h2>Otomatik SMS</h2>
+    <p>${escapeHtml(data.smsDescription)}</p>
+    <h2>Rapor Alma Süreci</h2>
+    ${data.steps.map(step => `<h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.text)}</p>`).join('')}
+    <h2>Patoloji Sekreterliği</h2>
+    <p>Bilgi ve destek için <a href="${escapeHtml(data.phoneHref)}">${escapeHtml(data.phone)}</a></p>
+    <h2>E-Nabız</h2>
+    <p><a href="${escapeHtml(data.enabizUrl)}">E-Nabız üzerinden rapor görüntüleme</a></p>
+    <h2>Patoloji Sözlüğü</h2>
+    <p>Raporunuzda geçen tıbbi terimlerin açıklamalarına <a href="/patoloji-sozlugu/">Patoloji Sözlüğü</a> sayfasından ulaşabilirsiniz.</p>
+    <nav aria-label="İlgili sayfalar"><a href="/">Ana Sayfa</a><a href="/iletisim/">İletişim</a></nav>
+  </main>`;
 }
 
 function removeTagByAttribute(html, tag, attribute, value) {
@@ -871,11 +901,11 @@ async function main() {
   const registry = parseRegistry(readFileSync(registryPath, 'utf8'));
   const sitemapEntries = new Map();
   // Use the same panel data as the React NGS page; no hand-maintained second list.
-  const ngsSource = readFileSync(join(rootDir, 'src', 'data', 'ngsPanelData.ts'), 'utf8');
-  const ngsCompiled = ts.transpileModule(ngsSource, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  }).outputText;
-  const ngs = await import('data:text/javascript;base64,' + Buffer.from(ngsCompiled).toString('base64'));
+  const [ngs, glossary, biopsy] = await Promise.all([
+    loadDataModule('ngsPanelData.ts'),
+    loadDataModule('patolojiSozluguData.ts'),
+    loadDataModule('biyopsiSonucuData.ts'),
+  ]);
 
   console.log('SPA sayfaları ve statik SEO içerikleri üretiliyor...');
 
@@ -963,7 +993,8 @@ async function main() {
     });
 
     if (id === 'patoloji-sozlugu' || meta.slug === 'patoloji-sozlugu') {
-      const faqs = loadPatolojiSozluguFaqs();
+      html = injectRoot(html, renderStaticGlossary(glossary));
+      const faqs = glossary.FAQS;
       if (faqs.length > 0) {
         const faqStructuredData = {
           '@context': 'https://schema.org',
@@ -980,6 +1011,10 @@ async function main() {
         const faqTag = `<script type="application/ld+json">\n${safeJsonForHtml(faqStructuredData)}\n</script>`;
         html = html.replace(/<\/head>/i, `${faqTag}\n</head>`);
       }
+    }
+
+    if (meta.slug === 'biyopsi-sonucu') {
+      html = injectRoot(html, renderStaticBiopsy(biopsy));
     }
 
     if (meta.slug === 'ngs') {
@@ -1088,6 +1123,7 @@ async function main() {
       description:
         'Tıbbi patoloji, moleküler patoloji, güncel kılavuzlar ve bilimsel gelişmeler üzerine yazılar.',
       canonicalPath,
+      noindex: page > 1,
       previousPath: page > 1 ? pagePath(page - 1) : null,
       nextPath: page < totalPages ? pagePath(page + 1) : null,
       structuredData: blogListStructuredData(pagePosts, canonicalPath),
@@ -1098,20 +1134,16 @@ async function main() {
     );
     writeRoute(page === 1 ? 'blog' : `blog/sayfa/${page}`, pageHtml);
 
-    const pageLastmod = pagePosts.reduce(
-      (latest, post) =>
-        new Date(post.updatedAt).getTime() > new Date(latest).getTime()
-          ? post.updatedAt
-          : latest,
-      pagePosts[0]?.updatedAt || newestUpdate,
-    );
-    addSitemapEntry(
-      sitemapEntries,
-      canonicalPath,
-      pageLastmod,
-      page === 1 ? 'daily' : 'weekly',
-      page === 1 ? 0.8 : 0.5,
-    );
+    if (page === 1) {
+      const pageLastmod = pagePosts.reduce(
+        (latest, post) =>
+          new Date(post.updatedAt).getTime() > new Date(latest).getTime()
+            ? post.updatedAt
+            : latest,
+        pagePosts[0]?.updatedAt || newestUpdate,
+      );
+      addSitemapEntry(sitemapEntries, canonicalPath, pageLastmod, 'daily', 0.8);
+    }
   }
 
   posts.forEach((post, index) => {
