@@ -3,7 +3,15 @@ import { foldBlogSearch } from './blogSearchTerms.js';
 // Only published posts are accepted by the builder. Explicit issue IDs remain valid
 // when titles change. Automatic matches are conservative, title-only and never
 // bulk-import a numbered series or the daily multi-topic radar.
+function isPathologyRadar(post) {
+  return /\bpatoloji radar(?:i|lari)\b/.test(foldBlogSearch(post.title))
+    || (post.labels || []).some(label => /^(?:patoloji radar(?:i|lari))$/.test(foldBlogSearch(label)));
+}
+
 export function buildGuideGroups(section, posts) {
+  // The reading guide contains topic articles only, never daily radar digests.
+  // Filter before curated IDs, editorial labels and automatic matching alike.
+  posts = posts.filter(post => !isPathologyRadar(post));
   const assigned = new Set();
   const byNumber = new Map(posts.map(post => [post.number, post]));
   const groups = section.topics.map(topic => ({ id: topic.id, articles: [] }));
@@ -33,7 +41,6 @@ export function buildGuideGroups(section, posts) {
   }));
   for (const post of posts) {
     if (assigned.has(post.number) || /^\s*\d{1,3}(?:\.\s|\s*[-–—]\s)/.test(post.title)) continue;
-    if (post.labels?.some(label => foldBlogSearch(label) === 'patoloji radari')) continue;
     const title = foldBlogSearch(post.title);
     const index = rules.findIndex(rule => rule.include?.test(title) && !rule.exclude?.test(title));
     if (index >= 0) add(groups[index], post);

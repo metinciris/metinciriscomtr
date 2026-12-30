@@ -23,14 +23,15 @@ describe('Patoloji Sözlüğü', () => {
         expect(searchGlossary(TERMS, 'HER‑2')[0]?.word).toBe('HER2');
         expect(searchGlossary(TERMS, 'IHK')[0]?.word).toBe('İmmünohistokimya (İHK)');
         expect(searchGlossary(TERMS, 'diferansiyasyon')[0]?.word).toBe('Diferansiasyon');
-        expect(searchGlossary(TERMS, 'lenf nodu')[0]?.word).toBe('Lenf nodu (Lenf düğümü)');
+        expect(searchGlossary(TERMS, 'lenf nodu')[0]?.word).toBe('Lenf nodu');
+        expect(searchGlossary(TERMS, 'lenf düğümü')[0]?.word).toBe('Lenf nodu');
         expect(searchGlossary(TERMS, '', 'Ek test').every(t => t.category === 'Ek test')).toBe(true);
         expect(searchGlossary(TERMS, 'ki67', 'Tümör')).toEqual([]);
     });
     it('shows negations verbatim, does not infer the presence of disease or a normal result', () => {
         const report = 'Malignite izlenmedi. Cerrahi sınırlar negatif. Lenf nodlarında metastaz saptanmadı. Ki‑67 %12; HER-2 negatif; ER pozitif; PR negatif.';
         const result = matched(report);
-        for (const word of ['Malign', 'Cerrahi sınır', 'Negatif', 'Metastaz', 'Ki-67', 'HER2', 'Östrojen reseptörü (ER)', 'Progesteron reseptörü (PR)', 'Lenf nodu (Lenf düğümü)']) expect(result.map(m => m.term.word)).toContain(word);
+        for (const word of ['Malign', 'Cerrahi sınır', 'Negatif', 'Metastaz', 'Ki-67', 'HER2', 'Östrojen reseptörü (ER)', 'Progesteron reseptörü (PR)', 'Lenf nodu']) expect(result.map(m => m.term.word)).toContain(word);
         const malignant = result.find(x => x.term.word === 'Malign')!;
         expect(malignant.excerpts[0].matched).toBe('Malignite');
         expect(malignant.excerpts[0].after).toContain('izlenmedi');

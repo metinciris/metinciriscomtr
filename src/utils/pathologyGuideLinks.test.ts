@@ -37,6 +37,17 @@ describe('pathology guide linking', () => {
     const ids = result.flatMap(group => group.articles.map(p => p.number));
     expect(ids).toEqual([900906, 1342]);
   });
+  it('excludes radar digests even when curated, explicitly labeled or unlabeled', () => {
+    const groups = buildGuideGroups(guide('endokrin'), [
+      post(1196, '30 Aralık 2026 Patoloji Radarı – Papiller Tiroid Karsinomu'),
+      post(900910, 'Tiroid Nodülü', ['Blog', 'Patoloji Radarı', 'Rehber: endokrin/tiroid']),
+      post(900911, 'Patoloji Radarı: Tiroid Karsinomu'),
+      post(900912, 'Tiroid Adenomu'),
+      post(900913, 'Patoloji Radarları – Tiroid', ['Blog', 'Rehber: endokrin/tiroid']),
+    ]);
+    expect(groups.flatMap(group => group.articles.map(p => p.number))).toEqual([900912]);
+    expect(guide('sitopatoloji').topics.find(t => t.id === 'tukuruk')?.title).toContain('lenf nodu');
+  });
   it('respects explicit future editorial labels and only assigns a post once within a section', () => {
     const groups = buildGuideGroups(guide('bas-boyun'), [
       post(900907, 'Yeni nadir tümör', ['Blog', 'Rehber: bas-boyun/tukuruk-bezleri']),

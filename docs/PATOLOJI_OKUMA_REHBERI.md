@@ -6,7 +6,7 @@
 - Yerleşim ve otomatik bağlantı mantığı: `src/utils/pathologyGuideLinks.js`.
 - Her normal site derlemesinde sadece açık Blog etiketli yazılardan bölüm bazlı küçük `articles.json` ve indekslenebilir HTML üretilir. Okur GitHub API'ye bağlanmaz.
 - Öncelik: açıkça seçilmiş kalıcı issue numaraları, isteğe bağlı editoryal `Rehber: <bölüm-id>/<konu-id>` etiketi ve ardından başlığın ölçülü eşleştirilmesi. Örneğin `Rehber: bas-boyun/tukuruk-bezleri`.
-- Günlük Patoloji Radarı ve numaralı seriler otomatik topluca eklenmez. Gerçekten ilgili tekil yazılara editoryal etiket veya issue numarası ile bağlantı verilebilir. Otomatik eşleme yalnız başlık üzerinden çalışır.
+- Patoloji Radarı yazıları hiçbir bağlantı yöntemiyle rehbere eklenmez; blogda yayımlanmaya devam eder. Numaralı seriler otomatik topluca eklenmez. Gerçekten ilgili tekil konu yazılarına editoryal etiket veya issue numarası ile bağlantı verilebilir. Otomatik eşleme yalnız başlık üzerinden çalışır.
 - Bir blog başlığı değişse de seçilmiş issue numarasıyla bağlantı korunur; adres yazının güncel yayımlanan kalıcı adresinden alınır. Kapanan veya yayımlanmayan issue için bağlantı gösterilmez.
 - Her bölümde aynı yazı en fazla bir kez gösterilir. Bir yazı farklı uzmanlık alanları açısından ilgiliyse farklı bölümlerde yer alabilir. Rehberde henüz yazı bulunmayan konular açıkça belirtilir, boş URL üretilmez.
 - Yeni konu ve tümör yazısı eklendiğinde `npm run test`, `npm run build`, `npm run verify:build` kontrol edilir. Mevcut blog arşivi ve Issue yayın davranışı değiştirilmez.
