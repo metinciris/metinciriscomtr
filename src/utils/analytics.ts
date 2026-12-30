@@ -34,12 +34,15 @@ function applyConsent(userChanged = false): void {
   if (!accepted) {
     window.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied' });
+    lastPath = undefined;
     deleteGACookies();
     return;
   }
   if (!window.gtag) {
     window.dataLayer = window.dataLayer || [];
-    window.gtag = (...args: unknown[]) => { window.dataLayer?.push(args); };
+    // Google tag expects an Arguments object in the command queue.
+    // eslint-disable-next-line prefer-rest-params -- gtag requires Arguments, not a rest array.
+    window.gtag = function () { window.dataLayer?.push(arguments); };
     window.gtag('consent', 'default', {
       analytics_storage: 'denied', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied',
@@ -59,8 +62,7 @@ function applyConsent(userChanged = false): void {
     script.id = 'consent-google-analytics';
     document.head.appendChild(script);
   }
-  if (userChanged) window.gtag('event', 'page_view',
-    { page_title: document.title, page_location: window.location.href });
+  if (userChanged) trackPageView(document.title);
 }
 
 export function initializeAnalytics(): void {
@@ -69,7 +71,7 @@ export function initializeAnalytics(): void {
   applyConsent();
   window.addEventListener(COOKIE_CONSENT_CHANGED, () => applyConsent(true));
   window.addEventListener('storage', (event: StorageEvent) => {
-    if (event.key === COOKIE_CONSENT_KEY || event.key === null) applyConsent();
+    if (event.key === COOKIE_CONSENT_KEY || event.key === null) applyConsent(true);
   });
 }
 
@@ -82,9 +84,25 @@ export function trackEvent(eventName: string, params: Record<string, string | nu
   }
 }
 
+function group(path: string): string {
+  const slug = path.split('/').filter(Boolean)[0] || '';
+  if (['hastane-yemek','ogrenci-yemek','universite-yemek','dis-yemek'].includes(slug)) return 'Yemekhane';
+  if ('az patoloji-raporunu-okuma blog biyopsi-sonucu baktigim-biyopsiler rcb-calculator donem-3 galeri sinav-analizi fetus-uzunluklari gist-raporlama makale svs-reader tani-tuzaklari ayin-vakasi makale-takip lenf-nodu pubmed-trend online-test-analiz pubmed-makale-takip sjogren-raporlama tiiab-raporlama endoskopi-raporlama kolorektal-rapor prostat-igne-biyopsi ngs ngs-test-secimi patoloji-sozlugu mitoz-donusturucu hematoloji-hesaplayici testis-ght-ihk tiroid-papiller-karsinom meme-her2'.split(' ').includes(slug)) return 'Patoloji';
+  return slug ? 'Diğer' : 'Ana sayfa';
+}
+
+let lastPath: string | undefined;
 export function trackPageView(pageName: string): void {
   if (typeof window === 'undefined') return;
-  trackEvent('page_view', { page_title: pageName, page_location: window.location.href });
+  if (getAnalyticsConsent() !== 'accepted') return;
+  const { origin, pathname } = window.location;
+  if (lastPath === pathname) return;
+  lastPath = pathname;
+  trackEvent('page_view', {
+    page_title: document.title || pageName,
+    page_location: origin + pathname,
+    content_group: group(pathname),
+  });
 }
 
 export function trackClick(label: string, category = 'engagement'): void {
