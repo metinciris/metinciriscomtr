@@ -42,7 +42,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     introduction: 'Hücrelerin tek tek veya küçük kümeler halinde incelendiği patoloji alanıdır. İnce iğne aspirasyonu, yaymalar ve sıvılardan elde edilen hücre örnekleri değerlendirilebilir. Örneğin yeterliliği ve raporun hangi klinik soruyu yanıtladığı önem taşır.',
     topics: [
       topic('tiroid-iiab', 'Tiroid ve paratiroid İİAB', 'Tiroid nodülü aspirasyonu, Bethesda ve sitolojik ayırıcı tanı.', '\\b(tiroid|paratiroid)\\b.*\\b(iiab|aspirasyon\\w*|sitoloji\\w*|bethesda)\\b|\\bbethesda\\b.*\\btiroid\\b', [1242,1227,1292,1388,17]),
-      topic('tukuruk', 'Tükürük bezi ve lenf düğümü sitolojisi', 'Milan sistemi, lenf düğümü örneklemesi ve hücre bloğu.', '\\b(milan|tukuruk bezi sitoloji\\w*|lenf nodu sitoloji\\w*)\\b', [968,521,1174]),
+      topic('tukuruk', 'Tükürük bezi ve lenf nodu sitolojisi', 'Milan sistemi, lenf nodu örneklemesi ve hücre bloğu.', '\\b(milan|tukuruk bezi sitoloji\\w*|lenf nodu sitoloji\\w*)\\b', [968,521,1174]),
       topic('diger-ornekler', 'Diğer hücre ve sıvı örnekleri', 'Seröz sıvı, idrar, servikal ve diğer sitolojik örneklerin değerlendirilmesi.', '\\b(sitoloji\\w*|sitopatoloji\\w*|yokohama|paris sistemi|iiab|smear)\\b', [1310,1300,1234,1213,1407,1409]),
     ],
   },
