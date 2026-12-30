@@ -81,6 +81,29 @@ section h2,article h2{margin:0 0 6px}p:last-child{margin-bottom:0}
 nav a{flex:1 1 240px;background:#104753;color:white;padding:16px 20px;border-radius:12px;text-decoration:none;font-weight:bold}
 nav a:hover{background:#066456}input{display:block;width:100%;padding:14px;border:1px solid #427879;border-radius:9px;font:inherit;margin:8px 0}
 footer{border-top:1px solid #cadee0;padding:24px 0 46px;margin-top:36px;font-size:15px}summary{cursor:pointer;font-weight:650}details{padding:12px 0}
+body{background:#faf8f3;color:#15383b;font-family:system-ui,sans-serif}
+header,main,footer{width:min(91%,1010px)}
+header{padding:24px 0;border:0}header a{text-decoration:none;color:#10444a}header a:last-child{border:1px solid #bbd0c9;border-radius:32px;padding:5px 14px;font-size:14px}
+main{padding-top:4px}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#093c46,#10575a 75%,#106c69);color:#fff;border-radius:26px;padding:clamp(24px,5vw,52px)}
+.hero small{color:#a5e5d5;letter-spacing:.12em;font-size:12px}.hero p{color:#e3f4ef;max-width:65%;margin:0}
+.hero svg{position:absolute;z-index:-1;right:-3%;width:37%;top:50%;transform:translateY(-50%)}
+h1{max-width:70%;font-weight:400;margin:17px 0}.cards,.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0 36px}
+.cards section,.list article{margin:0;box-shadow:0 6px 24px #12394307}
+.cards section{position:relative;padding:29px;background:#e1f2eb;border:0}.cards section+section{background:#f7e9d7}
+.cards a{color:#133e43;text-decoration:none}.cards a:after{content:'';position:absolute;inset:0}
+.cards h2{font: bold 26px/1.25 Georgia,serif;margin-bottom:14px}.cards section:before{content:'01   /   BİOPSİYA';white-space:pre;display:block;letter-spacing:.1em;color:#0c695d;font-size:12px;font-weight:700;margin-bottom:28px}
+.cards section+section:before{content:'02   /   LÜĞƏT';color:#92541f}
+.cards section:hover{box-shadow:0 0 0 2px #3c897f}
+details{border-top:1px solid #cbdad4;padding:18px 0}summary{color:#14534f}
+.search{margin:24px 0 12px}input{background:white;border-color:#88b5aa;padding:16px}
+button{font:inherit;font-size:15px;border:1px solid #b9d6cd;background:#edf6f2;color:#164943;border-radius:22px;padding:6px 14px;margin:3px;cursor:pointer}
+button:hover,button:focus{background:#144c50;color:white}
+#count{margin:14px 0;color:#376861}
+.list h2{font: bold 24px Georgia,serif;color:#15534b}
+.guide{counter-reset:item}.guide section{counter-increment:item;padding:28px;border-left:5px solid #81b8a9}
+.guide h2:before{content:counter(item,decimal-leading-zero) '  /  ';color:#96602d}
+footer{font-size:14px;color:#47625d}
+@media(max-width:700px){.cards,.list{grid-template-columns:1fr;gap:12px}.hero svg{width:155px;top:15px;right:-48px;opacity:.5}.hero p,h1{max-width:100%}header{gap:6px;font-size:14px}header a:last-child{font-size:13px;padding:4px 9px}.hero small{font-size:10px}.cards section,.guide section{padding:21px}.cards section:before{margin-bottom:13px}}
 `;
 
 const azGuide = [
@@ -112,9 +135,9 @@ export function generateAz(dir, origin) {
 <link rel="canonical" href="${origin}${path}">
 <style>${style}</style></head><body>
 <header><a href="${home}"><b>Prof. Dr. İbrahim Metin Çiriş</b></a>
-<a lang="${az?'tr':'az'}" href="${pair[Number(!az)]}">${az?'Türkçe':'Azərbaycanca'} ↗</a></header>
-<main><small>${az?'PATOLOGİYA  /  AZƏRBAYCAN DİLİ':'PATOLOJİ  /  TÜRKÇE'}</small>
-<h1>${title}</h1><p>${description}</p>${body}
+<a lang="${az?'tr':'az'}" href="${pair[Number(!az)]}">${az?'Türkçe':'Azərbaycanca'}</a></header>
+<main><div class="hero"><svg aria-hidden="true" viewBox="-180 -180 360 360" fill="none"><circle r="159" stroke="#8ccdb6" stroke-dasharray="2 7"/><circle r="137" stroke="#90d7c3" opacity=".45"/><defs><g id="petal"><path d="M0 0 Q-61 -55 0 -132 Q61 -55 0 0Z" fill="#8adcbe" fill-opacity=".1" stroke="#abe2c9"/><circle cy="-119" r="4" fill="#edc388"/><path d="M0 -35V-106" stroke="#ffe0ae" opacity=".5"/></g></defs><use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/><circle r="29" fill="#10575a" stroke="#edc388"/><circle r="17" fill="#edc388"/></svg><small>${az?'PATOLOGİYA  /  AZƏRBAYCAN DİLİ':'PATOLOJİ  /  TÜRKÇE'}</small>
+<h1>${title}</h1><p>${description}</p></div>${body}
 <nav>${path!==home?'<a href="'+home+'">'+(az?'Ana səhifə':'Ana sayfa')+'</a>':''}
 ${pair!==pairs[2]?'<a href="/az/biopsiya-neticesi/">Biopsiya nəticəsi →</a>':''}
 ${pair!==pairs[1]?'<a href="'+pairs[1][Number(az)]+'">'+(az?'Patologiya lüğəti':'Patoloji sözlüğü')+' →</a>':''}</nav></main>
@@ -123,21 +146,28 @@ ${pair!==pairs[1]?'<a href="'+pairs[1][Number(az)]+'">'+(az?'Patologiya lüğət
 <a href="/gizlilik-politikasi/" lang="tr">Gizlilik Politikası (TR)</a></footer></body></html>`);
   }
   page(pairs[0],true,'Patologiya bələdçisi','Biopsiya cavabında tanış olmayan sözlər çox ola bilər. Bu bələdçi tibbi terminlərin mənasını və patoloji rəyin bölmələrini Azərbaycan dilində izah edir.', `
-  <section><h2><a href="/az/biopsiya-neticesi/">Biopsiya nəticəsi necə oxunur?</a></h2>Bir neçə nümunənin cavabı eyni sənəddədirsə, hansı diaqnozun hansı nümunəyə aid olduğunu necə anlamaq olar?</section>
-  <section><h2><a href="/az/patologiya-lugeti/">Patologiya lüğəti</a></h2>Atipiya, displaziya, invaziya və digər anlayışlar. Türkiyədə verilmiş rəydəki terminlər üçün türkcə qarşılıqlar da mövcuddur.</section>
+  <div class="cards"><section><h2><a href="/az/biopsiya-neticesi/">Biopsiya nəticəsi necə oxunur?</a></h2>Bir neçə nümunənin cavabı eyni sənəddədirsə, hansı diaqnozun hansı nümunəyə aid olduğunu necə anlamaq olar?</section>
+  <section><h2><a href="/az/patologiya-lugeti/">Patologiya lüğəti</a></h2>Atipiya, displaziya, invaziya və digər anlayışlar. Türkiyədə verilmiş rəydəki terminlər üçün türkcə qarşılıqlar da mövcuddur.</section></div>
   <h2>Tez-tez verilən suallar</h2>
   <details><summary>Biopsiya həmişə xərçəng şübhəsi ilə aparılır?</summary>Biopsiya iltihabın və başqa toxuma dəyişikliklərinin səbəbini araşdırmaq üçün də aparılır.</details>
   <details><summary>Əlavə boyama nə üçün lazım olur?</summary>Oxşar görünən hüceyrələri bir-birindən ayırmağa və onların mənşəyini müəyyənləşdirməyə kömək edə bilər.</details>
   <p>Prof. Dr. İbrahim Metin Çirişin <a href="/baktigim-biyopsiler/">orqanlar üzrə yazıları</a> və <a href="/blog/">bloqu</a> türk dilindədir.</p>`);
   for (const az of [true,false]) page(pairs[2],az,az?'Biopsiya nəticəsi necə oxunur?':'Patoloji raporu nasıl okunur?',
     az?'Patoloji rəydə nümunənin adı, mikroskopik təsvir və diaqnoz bir-birini tamamlayır. Müsbət və mənfi ifadələrinin mənası araşdırılan əlamətdən asılıdır.':'Patoloji raporunda örnek adı, mikroskobik tarif ve tanı birbirini tamamlar. Pozitif ve negatif ifadelerinin anlamı incelenen bulguya bağlıdır.',
-    (az?azGuide:trGuide).map(([q,a])=>`<section><h2>${q}</h2><p>${a}</p></section>`).join(''));
+    '<div class="guide">'+(az?azGuide:trGuide).map(([q,a])=>`<section><h2>${q}</h2><p>${a}</p></section>`).join('')+'</div>');
   page(pairs[1],true,'Patologiya lüğəti','Biopsiya cavabında işlənən '+terms.length+' tibbi termin və onların türkcə qarşılıqları. Sözün rəydə olması həmin əlamətin aşkar edildiyini göstərmir.',`
-    <label for="term">Azərbaycan və ya türk dilində axtarış</label>
+    <div class="search"><label for="term">Azərbaycan və ya türk dilində axtarış</label>
     <input id="term" type="search" autocomplete="off" placeholder="Məsələn, atipiya və ya atipi">
-    <div aria-live="polite" id="count"></div>
+    <div id="quick">${['Atipiya','Biopsiya','Ki-67','HER2','Displaziya','Hamısı'].map(t=>'<button type="button">'+t+'</button>').join('')}</div></div>
+    <div aria-live="polite" id="count">60 termin</div><div class="list">
     ${[...terms].sort((a,b)=>a[1].localeCompare(b[1],'az')).map(([tr,az,definition])=>`<article><h2>${az}</h2><small>Türkcə · <span lang="tr">${tr}</span></small><p>${definition}</p></article>`).join('')}
-    <script>
+    </div><script>
+    const field=document.querySelector('#term');
+    document.querySelector('#quick').onclick=e=>{
+      if(e.target.tagName!=='BUTTON')return;
+      field.value=e.target.textContent==='Hamısı'?'':e.target.textContent;
+      field.dispatchEvent(new Event('input'));
+    };
     const fold=s=>s.toLocaleLowerCase('az').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replaceAll('ı','i').replaceAll('ə','e');
     document.querySelector('#term').oninput=e=>{
       const q=fold(e.target.value.trim());
