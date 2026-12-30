@@ -14,6 +14,7 @@ export interface GuideSection {
   introduction: string;
   topics: GuideTopic[];
   card?: { image: string; color: string };
+  other?: true; // General reading areas, not personal expertise.
   resources?: { title: string; href: string }[];
 }
 export const GUIDE_ROOT = '/baktigim-biyopsiler/';
@@ -144,6 +145,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   },
   {
     id: 'santral-sinir-sistemi', title: 'Santral sinir sistemi patolojisi', subtitle: 'Beyin, omurilik ve ilişkili doku örnekleri',
+    card: { image: '/img/santral-sinir-sistemi.avif', color: '#5D6D7E' },
     introduction: 'Beyin, omurilik ve ilişkili dokulardan alınan örneklerin patolojik incelemesini kapsar. Tümörlerin değerlendirilmesinde mikroskopik özelliklere ek olarak, uygun durumlarda moleküler bulgular da önem taşır.',
     topics: [
       topic('gliom', 'Gliomlar ve glionöronal tümörler', 'Gliomlarda histolojik ve moleküler tanı ile glionöronal tümörler.', '\\b(gliom\\w*|glioblastom\\w*|astrositom\\w*|oligodendro\\w*|glionoronal\\w*|dgon[c]?)\\b', [1315,1260,868,789,409]),
@@ -151,6 +153,69 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       topic('diger-sss', 'Diğer santral sinir sistemi tümörleri', 'Ependimom, medulloblastom ve diğer SSS tümörlerine ilişkin okumalar.', '\\b(ependimom\\w*|medulloblastom\\w*|santral sinir sistemi\\w*|intrakraniyal\\w*)\\b', [1280,1337,630,505]),
     ],
   },
+  {
+    id: 'meme', title: 'Meme patolojisi', subtitle: 'Meme biyopsileri, tümörler ve biyobelirteçler', other: true,
+    introduction: 'Meme örnekleri tümör dışı değişiklikler, iyi huylu lezyonlar ve karsinomlar açısından değerlendirilir. Biyopsi ve ameliyat örneklerindeki morfoloji, yardımcı boyamalar ve klinik bulgularla birlikte yorumlanır.',
+    topics: [
+      topic('benign-ve-fibroepitelyal', 'İyi huylu ve fibroepitelyal lezyonlar', 'Fibroadenom, fillodes tümör, hamartom ve diğer fibroepitelyal lezyonlar.', String.raw`\b(fibroadenom\w*|fillodes\w*|phyllodes\w*|meme hamartom\w*|meme myofibroblastom\w*)\b`, [373,422,568,587,402]),
+      topic('karsinomlar', 'Meme karsinomları ve histolojik tipler', 'İnvaziv ve in situ karsinomlar, histolojik tipler ve ayırıcı tanı.', String.raw`\b(meme\w*)\b.*\b(karsinom\w*|kanser\w*|invazi\w*|neoplaz\w*)\b|\b(karsinom\w*|kanser\w*)\b.*\bmeme\w*\b|\b(duktal karsinom|lobuler karsinom)\b`, [1416,1330,1107,510,489,1020], String.raw`\bmeme disi\b`),
+      topic('raporlama-ve-belirtecler', 'Raporlama, biyobelirteçler ve tedavi yanıtı', 'Meme biyopsisi, hormon reseptörleri, HER2, Ki-67 ve tedavi sonrası değerlendirme.', String.raw`\b(meme\w*|yokohama)\b`, [1293,1271,1255,1213,591,481,473,429,413,408,1231], String.raw`\bmeme disi\b`),
+    ],
+  },
+  {
+    id: 'jinekopatoloji', title: 'Jinekopatoloji', subtitle: 'Uterus, serviks, over, tüpler, vulva ve vajina', other: true,
+    introduction: 'Kadın genital sistemine ait biyopsi ve ameliyat örneklerinin patolojik değerlendirmesini kapsar. Tümör dışı hastalıklar ve neoplaziler, doku yapısı ve gerektiğinde moleküler özellikleriyle incelenir.',
+    topics: [
+      topic('endometrium-uterus', 'Endometrium ve uterus', 'Endometrial hiperplazi, endometrial karsinom, leiomyom ve uterin mezenkimal tümörler.', String.raw`\b(endometrium\w*|endometriyal\w*|endometrial\w*|uterin\w*|uterus\w*|rahim\w*|leiomyom\w*)\b`, [1401,401,1354,1350,1237,1217,1202,1172,931,922], String.raw`\b(dermal|kutan\w*|mide\w*|ozofag\w*|over\w*|ovary\w*)\b`),
+      topic('serviks-vulva-vajina', 'Serviks, vulva ve vajina', 'HPV ile ilişkili ve HPV bağımsız lezyonlar, skuamöz ve glandüler tümörler.', String.raw`\b(serviks\w*|servikal\w*|vulva\w*|vulvar\w*|vajina\w*|vajinal\w*)\b`, [1321,1277,1238,1110], String.raw`\b(tunika vajinalis|paratestikuler\w*|servikal lenf nodu|servikal omur\w*)\b`),
+      topic('over-tuba', 'Over ve tuba uterina', 'Seröz, müsinöz ve germ hücreli tümörler, borderline lezyonlar ve diğer over tümörleri.', String.raw`\b(over(?:in|de|den|e|i|ler|lerde|leri|inin)?|ovary\w*|ovarian\w*|tubo ovary\w*|salpingo\w*|tuba uterina)\b`, [1361,1264,1275,1119,1011]),
+      topic('trofoblastik', 'Gestasyonel trofoblastik hastalıklar', 'Mol hidatiform, gestasyonel trofoblastik neoplaziler ve plasental lezyonlar.', String.raw`\b(trofoblast\w*|gestasyonel\w*|koryokarsinom\w*|mol hidatiform\w*|plasenta\w*)\b`, [1192,613], String.raw`\b(testis\w*|paratestikuler\w*)\b`),
+    ],
+  },
+  {
+    id: 'gastrointestinal', title: 'Gastrointestinal sistem patolojisi', subtitle: 'Özofagus, mide, bağırsak ve appendiks', other: true,
+    introduction: 'Sindirim kanalının mukozal biyopsileri ve rezeksiyonları, enflamatuvar hastalıklar, polipler ve tümörler açısından incelenir. Örnekleme, lezyonun derinliği ve yardımcı incelemeler farklı klinik sorulara yanıt verir.',
+    topics: [
+      topic('ozofagus-mide', 'Özofagus ve mide', 'Barrett özofagusu, gastrit, displaziler ve mide tümörleri.', String.raw`\b(ozofag\w*|barrett\w*|mide\w*|gastrit\w*|gastrik\w*|gastroblastom\w*|gastric\w*)\b`, [935,1037,725,690,1015], String.raw`\b(gist|gastrointestinal stromal\w*)\b`),
+      topic('kolon-rektum', 'Kolon ve rektum', 'Adenomlar, serrated lezyonlar, kolorektal karsinomlar ve patolojik evreleme.', String.raw`\b(kolon\w*|kolorektal\w*|rektum\w*|rektal\w*|kolit\w*|serrated\w*)\b`, [1387,1367,1366,1338,1327,1236,1235,1224,1191,1108,1017,997,991,808,620,488,420], String.raw`\b(gist|gastrointestinal stromal\w*)\b`),
+      topic('ince-bagirsak-appendiks', 'İnce bağırsak ve appendiks', 'İnce bağırsak hastalıkları, appendiks lezyonları ve neoplazileri.', String.raw`\b(ince bagirsak\w*|duodenum\w*|duodenal\w*|jejun\w*|ileum\w*|ileal\w*|appendiks\w*|apendiks\w*|appendiceal\w*|apandisit\w*)\b`, [1403,1206,559], String.raw`\b(gist|gastrointestinal stromal\w*)\b`),
+      topic('gist', 'Gastrointestinal stromal tümörler', 'Morfoloji, immünohistokimya ve moleküler özellikleriyle GIST.', String.raw`\b(gist|gastrointestinal stromal\w*)\b`, [627,566]),
+    ],
+  },
+  {
+    id: 'torasik', title: 'Toraks patolojisi', subtitle: 'Akciğer, plevra ve mediasten', other: true,
+    introduction: 'Akciğer, plevra ve mediasten örnekleri, tümör dışı hastalıklar ve neoplaziler açısından değerlendirilir. Doku örneğinin niteliği, histolojik özellikler ve moleküler belirteçler tanıyı destekleyebilir.',
+    topics: [
+      topic('akciger', 'Akciğer tümörleri ve tümör dışı hastalıklar', 'Akciğer biyopsisi, adenokarsinom, skuamöz hücreli ve nöroendokrin tümörler ile inflamatuvar hastalıklar.', String.raw`\b(akciger\w*|pulmoner\w*|pulmonary\w*|pnomoni\w*|amfizem\w*|emfizem\w*)\b`, [1377,1357,1276,1265,1249,1247,1197,1111,1058,1054,1035,618,614,524,509,1199,1232]),
+      topic('plevra-mediasten', 'Plevra, mediasten ve timus', 'Plevral lezyonlar, mezotelyoma ve mediastinal tümörler.', String.raw`\b(plevra\w*|pleural\w*|mezotelyom\w*|mesotheliom\w*|mediasten\w*|mediastin\w*|timus\w*|timom\w*|thymom\w*)\b`, [575,858], String.raw`\b(tunika vajinalis|paratestikuler\w*|periton\w*|peritoneal\w*)\b`),
+    ],
+  },
+  {
+    id: 'dermatopatoloji', title: 'Dermatopatoloji', subtitle: 'Deri ve deri eklerinin hastalıkları', other: true,
+    introduction: 'Deri biyopsileri enflamatuvar hastalıklar, melanositik lezyonlar ve epitel ya da deri eki kökenli tümörler için incelenir. Lezyonun klinik görünümü, yerleşimi ve histolojik yapısı birlikte önem taşır.',
+    topics: [
+      topic('melanositik', 'Melanositik lezyonlar', 'Nevüs, Spitz tümörü, melanom ve melanositik ayırıcı tanı.', String.raw`\b(melanosit\w*|melanom\w*|spitz\w*|nevus\w*|nevu[sç]\w*)\b`, [1376,527,13,1200,925], String.raw`\b(meningeal\w*|sinir kilifi|mukoza\w*|mukozal\w*)\b`),
+      topic('epitelyal-adneksiyal', 'Epitelyal ve adneksiyal tümörler', 'Bazal hücreli ve skuamöz hücreli karsinom, deri eki tümörleri.', String.raw`\b(kutanoz\w*|adneksiyal\w*|deri(?:nin|si|sinde|sinden|de|den)?|bazal hucreli karsinom)\b`, [1364,1375,1349,1187,502,471], String.raw`\b(prostat\w*|over\w*|uter\w*|tunika vajinalis)\b`),
+      topic('inflamatuvar', 'Enflamatuvar ve diğer deri lezyonları', 'Dermatit, vasküler, lenfoid ve histiyositik lezyonlar ile deri biyopsisinde ayırıcı tanı.', String.raw`\b(dermatit\w*|dermatopatoloji\w*|psoria\w*|dermal\w*|lenfomatoid papulozis)\b`, [1331,423,561,676]),
+    ],
+  },
+  {
+    id: 'hematopatoloji', title: 'Hematopatoloji', subtitle: 'Lenfoid ve hematopoetik dokularla ilgili seçilmiş yazılar', other: true,
+    introduction: 'Lenfoid ve hematopoetik dokuların patolojik değerlendirmesinde hücre morfolojisi, immünfenotip ve uygun moleküler bulgular birlikte yorumlanır. Bu bölüm blogdaki seçilmiş güncel konuları içerir.',
+    topics: [
+      topic('lenfoid', 'Lenfoid lezyonlar ve lenfomalar', 'Lenf nodu, lenfoid doku ve lenfoma ayırıcı tanısı.', String.raw`\b(lenfom\w*|lymphom\w*|burkitt\w*|lenfoid malign\w*|hodgkin\w*)\b`, [1290,1171,1109,998,561,508]),
+      topic('kemik-iligi', 'Kemik iliği ve miyeloid neoplaziler', 'Kemik iliği biyopsisi, lösemiler ve miyeloid hastalıklarda patolojik değerlendirme.', String.raw`\b(kemik iligi\w*|losemi\w*|myeloid\w*|miyeloid\w*|aml|cmml|myelodisplastik\w*)\b`, [1274,660]),
+    ],
+  },
+  {
+    id: 'kardiyovaskuler', title: 'Kardiyovasküler patoloji', subtitle: 'Kalp ve damar hastalıkları', other: true,
+    introduction: 'Kalp ve damar dokularında enflamasyon, iskemik hasar ve yapısal değişiklikler değerlendirilebilir. Histolojik bulgular klinik ve görüntüleme bilgileriyle birlikte ele alınır.',
+    topics: [
+      topic('kalp', 'Kalp hastalıkları', 'Miyokard, kapaklar ve kalp biyopsilerinin patolojik değerlendirmesi.', String.raw`\b(kalp\w*|kardiyomiyopati\w*|miyokard\w*|endokard\w*|perikard\w*|cardiac\w*)\b`, [812]),
+      topic('damar', 'Damar hastalıkları', 'Vaskülitler, ateroskleroz ve diğer damar hastalıkları.', String.raw`\b(vaskulit\w*|arterit\w*|ateroskleroz\w*|aortit\w*|temporal arter\w*)\b`, [1359]),
+    ],
+  },
+
 ];
 export function guideUrl(id: string): string {
   return GUIDE_ROOT + id + '/';

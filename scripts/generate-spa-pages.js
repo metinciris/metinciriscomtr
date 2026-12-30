@@ -335,7 +335,12 @@ function renderStaticGuideIndex(guideData) {
     <p>Her bölüm genel bilgi ve ilgili blog yazılarıyla zamanla genişleyen bir patoloji okuma rehberidir.</p>
     <p>${escapeHtml(guideData.GUIDE_NOTICE)}</p>
     <h2>Uzmanlık alanları ve inceleme yöntemleri</h2>
-    <ul>${guideData.GUIDE_SECTIONS.map(section => `<li><a href="${escapeHtml(guideData.guideUrl(section.id))}">${escapeHtml(section.title)}</a> — ${escapeHtml(section.subtitle)}</li>`).join('')}</ul>
+    <ul>${guideData.GUIDE_SECTIONS.filter(section => !section.other).map(section => `<li><a href="${escapeHtml(guideData.guideUrl(section.id))}">${escapeHtml(section.title)}</a> — ${escapeHtml(section.subtitle)}</li>`).join('')}</ul>
+    <section id="diger-patoloji-alanlari">
+      <h2>Diğer Patoloji Alanları</h2>
+      <p>Uzmanlık ve ilgi alanlarından ayrı, blogda yer alan diğer patoloji konularına yönelik okuma bölümleri.</p>
+      <ul>${guideData.GUIDE_SECTIONS.filter(section => section.other).map(section => `<li><a href="${escapeHtml(guideData.guideUrl(section.id))}">${escapeHtml(section.title)}</a> — ${escapeHtml(section.subtitle)}</li>`).join('')}</ul>
+    </section>
     <nav aria-label="İlgili sayfalar"><a href="/">Ana Sayfa</a><a href="/biyopsi-sonucu/">Biyopsi Sonucu</a><a href="/blog/">Blog</a></nav>
   </main>`;
 }
@@ -346,6 +351,7 @@ function renderStaticGuide(section, groups, guideData) {
   return `<main class="initial-static-content" id="pathology-guide-section">
     <nav aria-label="İçerik yolu"><a href="${guideData.GUIDE_ROOT}">Baktığım Biyopsiler</a></nav>
     <h1>${escapeHtml(section.title)}</h1>
+    ${section.other ? '<p>Diğer Patoloji Alanları · Okuma rehberi</p>' : ''}
     <p>${escapeHtml(section.subtitle)} · ${section.topics.length} konu · ${count} bağlantılı blog yazısı</p>
     <h2>Genel bilgi</h2><p>${escapeHtml(section.introduction)}</p>
     <p>${escapeHtml(guideData.GUIDE_NOTICE)}</p>

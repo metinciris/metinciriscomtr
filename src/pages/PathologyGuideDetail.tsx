@@ -36,7 +36,7 @@ export function PathologyGuideDetail({ section }: { section: GuideSection }) {
       <header className="relative overflow-hidden rounded-3xl bg-[#11528f] text-white p-6 sm:p-10 mb-7">
         {section.card && <img src={section.card.image} alt="" className="absolute inset-y-0 right-0 w-full sm:w-2/5 h-full object-cover opacity-25" />}
         <div className="relative max-w-3xl">
-          <p className="inline-flex items-center gap-2 bg-white/15 rounded-full px-3 py-1 text-sm mb-4"><BookOpen size={16} /> Patoloji okuma rehberi</p>
+          <p className="inline-flex items-center gap-2 bg-white/15 rounded-full px-3 py-1 text-sm mb-4"><BookOpen size={16} /> {section.other ? 'Diğer Patoloji Alanları · Okuma rehberi' : 'Patoloji okuma rehberi'}</p>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3">{section.title}</h1>
           <p className="text-white/90 m-0">{section.subtitle}</p>
           {count !== undefined && <p className="text-sm text-white/85 mt-3 m-0">{section.topics.length} konu · {count} bağlantılı blog yazısı</p>}

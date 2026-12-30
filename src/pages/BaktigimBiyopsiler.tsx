@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageContainer } from '../components/PageContainer';
-import { GraduationCap, Award, BookOpen, Microscope, Users, Target, Stethoscope, Brain, Heart } from 'lucide-react';
+import { GraduationCap, Award, BookOpen, Microscope, Users, Target, Stethoscope, Brain, Heart, ArrowRight } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { GUIDE_SECTIONS, findGuideSection, guideUrl } from '../data/pathologyGuide';
 import { PathologyGuideDetail } from './PathologyGuideDetail';
@@ -97,8 +97,26 @@ export function BaktigimBiyopsiler() {
             </a>
           ))}
         </div>
-        <a href={guideUrl('santral-sinir-sistemi')} className="block mt-6 rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#11528f] hover:bg-blue-50">Santral sinir sistemi patolojisi →</a>
+
       </div>
+
+      <section className="mb-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8" id="diger-patoloji-alanlari">
+        <h2 className="text-2xl text-[#11528f] mb-2">Diğer Patoloji Alanları</h2>
+        <p className="text-muted-foreground mb-5">Uzmanlık ve ilgi alanlarımdan ayrı olarak, blogda yer alan diğer patoloji konularına yönelik okuma bölümleri.</p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
+          {GUIDE_SECTIONS.filter(section => section.other).map(section => (
+            <li key={section.id}>
+              <a href={guideUrl(section.id)} className="group flex items-center gap-3 h-full rounded-xl border border-slate-200 px-4 py-3 hover:bg-blue-50 hover:border-blue-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#11528f]">
+                <span className="flex-1 min-w-0">
+                  <span className="block font-semibold text-[#11528f] group-hover:underline">{section.title}</span>
+                  <span className="block text-sm text-slate-600 mt-1">{section.subtitle}</span>
+                </span>
+                <ArrowRight size={18} className="shrink-0 text-[#11528f]" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Laboratuvar Görseli */}
       <div className="mb-8">
