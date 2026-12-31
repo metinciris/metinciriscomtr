@@ -740,7 +740,7 @@ function renderStaticArticle(post, olderPost, newerPost, pitfallsById, guideLink
 
 function renderGuideBacklinks(links) {
   if (!links?.length) return '';
-  return `<aside id="pathology-guide-backlinks" class="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-labelledby="guide-backlinks-heading">
+  return `<aside id="pathology-guide-backlinks" class="scroll-mt-24 mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-labelledby="guide-backlinks-heading">
     <h2 id="guide-backlinks-heading" class="text-lg font-bold text-[#11528f] mb-2">Patoloji Okuma Rehberi</h2>
     <p class="text-sm text-slate-600 mb-3">Bu yazının yer aldığı konular ve bağlantılı diğer yazılar.</p>
     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none m-0 p-0">

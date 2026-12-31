@@ -24,6 +24,19 @@ export function PathologyGuideDetail({ section }: { section: GuideSection }) {
     return () => controller.abort();
   }, [section.id]);
 
+  // A direct topic link may initially scroll before the fetched articles
+  // expand the preceding sections. Correct the anchor once the final list
+  // is rendered, while preserving ordinary scrolling for unanchored visits.
+  useEffect(() => {
+    if (!groups && !failed) return;
+    const topicId = window.location.hash.slice(1);
+    if (!section.topics.some(topic => topic.id === topicId)) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(topicId)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [groups, failed, section.topics]);
+
   const count = groups?.reduce((sum, group) => sum + group.articles.length, 0);
 
   return (
