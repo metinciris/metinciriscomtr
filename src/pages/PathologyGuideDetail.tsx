@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, Bookmark, FileText, Info, ListTree } from 'lucide-react';
 import { PageContainer } from '../components/PageContainer';
 import { GUIDE_ROOT, GUIDE_NOTICE, GUIDE_REFERENCES, GUIDE_SECTIONS, guideUrl, type GuideSection } from '../data/pathologyGuide';
+import { relatedGuideTopics } from '../utils/pathologyGuideRelated.js';
 
 interface ArticleLink { number: number; title: string; path: string; primaryRank?: number }
 interface TopicLinks { id: string; articles: ArticleLink[] }
@@ -90,6 +91,7 @@ export function PathologyGuideDetail({ section }: { section: GuideSection }) {
           const articles = groups?.find(group => group.id === topic.id)?.articles ?? [];
           const primary = articles.filter(article => article.primaryRank != null);
           const other = articles.filter(article => article.primaryRank == null);
+          const related = relatedGuideTopics(GUIDE_SECTIONS, section.id, topic.id, guideUrl);
           return (
             <section key={topic.id} id={topic.id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm" aria-labelledby={`${topic.id}-heading`}>
               <div className="border-t-4 border-b border-b-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 sm:p-6" style={{ borderTopColor: section.card?.color ?? '#11528f' }}>
@@ -118,6 +120,24 @@ export function PathologyGuideDetail({ section }: { section: GuideSection }) {
                   )}
                 </div>
               ) : groups && <div className="flex items-start gap-3 p-5 sm:p-6 text-slate-500"><BookOpen size={20} className="shrink-0 mt-0.5 text-slate-400" aria-hidden="true" /><p className="text-sm m-0">Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p></div>}
+              {related.length > 0 && (
+                <nav aria-labelledby={`${topic.id}-related-heading`} data-guide-related="true" className="border-t border-blue-100 bg-blue-50/50 px-4 py-4 sm:px-5">
+                  <h4 id={`${topic.id}-related-heading`} className="flex items-center gap-2 text-sm font-bold text-[#11528f] mb-3"><ListTree size={16} aria-hidden="true" /> İlgili konular</h4>
+                  <ul className="grid list-none grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 p-0 m-0">
+                    {related.map(link => (
+                      <li key={link.href}>
+                        <a href={link.href} className="group flex h-full items-center gap-2 rounded-lg border border-blue-100 bg-white px-3 py-2.5 text-[#11528f] hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#11528f]">
+                          <span className="flex-1 min-w-0">
+                            <span className="block text-[11px] text-slate-500 leading-snug mb-0.5">{link.sectionTitle}</span>
+                            <span className="block break-words text-sm font-semibold leading-snug group-hover:underline">{link.topicTitle}</span>
+                          </span>
+                          <ArrowRight size={15} className="shrink-0" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </section>
           );
         })}

@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { pairs as languagePairs, generateAz } from './generate-az.mjs';
 import { buildGuideIndex } from '../src/utils/pathologyGuideLinks.js';
+import { relatedGuideTopics } from '../src/utils/pathologyGuideRelated.js';
 import { buildBlogSearch } from './build-blog-search.js';
 import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
 import { PITFALL_BLOG_TOPICS, pitfallUrl, relatedPitfallIdsForPost, relatedPostsForPitfall } from '../src/utils/pitfallBlogLinks.js';
@@ -362,11 +363,13 @@ function renderStaticGuide(section, groups, guideData) {
       const articles = groups.find(group => group.id === topic.id)?.articles || [];
       const primary = articles.filter(article => article.primaryRank != null);
       const other = articles.filter(article => article.primaryRank == null);
+      const related = relatedGuideTopics(guideData.GUIDE_SECTIONS, section.id, topic.id, guideData.guideUrl);
       const articleLinks = items => items.map(article => `<li><a href="${escapeHtml(article.path)}">${escapeHtml(article.title)}</a></li>`).join('');
       return `<section id="${escapeHtml(topic.id)}"><h3>${escapeHtml(topic.title)}</h3><p>${escapeHtml(topic.description)}</p>
       ${primary.length ? `<h4>Temel okuma</h4><ol data-guide-reading="primary">${articleLinks(primary)}</ol>` : ''}
       ${other.length ? `<h4>${primary.length ? 'Diğer ilgili yazılar' : 'İlgili blog yazıları'}</h4><ul data-guide-reading="other">${articleLinks(other)}</ul>` : ''}
-      ${articles.length ? '' : '<p>Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p>'}</section>`;
+      ${articles.length ? '' : '<p>Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p>'}
+      ${related.length ? `<nav data-guide-related="true" aria-label="İlgili konular"><h4>İlgili konular</h4><ul>${related.map(link => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.topicTitle)}</a> — ${escapeHtml(link.sectionTitle)}</li>`).join('')}</ul></nav>` : ''}</section>`;
     }).join('')}
     ${section.resources ? '<h2>İlgili site kaynakları</h2>' + links(section.resources) : ''}
     <h2>Genel başvuru kaynakları</h2>${links(guideData.GUIDE_REFERENCES)}
