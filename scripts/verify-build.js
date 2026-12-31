@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PITFALL_BLOG_TOPICS, pitfallUrl } from '../src/utils/pitfallBlogLinks.js';
 import { GUIDE_PRIMARY_READINGS } from '../src/data/pathologyGuidePins.js';
+import { GUIDE_RELATED_TOPICS } from '../src/utils/pathologyGuideRelated.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -222,6 +223,30 @@ check('Rehber temel okumaları sabit sırada, diğer yazılar altta ve tekrar yo
       JSON.stringify(paths(ordered)) === JSON.stringify(primary.map(a => a.path)) &&
       JSON.stringify(paths(additional)) === JSON.stringify(other.map(a => a.path)) &&
       (!ordered || !additional || ordered.index < additional.index);
+  });
+}));
+
+// A cross-topic link must point directly to an existing, pre-rendered topic
+// anchor. Verify the complete authored order and absence of duplicate targets.
+check('İlgili rehber konuları doğru ve mevcut konu başlıklarına bağlanıyor', guideFolders.every(entry => {
+  const html = readSafe(join(guideDir, entry.name, 'index.html'));
+  const manifest = readSafe(join(guideDir, entry.name, 'articles.json'));
+  if (!html || !manifest) return false;
+  return JSON.parse(manifest).groups.every(group => {
+    const source = `${entry.name}/${group.id}`;
+    const expected = GUIDE_RELATED_TOPICS[source] || [];
+    const topicHtml = html.split(`<section id="${group.id}">`)[1]?.split('</section>')[0] || '';
+    const nav = topicHtml.match(/<nav data-guide-related="true"[^>]*>([\s\S]*?)<\/nav>/);
+    const actual = Array.from((nav?.[1] || '').matchAll(/href="([^"]+)"/g), m => m[1]);
+    return !!nav === !!expected.length && new Set(expected).size === expected.length &&
+      !expected.includes(source) && expected.every(key => {
+        const [s, t] = key.split('/');
+        const target = readSafe(join(guideDir, s, 'index.html'));
+        return target?.includes(`<section id="${t}">`);
+      }) && JSON.stringify(actual) === JSON.stringify(expected.map(key => {
+        const [s, t] = key.split('/');
+        return `/baktigim-biyopsiler/${s}/#${t}`;
+      }));
   });
 }));
 
