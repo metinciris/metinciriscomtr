@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T09:34:00.301108+00:00",
+  "generated_at": "2026-12-31T09:36:55.292003+00:00",
   "entries": {
     "fc049308ba1eb32e441e8f1c": {
       "title": "Meme Mukozal Kistadenokarsinomu: PI3K-AKT Yolu Değişiklikleri ile Tükürük Bezi Mukozal Adenokarsinomuna Morfolojik ve Moleküler Benzerlik.",
@@ -794,14 +794,14 @@
       "file": "8af2ccce5647d81f561881e2.mp3",
       "generated_at": "2026-12-04T03:20:47.603021+00:00"
     },
-    "47247ce81ba96a80abebb1eb": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye düzeltme.",
+    "bc7ece553cbaf3dab8a8471e": {
+      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
       "journal": "Pathology - Research and Practice",
       "pmid": "43045627",
-      "fingerprint": "91ad4ff10678581c01a1180fe78643dccbf7acb2e235b427f0a939507bfaf182",
+      "fingerprint": "c6a944432bac307f591f8d000c800075c2ac8a415a56c76fb0ed2aeff83d7b23",
       "engine": "ema-lightning",
-      "file": "47247ce81ba96a80abebb1eb.mp3",
-      "generated_at": "2026-12-30T09:34:00.301108+00:00"
+      "file": "bc7ece553cbaf3dab8a8471e.mp3",
+      "generated_at": "2026-12-31T09:36:55.292003+00:00"
     },
     "764cce4da1fd69fa4e5d35f0": {
       "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
@@ -1081,14 +1081,6 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
-    },
-    "bc7ece553cbaf3dab8a8471e": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "e75aeab7f9ddf7097361b362f8aabec9beac828768da8393ad71dd425aa625ed",
-      "file": "bc7ece553cbaf3dab8a8471e.mp3",
-      "generated_at": "2026-12-28T09:30:22.694935+00:00"
     }
   }
 }
