@@ -19,7 +19,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { pairs as languagePairs, generateAz } from './generate-az.mjs';
-import { buildGuideGroups } from '../src/utils/pathologyGuideLinks.js';
+import { buildGuideIndex } from '../src/utils/pathologyGuideLinks.js';
 import { buildBlogSearch } from './build-blog-search.js';
 import { blogAliasSlugs, blogPermalinkSlug } from '../src/utils/blogPermalinks.js';
 import { PITFALL_BLOG_TOPICS, pitfallUrl, relatedPitfallIdsForPost, relatedPostsForPitfall } from '../src/utils/pitfallBlogLinks.js';
@@ -676,7 +676,7 @@ function renderStaticList(posts, currentPage, totalPages) {
 </main>`;
 }
 
-function renderStaticArticle(post, olderPost, newerPost, pitfallsById) {
+function renderStaticArticle(post, olderPost, newerPost, pitfallsById, guideLinks) {
   const visibleLabels = post.labels.filter(
     (label) => label.toLocaleLowerCase('tr-TR') !== 'blog',
   );
@@ -729,6 +729,7 @@ function renderStaticArticle(post, olderPost, newerPost, pitfallsById) {
   <article class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:p-10">
     <div class="blog-content-markdown max-w-none">${post.bodyHtml}</div>
   </article>
+  ${renderGuideBacklinks(guideLinks)}
   ${renderPitfallBlogLinks(post, pitfallsById)}
   <p class="mt-5 text-sm text-gray-500">Bu yazı bireysel yorum ve eğitim amaçlıdır; tanı veya raporlama amacıyla kullanılamaz.</p>
   <nav class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Blog yazıları arasında gezinme">${older}${newer}</nav>
@@ -736,6 +737,18 @@ function renderStaticArticle(post, olderPost, newerPost, pitfallsById) {
 </main>`;
 }
 
+
+function renderGuideBacklinks(links) {
+  if (!links?.length) return '';
+  return `<aside id="pathology-guide-backlinks" class="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-labelledby="guide-backlinks-heading">
+    <h2 id="guide-backlinks-heading" class="text-lg font-bold text-[#11528f] mb-2">Patoloji Okuma Rehberi</h2>
+    <p class="text-sm text-slate-600 mb-3">Bu yazının yer aldığı konular ve bağlantılı diğer yazılar.</p>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none m-0 p-0">
+      ${links.map(link => `<li><a href="${escapeHtml(link.href)}" class="flex items-center gap-3 h-full rounded-xl border border-blue-100 bg-white p-3 text-[#11528f]">
+        <span class="min-w-0 flex-1"><span class="block font-semibold">${escapeHtml(link.sectionTitle)}</span><span class="block text-sm text-slate-600 mt-0.5">${escapeHtml(link.topicTitle)}</span></span><span aria-hidden="true">→</span></a></li>`).join('')}
+    </ul>
+  </aside>`;
+}
 
 function renderPitfallBlogLinks(post, pitfallsById) {
   const related = relatedPitfallIdsForPost(post, 4)
@@ -1199,6 +1212,7 @@ async function main() {
     }
   }
 
+  const guideIndex = buildGuideIndex(guideData.GUIDE_SECTIONS, posts, guideData.guideUrl);
   posts.forEach((post, index) => {
     const newerPost = index > 0 ? posts[index - 1] : null;
     const olderPost = index < posts.length - 1 ? posts[index + 1] : null;
@@ -1222,7 +1236,7 @@ async function main() {
     });
     const articleHtml = injectRoot(
       metadataHtml,
-      renderStaticArticle(post, olderPost, newerPost, pitfallsById),
+      renderStaticArticle(post, olderPost, newerPost, pitfallsById, guideIndex.backlinksByNumber.get(post.number)),
     );
     writeRoute(post.path, articleHtml);
     for (const alias of blogAliasSlugs(post)) writeBlogAlias(alias, post);
@@ -1252,7 +1266,7 @@ async function main() {
   // Build the guide from currently published issues; no new API request per visitor.
   for (const section of guideData.GUIDE_SECTIONS) {
     const path = guideData.guideUrl(section.id);
-    const groups = buildGuideGroups(section, posts);
+    const groups = guideIndex.groupsBySection.get(section.id);
     const data = {
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: section.title, description: section.introduction, url: `${SITE_URL}${path}`,

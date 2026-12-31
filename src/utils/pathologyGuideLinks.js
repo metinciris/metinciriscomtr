@@ -50,3 +50,30 @@ export function buildGuideGroups(section, posts) {
   for (const group of groups) group.articles.sort((a, b) => a.title.localeCompare(b.title, 'tr'));
   return groups;
 }
+
+// One source of truth for the two directions. The static build reuses these
+// groups for the section manifests and the reverse links. The article UI can
+// compute precisely the same links from just its own article, without loading
+// every guide manifest or scanning the full blog archive.
+export function buildGuideIndex(sections, posts, guideUrl) {
+  const groupsBySection = new Map();
+  const backlinksByNumber = new Map();
+  for (const section of sections) {
+    const groups = buildGuideGroups(section, posts);
+    groupsBySection.set(section.id, groups);
+    for (const group of groups) {
+      const topic = section.topics.find(item => item.id === group.id);
+      if (!topic) continue;
+      const link = {
+        sectionTitle: section.title,
+        topicTitle: topic.title,
+        href: guideUrl(section.id) + '#' + topic.id,
+      };
+      for (const article of group.articles) {
+        if (!backlinksByNumber.has(article.number)) backlinksByNumber.set(article.number, []);
+        backlinksByNumber.get(article.number).push(link);
+      }
+    }
+  }
+  return { groupsBySection, backlinksByNumber };
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GUIDE_SECTIONS, guideUrl, findGuideSection } from '../data/pathologyGuide';
-import { buildGuideGroups } from './pathologyGuideLinks.js';
+import { buildGuideGroups, buildGuideIndex } from './pathologyGuideLinks.js';
 
 const post = (number: number, title: string, labels = ['Blog']) => ({ number, title, labels, path: '/blog/yazi-' + number + '/' });
 const guide = (id: string) => GUIDE_SECTIONS.find(item => item.id === id)!;
@@ -74,6 +74,53 @@ describe('pathology guide linking', () => {
     expect(ids('dermatopatoloji')).toEqual([910006]);
     expect(ids('hematopatoloji')).toEqual([910007]);
     expect(ids('kardiyovaskuler')).toEqual([910008]);
+  });
+  it('automatically links stand-alone immunohistochemistry marker articles', () => {
+    const titles = ['PAX8', 'PanCK (pansitokeratin)', 'AMACR (P504S)', 'CD30', 'SOX10', 'CDX2', 'SATB2', 'Sinaptofizin', 'GFAP', 'S100'];
+    const posts = titles.map((title, i) => post(920001 + i, title + ' pozitifliği ve negatifliği'));
+    const index = buildGuideIndex(GUIDE_SECTIONS, posts, guideUrl);
+    for (const item of posts) {
+      expect(index.backlinksByNumber.get(item.number)).toContainEqual(expect.objectContaining({
+        href: '/baktigim-biyopsiler/molekuler/#ihk',
+      }));
+    }
+  });
+  it('creates exact reverse links from the same published topic groups', () => {
+    const posts = [
+      post(1264, 'Tubo-ovaryan yüksek dereceli seröz karsinom'),
+      post(1196, 'Papiller tiroid karsinomu'),
+      post(910014, 'Organ adı olmayan tümör', ['Blog', 'Rehber: jinekopatoloji/over-tuba']),
+      post(910015, 'Patoloji Radarı – Over tümörleri', ['Blog', 'Patoloji Radarı']),
+      post(910016, 'Konusuz yazı'),
+      { ...post(910017, 'Over karsinomu'), path: '/not-published/' },
+    ];
+    const { groupsBySection, backlinksByNumber } = buildGuideIndex(GUIDE_SECTIONS, posts, guideUrl);
+    const expected = new Map<number, string[]>();
+    for (const section of GUIDE_SECTIONS) {
+      const groups = groupsBySection.get(section.id);
+      expect(groups).toEqual(buildGuideGroups(section, posts));
+      for (const group of groups) {
+        for (const article of group.articles) {
+          const href = guideUrl(section.id) + '#' + group.id;
+          expected.set(article.number, [...(expected.get(article.number) || []), href]);
+        }
+      }
+    }
+    for (const item of posts) {
+      const links = backlinksByNumber.get(item.number) || [];
+      expect(links.map(link => link.href)).toEqual(expected.get(item.number) || []);
+      // React evaluates only the open article, not every other blog entry.
+      expect(buildGuideIndex(GUIDE_SECTIONS, [item], guideUrl).backlinksByNumber.get(item.number) || []).toEqual(links);
+    }
+    expect(backlinksByNumber.get(1264)).toContainEqual(expect.objectContaining({
+      href: '/baktigim-biyopsiler/jinekopatoloji/#over-tuba',
+      sectionTitle: 'Jinekopatoloji',
+      topicTitle: 'Over ve tuba uterina',
+    }));
+    expect(backlinksByNumber.get(910014)).toHaveLength(1);
+    expect(backlinksByNumber.has(910015)).toBe(false);
+    expect(backlinksByNumber.has(910016)).toBe(false);
+    expect(backlinksByNumber.has(910017)).toBe(false);
   });
   it('respects explicit future editorial labels and only assigns a post once within a section', () => {
     const groups = buildGuideGroups(guide('bas-boyun'), [

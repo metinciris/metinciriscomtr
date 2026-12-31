@@ -102,7 +102,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     card: { image: '/img/molekuler-tetkik.avif', color: '#9B59B6' },
     introduction: 'Moleküler yöntemler ve immünohistokimya, doku ve hücrelerin özellikleri hakkında ek bilgi sağlayabilir. Her test farklı bir soruyu yanıtlar. Bulgular mikroskopi, klinik bilgiler ve testin sınırlılıklarıyla birlikte değerlendirilir.',
     topics: [
-      topic('ihk', 'İmmünohistokimya ve biyobelirteçler', 'Protein boyamaları, boyanma paternleri, tanısal ve prediktif belirteçler.', '\\b(immunohistokimya\\w*|immunhistokimya\\w*|ihk|biyobelirtec\\w*|her2|pd l1|ki 67|muc4)\\b', [1255,994,952,600,878,1196]),
+      topic('ihk', 'İmmünohistokimya ve biyobelirteçler', 'Protein boyamaları, boyanma paternleri, tanısal ve prediktif belirteçler.', '\\b(immunohistokimya\\w*|immunhistokimya\\w*|ihk|biyobelirtec\\w*|her2|pd l1|ki 67|muc4)\\b|^(?:pax\\s*8|pan\\s*ck|pansitokeratin|amacr|cd\\s*30|sox\\s*10|cdx\\s*2|satb\\s*2|sinaptofizin|synaptophysin|gfap|s\\s*100)\\b', [1255,994,952,600,878,1196]),
       topic('molekuler-yontemler', 'FISH, ISH ve moleküler tanı', 'Gen yeniden düzenlenmeleri, amplifikasyonlar ve hedefli moleküler incelemeler.', '\\b(fish|ish|molekuler tani\\w*|genetik test\\w*|molekuler test\\w*|metilasyon\\w*|fuzyon\\w*)\\b', [1254,1090,1242,1218]),
     ],
     resources: [{ title: 'NGS paneli ve kapsamı', href: '/ngs/' }],
