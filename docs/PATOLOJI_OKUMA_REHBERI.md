@@ -12,3 +12,5 @@
 - Yeni konu ve tümör yazısı eklendiğinde `npm run test`, `npm run build`, `npm run verify:build` kontrol edilir. Mevcut blog arşivi ve Issue yayın davranışı değiştirilmez.
 
 - Her blog yazısının altında yalnız gerçekten o yazıyı içeren rehber bölüm ve konu bağlantıları otomatik olarak **Patoloji Okuma Rehberi** başlığı altında gösterilir. Statik HTML ve React görünümü aynı eşleştirme işlevini kullanır; konuya eşleşmeyen ve Patoloji Radarı yazılarında boş alan gösterilmez. PAX8, PanCK, AMACR, CD30, SOX10, CDX2, SATB2, sinaptofizin, GFAP ve S100 başlıklı bağımsız yazılar İHK konusuna otomatik bağlanır. Blog adresleri ve Issues metinleri değişmez.
+
+- **Temel okuma** sırası `src/data/pathologyGuidePins.js` içindeki bölüm/konu → sıralı issue numaraları ile belirlenir. Bu sıralama editoryaldir, trafik veya tarihe dayanmaz. Yeni blog yazıları sabit sırayı değiştirmez; diğer ilgili yazılar alfabetik olarak otomatik eklenir. Kapalı/yayımlanmayan veya Radar yazıları sabitlenmiş olsa dahi gösterilmez. Yeterli genel yazısı olmayan konulara zorunlu temel okuma eklenmez. Satırların sırası değiştirilerek okuma sırası güncellenebilir; yazı adresleri değişmez.
