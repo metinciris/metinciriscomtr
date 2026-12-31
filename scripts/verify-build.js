@@ -200,6 +200,31 @@ check('Rehber yazı bağlantıları yalnız yayımlanan yazılara gidiyor ve tek
       existsSync(join(dist, article.path, 'index.html')));
 }));
 
+// Read the actual forward manifests and compare their exact inverse with the
+// article HTML panel. A missing, stale or incorrectly matched link fails CI.
+const expectedGuideBacklinks = new Map();
+for (const entry of guideFolders) {
+  const manifest = readSafe(join(guideDir, entry.name, 'articles.json'));
+  if (!manifest) continue;
+  for (const group of JSON.parse(manifest).groups) {
+    for (const article of group.articles) {
+      const href = `/baktigim-biyopsiler/${entry.name}/#${group.id}`;
+      if (!expectedGuideBacklinks.has(article.number)) expectedGuideBacklinks.set(article.number, new Set());
+      expectedGuideBacklinks.get(article.number).add(href);
+    }
+  }
+}
+check('Blog yazıları yalnız kendilerini içeren rehber konularına karşılıklı bağlanıyor', publishedPosts.every(post => {
+  const html = readSafe(join(dist, post.path, 'index.html')) || '';
+  const area = html.match(/<aside id="pathology-guide-backlinks"[^>]*>([\s\S]*?)<\/aside>/);
+  const expected = expectedGuideBacklinks.get(post.number) || new Set();
+  if (!expected.size) return !area;
+  if (!area) return false;
+  const actual = Array.from(area[1].matchAll(/href="([^"]+)"/g), match => match[1]);
+  return actual.length === expected.size && new Set(actual).size === expected.size &&
+    actual.every(href => expected.has(href));
+}));
+
 // Check for BlogPosting JSON-LD in at least one blog post page
 const blogIndexHtml = readSafe(join(dist, 'blog', 'index.html'));
 if (blogIndexHtml) {

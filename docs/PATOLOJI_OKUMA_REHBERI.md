@@ -10,3 +10,5 @@
 - Bir blog başlığı değişse de seçilmiş issue numarasıyla bağlantı korunur; adres yazının güncel yayımlanan kalıcı adresinden alınır. Kapanan veya yayımlanmayan issue için bağlantı gösterilmez.
 - Her bölümde aynı yazı en fazla bir kez gösterilir. Bir yazı farklı uzmanlık alanları açısından ilgiliyse farklı bölümlerde yer alabilir. Rehberde henüz yazı bulunmayan konular açıkça belirtilir, boş URL üretilmez.
 - Yeni konu ve tümör yazısı eklendiğinde `npm run test`, `npm run build`, `npm run verify:build` kontrol edilir. Mevcut blog arşivi ve Issue yayın davranışı değiştirilmez.
+
+- Her blog yazısının altında yalnız gerçekten o yazıyı içeren rehber bölüm ve konu bağlantıları otomatik olarak **Patoloji Okuma Rehberi** başlığı altında gösterilir. Statik HTML ve React görünümü aynı eşleştirme işlevini kullanır; konuya eşleşmeyen ve Patoloji Radarı yazılarında boş alan gösterilmez. PAX8, PanCK, AMACR, CD30, SOX10, CDX2, SATB2, sinaptofizin, GFAP ve S100 başlıklı bağımsız yazılar İHK konusuna otomatik bağlanır. Blog adresleri ve Issues metinleri değişmez.

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -24,6 +25,8 @@ import './Blog.css';
 import { PITFALLS } from '../data/tani-tuzaklari';
 import { pitfallUrl, relatedPitfallIdsForPost } from '../utils/pitfallBlogLinks.js';
 import { blogPermalinkSlug, resolveBlogPost } from '../utils/blogPermalinks.js';
+import { GUIDE_SECTIONS, guideUrl } from '../data/pathologyGuide';
+import { buildGuideIndex } from '../utils/pathologyGuideLinks.js';
 
 const SITE_URL = 'https://metinciris.com.tr';
 const DEFAULT_POSTS_PER_PAGE = 9;
@@ -933,6 +936,7 @@ function BlogPostDetail({ post, posts }: { post: BlogPost; posts: BlogPost[] }) 
     [post.body],
   );
   const description = post.excerpt || makeExcerpt(post.bodyText, 155) || BLOG_DESCRIPTION;
+  const guideLinks = useMemo(() => buildGuideIndex(GUIDE_SECTIONS, [post], guideUrl).backlinksByNumber.get(post.number) || [], [post]);
   // Basliga gore editoryal eslesme; blog Issues metni degistirilmez.
   const linkedPitfalls = useMemo(() => relatedPitfallIdsForPost(post, 4)
     .map((id) => PITFALLS.find((p) => p.id === id))
@@ -1060,6 +1064,28 @@ function BlogPostDetail({ post, posts }: { post: BlogPost; posts: BlogPost[] }) 
           </ReactMarkdown>
         </div>
       </article>
+
+      {guideLinks.length > 0 && (
+        <aside id="pathology-guide-backlinks" className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-labelledby="guide-backlinks-heading">
+          <h2 id="guide-backlinks-heading" className="flex items-center gap-2 text-lg font-bold text-[#11528f] mb-2">
+            <BookOpen size={20} aria-hidden="true" /> Patoloji Okuma Rehberi
+          </h2>
+          <p className="text-sm text-slate-600 mb-3">Bu yazının yer aldığı konular ve bağlantılı diğer yazılar.</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none m-0 p-0">
+            {guideLinks.map((link: { sectionTitle: string; topicTitle: string; href: string }) => (
+              <li key={link.href}>
+                <a href={link.href} className="group flex items-center gap-3 h-full rounded-xl border border-blue-100 bg-white p-3 text-[#11528f] hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#11528f]">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold group-hover:underline">{link.sectionTitle}</span>
+                    <span className="block text-sm text-slate-600 mt-0.5">{link.topicTitle}</span>
+                  </span>
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       <aside className="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50 p-5 md:p-7"
         aria-label="Tanı tuzakları için ilgili rehberler">
