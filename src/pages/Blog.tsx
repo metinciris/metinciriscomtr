@@ -937,6 +937,15 @@ function BlogPostDetail({ post, posts }: { post: BlogPost; posts: BlogPost[] }) 
   );
   const description = post.excerpt || makeExcerpt(post.bodyText, 155) || BLOG_DESCRIPTION;
   const guideLinks = useMemo(() => buildGuideIndex(GUIDE_SECTIONS, [post], guideUrl).backlinksByNumber.get(post.number) || [], [post]);
+  // Direct links to the panel should also work after the asynchronous
+  // blog feed has loaded and the reading controls/article have rendered.
+  useEffect(() => {
+    if (!guideLinks.length || window.location.hash !== '#pathology-guide-backlinks') return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('pathology-guide-backlinks')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [post.number, guideLinks.length]);
   // Basliga gore editoryal eslesme; blog Issues metni degistirilmez.
   const linkedPitfalls = useMemo(() => relatedPitfallIdsForPost(post, 4)
     .map((id) => PITFALLS.find((p) => p.id === id))
@@ -1066,7 +1075,7 @@ function BlogPostDetail({ post, posts }: { post: BlogPost; posts: BlogPost[] }) 
       </article>
 
       {guideLinks.length > 0 && (
-        <aside id="pathology-guide-backlinks" className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-labelledby="guide-backlinks-heading">
+        <aside id="pathology-guide-backlinks" className="scroll-mt-24 mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5" aria-labelledby="guide-backlinks-heading">
           <h2 id="guide-backlinks-heading" className="flex items-center gap-2 text-lg font-bold text-[#11528f] mb-2">
             <BookOpen size={20} aria-hidden="true" /> Patoloji Okuma Rehberi
           </h2>
