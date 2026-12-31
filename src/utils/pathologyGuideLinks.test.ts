@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GUIDE_SECTIONS, guideUrl, findGuideSection } from '../data/pathologyGuide';
 import { buildGuideGroups, buildGuideIndex } from './pathologyGuideLinks.js';
+import { GUIDE_PRIMARY_READINGS } from '../data/pathologyGuidePins.js';
 
 const post = (number: number, title: string, labels = ['Blog']) => ({ number, title, labels, path: '/blog/yazi-' + number + '/' });
 const guide = (id: string) => GUIDE_SECTIONS.find(item => item.id === id)!;
@@ -22,8 +23,43 @@ describe('pathology guide linking', () => {
   it('uses current titles and canonical paths for curated issues, skips unpublished ones', () => {
     const posts = [{ ...post(1196, 'Yeni başlık'), path: '/blog/kalici-papiller-tiroid-1196/' }];
     const groups = buildGuideGroups(guide('endokrin'), posts);
-    expect(groups[0].articles).toEqual([{ number: 1196, title: 'Yeni başlık', path: posts[0].path }]);
+    expect(groups[0].articles).toEqual([{ number: 1196, title: 'Yeni başlık', path: posts[0].path, primaryRank: 1 }]);
     expect(groups.flatMap(g => g.articles)).toHaveLength(1);
+  });
+  it('keeps published primary readings in fixed issue-ID order despite title edits and new articles', () => {
+    const posts = [
+      post(439, 'A – yeni başlık'), post(17, 'Z – yeni başlık'),
+      post(900920, 'AAAA Tiroid İİAB'), post(900921, 'BBBB Tiroid İİAB'),
+    ];
+    const group = () => buildGuideGroups(guide('sitopatoloji'), posts).find(g => g.id === 'tiroid-iiab')!;
+    expect(group().articles.map(a => a.number)).toEqual([17, 439, 900920, 900921]);
+    expect(group().articles.map(a => a.primaryRank)).toEqual([1, 2, undefined, undefined]);
+    posts.unshift(post(900919, '000 Tiroid İİAB'));
+    expect(group().articles.slice(0, 2).map(a => a.number)).toEqual([17, 439]);
+    expect(buildGuideIndex(GUIDE_SECTIONS, [posts[1]], guideUrl).backlinksByNumber.get(439))
+      .toContainEqual(expect.objectContaining({ href: '/baktigim-biyopsiler/sitopatoloji/#tiroid-iiab' }));
+  });
+  it('skips unavailable, radar and invalid paths even if pinned, without duplicating a link', () => {
+    const group = buildGuideGroups(guide('sitopatoloji'), [
+      post(17, 'Patoloji Radarı – Tiroid İİAB'),
+      { ...post(439, 'Tiroid İİAB'), path: '/not-published/' },
+      post(900922, 'Tiroid İİAB'), post(900922, 'Tiroid İİAB'),
+    ]).find(g => g.id === 'tiroid-iiab')!;
+    expect(group.articles.map(a => a.number)).toEqual([900922]);
+    expect(group.articles[0]).not.toHaveProperty('primaryRank');
+  });
+  it('uses only existing topic keys and unique positive IDs in the editorial order', () => {
+    const keys = new Set(GUIDE_SECTIONS.flatMap(s => s.topics.map(t => s.id + '/' + t.id)));
+    for (const [key, ids] of Object.entries(GUIDE_PRIMARY_READINGS as Record<string, number[]>)) {
+      expect(keys.has(key)).toBe(true);
+      expect(ids.length).toBeGreaterThan(0);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(ids.every(id => Number.isInteger(id) && id > 0)).toBe(true);
+    }
+    for (const s of GUIDE_SECTIONS) {
+      const all = s.topics.flatMap(t => GUIDE_PRIMARY_READINGS[`${s.id}/${t.id}` as keyof typeof GUIDE_PRIMARY_READINGS] ?? []);
+      expect(new Set(all).size).toBe(all.length);
+    }
   });
   it('automatically links relevant new titles without selecting misleading organ names', () => {
     const posts = [post(900901, 'Papiller Tiroid Karsinomu'), post(900902, 'Paratiroid Adenomu: Tiroid Nodülü Ayırıcı Tanısı'), post(900903, 'Tiroid Benzeri Folliküler Renal Hücreli Karsinom')];

@@ -1,4 +1,5 @@
 import { foldBlogSearch } from './blogSearchTerms.js';
+import { GUIDE_PRIMARY_READINGS } from '../data/pathologyGuidePins.js';
 
 // Only published posts are accepted by the builder. Explicit issue IDs remain valid
 // when titles change. Automatic matches are conservative, title-only and never
@@ -15,11 +16,17 @@ export function buildGuideGroups(section, posts) {
   const assigned = new Set();
   const byNumber = new Map(posts.map(post => [post.number, post]));
   const groups = section.topics.map(topic => ({ id: topic.id, articles: [] }));
-  const add = (group, post) => {
+  const add = (group, post, primaryRank) => {
     if (!post?.path?.startsWith('/blog/') || assigned.has(post.number)) return;
     assigned.add(post.number);
-    group.articles.push({ number: post.number, title: post.title, path: post.path });
+    group.articles.push({ number: post.number, title: post.title, path: post.path, ...(primaryRank ? { primaryRank } : {}) });
   };
+
+  // The fixed issue-ID order is independent of the current title and timestamp.
+  section.topics.forEach((topic, i) => {
+    const pins = GUIDE_PRIMARY_READINGS[`${section.id}/${topic.id}`] || [];
+    pins.forEach((number, index) => add(groups[i], byNumber.get(number), index + 1));
+  });
 
   section.topics.forEach((topic, i) => {
     for (const number of topic.issueNumbers || []) add(groups[i], byNumber.get(number));
@@ -46,8 +53,10 @@ export function buildGuideGroups(section, posts) {
     if (index >= 0) add(groups[index], post);
   }
 
-  // Alphabetical reading within a topic rather than WHO order or issue order.
-  for (const group of groups) group.articles.sort((a, b) => a.title.localeCompare(b.title, 'tr'));
+  // Fixed editorial readings first; other articles retain the automatic
+  // alphabetical order (not WHO order or issue order).
+  for (const group of groups) group.articles.sort((a, b) =>
+    (a.primaryRank ?? Infinity) - (b.primaryRank ?? Infinity) || a.title.localeCompare(b.title, 'tr'));
   return groups;
 }
 

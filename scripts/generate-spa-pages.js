@@ -360,8 +360,13 @@ function renderStaticGuide(section, groups, guideData) {
     ${links(section.topics.map(topic => ({ title: topic.title, href: '#' + topic.id })))}
     ${section.topics.map(topic => {
       const articles = groups.find(group => group.id === topic.id)?.articles || [];
+      const primary = articles.filter(article => article.primaryRank != null);
+      const other = articles.filter(article => article.primaryRank == null);
+      const articleLinks = items => items.map(article => `<li><a href="${escapeHtml(article.path)}">${escapeHtml(article.title)}</a></li>`).join('');
       return `<section id="${escapeHtml(topic.id)}"><h3>${escapeHtml(topic.title)}</h3><p>${escapeHtml(topic.description)}</p>
-      ${articles.length ? links(articles.map(article => ({ title: article.title, href: article.path }))) : '<p>Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p>'}</section>`;
+      ${primary.length ? `<h4>Temel okuma</h4><ol data-guide-reading="primary">${articleLinks(primary)}</ol>` : ''}
+      ${other.length ? `<h4>${primary.length ? 'Diğer ilgili yazılar' : 'İlgili blog yazıları'}</h4><ul data-guide-reading="other">${articleLinks(other)}</ul>` : ''}
+      ${articles.length ? '' : '<p>Bu konuda bağlantılı blog yazısı henüz yok. Yeni yazılarla bölüm genişleyecek.</p>'}</section>`;
     }).join('')}
     ${section.resources ? '<h2>İlgili site kaynakları</h2>' + links(section.resources) : ''}
     <h2>Genel başvuru kaynakları</h2>${links(guideData.GUIDE_REFERENCES)}

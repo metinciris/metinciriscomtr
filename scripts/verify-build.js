@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PITFALL_BLOG_TOPICS, pitfallUrl } from '../src/utils/pitfallBlogLinks.js';
+import { GUIDE_PRIMARY_READINGS } from '../src/data/pathologyGuidePins.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -198,6 +199,30 @@ check('Rehber yazı bağlantıları yalnız yayımlanan yazılara gidiyor ve tek
     articles.every(article => publishedByNumber.get(article.number)?.path === article.path &&
       publishedByNumber.get(article.number)?.title === article.title && !/patoloji radar[ıi]/i.test(article.title) && html.includes(`href="${article.path}"`) &&
       existsSync(join(dist, article.path, 'index.html')));
+}));
+
+// Check actual displayed order in the pre-rendered HTML and JSON manifest.
+check('Rehber temel okumaları sabit sırada, diğer yazılar altta ve tekrar yok', guideFolders.every(entry => {
+  const html = readSafe(join(guideDir, entry.name, 'index.html'));
+  const manifest = readSafe(join(guideDir, entry.name, 'articles.json'));
+  if (!html || !manifest) return false;
+  return JSON.parse(manifest).groups.every(group => {
+    const configured = GUIDE_PRIMARY_READINGS[`${entry.name}/${group.id}`] || [];
+    const primary = group.articles.filter(a => a.primaryRank != null);
+    const other = group.articles.filter(a => a.primaryRank == null);
+    const expected = configured.filter(n => group.articles.some(a => a.number === n));
+    if (JSON.stringify(primary.map(a => a.number)) !== JSON.stringify(expected)) return false;
+    if (!primary.every(a => a.primaryRank === configured.indexOf(a.number) + 1)) return false;
+    if (!primary.every((a, i) => group.articles[i].number === a.number)) return false;
+    const topicHtml = html.split(`<section id="${group.id}">`)[1]?.split('</section>')[0] || '';
+    const ordered = topicHtml.match(/<ol data-guide-reading="primary">([\s\S]*?)<\/ol>/);
+    const additional = topicHtml.match(/<ul data-guide-reading="other">([\s\S]*?)<\/ul>/);
+    const paths = match => Array.from((match?.[1] || '').matchAll(/href="([^"]+)"/g), m => m[1]);
+    return !!ordered === !!primary.length && !!additional === !!other.length &&
+      JSON.stringify(paths(ordered)) === JSON.stringify(primary.map(a => a.path)) &&
+      JSON.stringify(paths(additional)) === JSON.stringify(other.map(a => a.path)) &&
+      (!ordered || !additional || ordered.index < additional.index);
+  });
 }));
 
 // Read the actual forward manifests and compare their exact inverse with the
