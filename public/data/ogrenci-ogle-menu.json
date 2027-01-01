@@ -1,13 +1,7 @@
 {
-  "date": "31.12.2026",
-  "items": [
-    "DOMATES ÇORBASI",
-    "PİLAV ÜSTÜ ET DÖNER",
-    "MEVSİM SALATASI",
-    "KASE AYRAN",
-    "DOMATES ÇORBASI"
-  ],
-  "kcal": "1000",
+  "date": "01.01.2027",
+  "items": [],
+  "kcal": null,
   "source": "https://w3.sdu.edu.tr/aylik-yemek-listesi?dosya=yemekler_ogle&tur=2",
-  "updatedAt": "2026-12-31T15:32:03.554Z"
+  "updatedAt": "2027-01-01T13:05:19.607Z"
 }
