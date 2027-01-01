@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T09:36:55.292003+00:00",
+  "generated_at": "2027-01-01T09:56:17.030199+00:00",
   "entries": {
     "fc049308ba1eb32e441e8f1c": {
       "title": "Meme Mukozal Kistadenokarsinomu: PI3K-AKT Yolu Değişiklikleri ile Tükürük Bezi Mukozal Adenokarsinomuna Morfolojik ve Moleküler Benzerlik.",
@@ -713,105 +713,6 @@
       "file": "df93f9603f75325ed64a3557.mp3",
       "generated_at": "2026-12-13T16:13:48.631697+00:00"
     },
-    "7320b8c9460453d1842084e0": {
-      "title": "Kolorektal kanser oluşumunda eş zamanlı KRAS ve BRAF sürücü mutasyonları: Mekansal olarak ayrılmış alt klonlara dair kanıtlar.",
-      "journal": "Human Pathology",
-      "pmid": "43154340",
-      "fingerprint": "222249b4cdacc72f3039001b316ca242417d36265858792a80b19bb39c124f13",
-      "engine": "ema-lightning",
-      "file": "7320b8c9460453d1842084e0.mp3",
-      "generated_at": "2026-12-21T09:10:37.508835+00:00"
-    },
-    "4787721b63c4c5cecab772d9": {
-      "title": "Dejenere olmuş intervertebral disklerin mikroortamındaki \"ölüm-iltihap-yaşlanma\" merkezi: Makrofaj fenotipik değişimine ve çoklu hedefli tedaviye dair yeni bilgiler.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43097802",
-      "fingerprint": "077bf9c540f667bfce27a187f07650b513ef7a1c152b1fdc0428a9d88047782b",
-      "engine": "ema-lightning",
-      "file": "4787721b63c4c5cecab772d9.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "e3166d5f95f886a6b58b7f41": {
-      "title": "Kanser patolojisinde hücre içi yapılar: Morfoloji, topoloji, mekansal bağlam ve klinik yorumlama.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43097801",
-      "fingerprint": "fd5348ef99f8c91d36024b4760a7c2d1262ed6ed5bc6ede62ca06c930074242a",
-      "engine": "ema-lightning",
-      "file": "e3166d5f95f886a6b58b7f41.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "948ff2635fffc1324451647f": {
-      "title": "Kolorektal kanserde DDIT3: Moleküler mekanizmalardan tedavi stratejilerine uzanan yeni bakış açıları.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43084876",
-      "fingerprint": "728f0a595ca4426fa25248d6291aa0a1b8b83c1f3c87e4699047e882e940e454",
-      "engine": "ema-lightning",
-      "file": "948ff2635fffc1324451647f.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "59781e909ac42dda410d9229": {
-      "title": "Karaciğer-X ekseni: Kronik karaciğer hastalığı komplikasyonlarında organlar arası etkileşimlerin moleküler temeli.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43077832",
-      "fingerprint": "8bfe15d295f38f83e59f7a9f2f53f994365d412423c5907424577853a2021c98",
-      "engine": "ema-lightning",
-      "file": "59781e909ac42dda410d9229.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "9099e70d6caa7849d69c1c25": {
-      "title": "Üçlü negatif meme kanseri için biyobelirteç rehberliğinde hedefe yönelik tedavilerdeki son gelişmeler: Sistematik bir inceleme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43072051",
-      "fingerprint": "2ca025788e653452ce0f4472ab51f2f1a80a84337ea1dcf0e4d11623b776f85a",
-      "engine": "ema-lightning",
-      "file": "9099e70d6caa7849d69c1c25.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "509d73079adf5437b526170f": {
-      "title": "Zhenwu Dekoksiyonu, PGC-1α'nın katılımıyla basınç yüklenmesi kaynaklı kalp fonksiyon bozukluğunda mitokondriyal metabolizmayı iyileştirir.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43067282",
-      "fingerprint": "d6cff3de2e09c3e531f4ae527cb8486d9cdc31b5cc34971106bfa625b7e69435",
-      "engine": "ema-lightning",
-      "file": "509d73079adf5437b526170f.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "783468bb51ef382c28fe3ed6": {
-      "title": "Rabdomiyosarkomun morfolojik ve moleküler sınıflandırılması.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43063907",
-      "fingerprint": "576721c3398356ce43b5309087839e9db30ce77d69edd929f835fca17ef270cb",
-      "engine": "ema-lightning",
-      "file": "783468bb51ef382c28fe3ed6.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "8af2ccce5647d81f561881e2": {
-      "title": "Tek hücreli transkriptomik ve makine öğreniminin bütünleşik kullanımı, makrofaj RPS26'yı atriyal fibrilasyon için potansiyel bir biyobelirteç olarak tanımladı.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43056799",
-      "fingerprint": "8bf713c0a8c7fb33219b9df33aa9a4f1167bb1177496421f950507dd397230f0",
-      "engine": "ema-lightning",
-      "file": "8af2ccce5647d81f561881e2.mp3",
-      "generated_at": "2026-12-04T03:20:47.603021+00:00"
-    },
-    "bc7ece553cbaf3dab8a8471e": {
-      "title": "\"miR-23a-3p, FGF2'yi hedefleyerek oral skuamöz hücreli karsinomalarda hücre çoğalmasını baskılar ve daha iyi bir prognozla ilişkilidir: miR-23a-3p, FGF2'yi hedefleyerek OSCC büyümesini engeller\" [Pathol.-Res. Pract. 215(2019), 660-667] başlıklı makaleye ilişkin düzeltme.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43045627",
-      "fingerprint": "c6a944432bac307f591f8d000c800075c2ac8a415a56c76fb0ed2aeff83d7b23",
-      "engine": "ema-lightning",
-      "file": "bc7ece553cbaf3dab8a8471e.mp3",
-      "generated_at": "2026-12-31T09:36:55.292003+00:00"
-    },
-    "764cce4da1fd69fa4e5d35f0": {
-      "title": "Tümör direncini kırmak: Doğal bileşikler aracılığıyla kanser kök hücrelerini hedeflemek.",
-      "journal": "Pathology - Research and Practice",
-      "pmid": "43044320",
-      "fingerprint": "5812c42a861e736ac9e6ef8f29b7d3177aa175372eb39c4ef5c2469e1fc90f0f",
-      "engine": "ema-lightning",
-      "file": "764cce4da1fd69fa4e5d35f0.mp3",
-      "generated_at": "2026-12-30T09:34:00.301108+00:00"
-    },
     "0bc0c1ee5353926e4fc1b95e": {
       "title": "Toprak kaynaklı helmintlerin tespiti için Seegene Allplex GI-Helminth Assay'in (I) tanısal doğrulaması.",
       "journal": "Pathology",
@@ -1081,6 +982,105 @@
       "engine": "ema-lightning",
       "file": "a2025a5ba58ca8ebb8eec0c9.mp3",
       "generated_at": "2026-11-19T10:30:21.413519+00:00"
+    },
+    "6080caa151d13bb6b0125cce": {
+      "title": "Fuzi Lizhong Dekoksiyonu, beyin-bağırsak ekseni yoluyla cAMP/PKA sinyal yolunun aktivasyonu aracılığıyla serebral enfarktüsün neden olduğu bağırsak bariyer hasarını iyileştirir.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43250558",
+      "fingerprint": "970dfea122e8f88de9c7e479aab104841f81b9cc58764a369b872c970ac473c1",
+      "engine": "ema-lightning",
+      "file": "6080caa151d13bb6b0125cce.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "08f977894c8b805a0d2d861d": {
+      "title": "Diyabetik yara iyileşmesinde anjiyogenezin yeni moleküler düzenleyicileri: Mekanizmalar, translasyonel potansiyel ve terapötik fırsatlar.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43243684",
+      "fingerprint": "61eb34f2d031e9b73de65fd5c83eba7e9627b7d87df55f23be86aba102b810f0",
+      "engine": "ema-lightning",
+      "file": "08f977894c8b805a0d2d861d.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "859d6f562208972b514ec0cc": {
+      "title": "Omurga disk fibrozunun moleküler mekanizma panoraması: Enflamasyonun, mitokondriyal kalite kontrolünün, sirkadiyen ritmin ve programlanmış hücre ölümünün etkileşimli düzenlenmesi.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43240440",
+      "fingerprint": "6c5ff180400034e308e441d86a89739ccfe17662e4f8080ee787522f37f0bfe7",
+      "engine": "ema-lightning",
+      "file": "859d6f562208972b514ec0cc.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "d659761759d75a879cbc7906": {
+      "title": "Patolog tarafından etiketlenmiş, parlak alanlı multipleks immünohistokimya tüm slayt görüntülerinde kromojen düzeyinde hücre segmentasyonu için derin öğrenme modeli.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43240439",
+      "fingerprint": "541d918674967da97393a29ea6739eee011159339a10944e4443ada26e2dd52c",
+      "engine": "ema-lightning",
+      "file": "d659761759d75a879cbc7906.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "f5277b5fe8657253b4051d99": {
+      "title": "Sağlıklı yaşlanmadan Parkinson hastalığına: Bağırsak mikrobiyomundan türetilen kısa zincirli yağ asitleri, yaşlanma biyolojisi ve nörodejeneratif kanıtlar.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43240438",
+      "fingerprint": "9e55493ad7c2338d3bed244d91048278e43c7b5e8dfe995baf36daa122ef46cb",
+      "engine": "ema-lightning",
+      "file": "f5277b5fe8657253b4051d99.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "89522a23321c1e3ab0244939": {
+      "title": "Qilongtian, NRF2'yi aktive ederek NLRP3 inflammasomunu inhibe eder ve mitofaji ile makrofaj polarizasyonunu düzenleyerek farelerde akciğer fibrozunu hafifletir.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43233893",
+      "fingerprint": "af1aaacb419c0bfe01765dc0878087def2c82cd13a02c3965dc4b7af1fbdac59",
+      "engine": "ema-lightning",
+      "file": "89522a23321c1e3ab0244939.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "2d17c4a4fab96f95929d1f73": {
+      "title": "Tümör karşıtı bağışıklıkta doku yerleşik hafıza CD8(+) T hücreleri: Dokuya özgü heterojenlik, sistemik fizyolojik düzenleme ve terapötik etkiler.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43233892",
+      "fingerprint": "dd2217c4c7a6c613a0f39205f16de51749a35cc421bd94a5a0c9af0f80f8a835",
+      "engine": "ema-lightning",
+      "file": "2d17c4a4fab96f95929d1f73.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "808e57d9921ff873aed6761a": {
+      "title": "\"CBLC, K48 bağlantılı poliubikitinasyon ve SH2D4A'nın bozunmasını indükleyerek mide kanseri hücrelerinin ferroptozunu engeller\" [Pathol. Res. Pract. 286 (2026) 156526] başlıklı makaleye düzeltme.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43228670",
+      "fingerprint": "19a0901f2e55e0ece1147fb2d65ee55162c0f0212bfcac49650e9be16472a8d0",
+      "engine": "ema-lightning",
+      "file": "808e57d9921ff873aed6761a.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "06071ebd6b97c656db13e955": {
+      "title": "Yaşlanmış IPF fibroblastlarından türetilen ekzomal SNRPD1, PCNA ve eIF4E protein bolluğunun artmasıyla birlikte akciğer adenokarsinomunun ilerlemesini destekler.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43227561",
+      "fingerprint": "c585ef6c943439e37ac250723d20e72e31b18ba4bc14eb928e364a740c8af79a",
+      "engine": "ema-lightning",
+      "file": "06071ebd6b97c656db13e955.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "4d60938d1f14b742b14c9440": {
+      "title": "Prostat Kanserinin Çok Yönlü Görünümü: Histolojik Alt Tipleri ve Kalıpları ile Klinik Önemi.",
+      "journal": "Human Pathology",
+      "pmid": "43258834",
+      "fingerprint": "e47f6fd3d6a5346cc92af1cef32b02c05ce3821524b321c757221db49e427de6",
+      "engine": "ema-lightning",
+      "file": "4d60938d1f14b742b14c9440.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
+    },
+    "bd648397ef3a01db106a88a2": {
+      "title": "PD-L1'e bağlanan küçük bir molekülün nanopartikül aracılığıyla iletilmesi, metastatik yumurtalık kanseri hücrelerine karşı γδ T hücresi immünoterapisini güçlendirir.",
+      "journal": "Pathology - Research and Practice",
+      "pmid": "43222904",
+      "fingerprint": "0a76a4b9ecb89ee8c341db8044b89a39a38e79e72cbad92f9a065316b1f959df",
+      "engine": "ema-lightning",
+      "file": "bd648397ef3a01db106a88a2.mp3",
+      "generated_at": "2027-01-01T09:56:17.030199+00:00"
     }
   }
 }
